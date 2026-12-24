@@ -1,0 +1,140 @@
+Train: 11,819 | Test: 2,955
+Train dist: {'negatif': 6730, 'positif': 4690, 'netral': 399}
+Test dist : {'negatif': 1683, 'positif': 1172, 'netral': 100}
+Kolom tersedia: ['review_id', 'content', 'content_en', 'score', 'sentiment', 'text_clean', 'text_normalized', 'text_no_stopwords', 'text_svm', 'text_indobert', 'pos_count', 'neg_count', 'neu_count', 'mismatch', 'confidence', 'svm_usable', 'indobert_usable']
+Contoh text_aug:
+  percuma fitur dana instan kalo tidak pake zx_neg_1 zx_dom_neg zx_ada_negasi zx_neg_1 zx_dom_neg zx_ada_negasi
+  ana potong terus padahal tidak guna dana premium makin kesini aplikasi makin jelek zx_neg_3 zx_dom_neg zx_ada_negasi zx_ada_kontras zx_neg_3 zx_dom_neg zx_ada_negasi zx_ada_kontras
+Tuning LogReg_Word_Tuned...
+  CV F1-Macro: 0.7190 | Test Acc: 0.8978 | Test F1-Macro: 0.7303 | Netral F1: 0.3431
+Tuning LinearSVC_Word_Tuned...
+  CV F1-Macro: 0.7404 | Test Acc: 0.9117 | Test F1-Macro: 0.7542 | Netral F1: 0.4086
+Tuning MultinomialNB_Word_Tuned...
+  CV F1-Macro: 0.7565 | Test Acc: 0.9222 | Test F1-Macro: 0.7771 | Netral F1: 0.4697
+Tuning LogReg_WordChar_Tuned...
+  CV F1-Macro: 0.7184 | Test Acc: 0.8917 | Test F1-Macro: 0.7219 | Netral F1: 0.3213
+Training Ensemble_WordChar_SoftVoting...
+  CV F1-Macro: 0.7363 | Test Acc: 0.9063 | Test F1-Macro: 0.7369 | Netral F1: 0.3578
+                          Model  ...                                        Best_Params
+0      MultinomialNB_Word_Tuned  ...                                {"clf__alpha": 0.1}
+1          LinearSVC_Word_Tuned  ...   {"clf__C": 1.0, "clf__class_weight": "balanced"}
+2  Ensemble_WordChar_SoftVoting  ...  {"voting": "soft", "weights": [2, 1], "lr_C": ...
+3             LogReg_Word_Tuned  ...   {"clf__C": 2.0, "clf__class_weight": "balanced"}
+4         LogReg_WordChar_Tuned  ...   {"clf__C": 1.0, "clf__class_weight": "balanced"}
+
+[5 rows x 8 columns]
+
+Classes: [np.str_('negatif'), np.str_('netral'), np.str_('positif')]
+Menghitung OOF probabilities & tuning bias...
+LogReg_WordChar_Tuned: best OOF F1-Macro=0.7533 | OOF Acc=0.9088 | bias={'negatif': 0.1499999999999999, 'netral': -0.5, 'positif': -0.1499999999999999}
+LogReg_Word_Tuned: best OOF F1-Macro=0.7542 | OOF Acc=0.9094 | bias={'negatif': 0.1499999999999999, 'netral': -0.5, 'positif': -0.1499999999999999}
+LinearSVC_Word_Tuned: best OOF F1-Macro=0.7536 | OOF Acc=0.9081 | bias={'negatif': -5.551115123125783e-17, 'netral': -0.30000000000000004, 'positif': 5.551115123125783e-17}
+MultinomialNB_Word_Tuned: best OOF F1-Macro=0.7606 | OOF Acc=0.9115 | bias={'negatif': -0.050000000000000044, 'netral': 0.1499999999999999, 'positif': 0.050000000000000044}
+Ensemble_WordChar_SoftVoting: best OOF F1-Macro=0.7543 | OOF Acc=0.9114 | bias={'negatif': 0.04999999999999993, 'netral': -0.35000000000000003, 'positif': -0.04999999999999993}
+                          Model  ...                                               Bias
+0      MultinomialNB_Word_Tuned  ...  {"negatif": -0.05, "netral": 0.15, "positif": ...
+1             LogReg_Word_Tuned  ...  {"negatif": 0.15, "netral": -0.5, "positif": -...
+2          LinearSVC_Word_Tuned  ...  {"negatif": -0.0, "netral": -0.3, "positif": 0.0}
+3         LogReg_WordChar_Tuned  ...  {"negatif": 0.15, "netral": -0.5, "positif": -...
+4  Ensemble_WordChar_SoftVoting  ...  {"negatif": 0.05, "netral": -0.35, "positif": ...
+
+[5 rows x 9 columns]
+
+Best Classic Model (Tuned): MultinomialNB_Word_Tuned
+Bias: {'negatif': -0.05, 'netral': 0.15, 'positif': 0.05}
+              precision    recall  f1-score   support
+
+     negatif     0.9038    0.9774    0.9392      1683
+      netral     0.9394    0.3100    0.4662       100
+     positif     0.9519    0.8951    0.9226      1172
+
+    accuracy                         0.9222      2955
+   macro avg     0.9317    0.7275    0.7760      2955
+weighted avg     0.9241    0.9222    0.9166      2955
+
+
+=== ANALISIS OVERFITTING / UNDERFITTING ===
+OOF Train Accuracy (approx): 0.9115 | Test Accuracy: 0.9222 | Gap: -0.0107
+OOF Train F1-Macro (approx): 0.7606 | Test F1-Macro: 0.7760
+Training Accuracy (full fit, untuk perbandingan): 0.9518
+Diagnosis: SEIMBANG (tidak overfit/underfit signifikan)
+Saved classic pipeline (with bias metadata) & metrics!
+Saved to: D:\NLP\sentiment-dana\models\classic\best_classic_pipeline.joblib
+      class                      token    weight     arah
+0   negatif                 zx_dom_pos -3.901144  negatif
+1   negatif        zx_pos_1 zx_dom_pos -3.837664  negatif
+2   negatif        zx_dom_pos zx_pos_1 -3.651029  negatif
+3   negatif        zx_pos_2 zx_dom_pos -3.573237  negatif
+4   negatif        zx_dom_pos zx_pos_2 -3.392016  negatif
+5   negatif   zx_dom_pos zx_ada_negasi -3.188110  negatif
+6   negatif        zx_pos_3 zx_dom_pos -3.072265  negatif
+7   negatif                cukup bagus -2.950476  negatif
+8   negatif                 zx_dom_neu -2.949360  negatif
+9   negatif        zx_neu_1 zx_dom_neu -2.945066  negatif
+10  negatif                 zx_dom_neg  4.780815  positif
+11  negatif        zx_neg_1 zx_dom_neg  4.660044  positif
+12  negatif   zx_dom_neg zx_ada_negasi  4.580401  positif
+13  negatif        zx_neg_2 zx_dom_neg  4.180470  positif
+14  negatif        zx_dom_neg zx_neg_1  3.959450  positif
+15  negatif     zx_ada_negasi zx_neg_1  3.909291  positif
+16  negatif        zx_neg_3 zx_dom_neg  3.635232  positif
+17  negatif     zx_ada_negasi zx_neg_2  3.438817  positif
+18  negatif    zx_ada_kontras zx_neg_1  3.350528  positif
+19  negatif  zx_dom_neg zx_ada_kontras  3.293257  positif
+20   netral                      ribet -2.073861  negatif
+21   netral                     bisnis -1.937898  negatif
+22   netral                     nyaman -1.873219  negatif
+23   netral              dana zx_pos_1 -1.820770  negatif
+24   netral            aplikasi sangat -1.777080  negatif
+25   netral                dana bisnis -1.752919  negatif
+26   netral                    gampang -1.751810  negatif
+27   netral                       muas -1.690867  negatif
+28   netral                   zx_pos_3 -1.689020  negatif
+29   netral                      cepat -1.657022  negatif
+30   netral                 zx_dom_neu  5.253672  positif
+31   netral        zx_neu_1 zx_dom_neu  5.245085  positif
+32   netral        zx_dom_neu zx_neu_1  4.698012  positif
+33   netral   zx_dom_neu zx_ada_negasi  4.447900  positif
+34   netral     zx_ada_negasi zx_neu_1  3.964922  positif
+35   netral  zx_dom_neu zx_ada_kontras  3.605893  positif
+36   netral    zx_ada_kontras zx_neu_1  3.430086  positif
+37   netral             gopay zx_neu_1  3.271352  positif
+38   netral        zx_dom_neu zx_tanya  3.168672  positif
+39   netral          zx_tanya zx_neu_1  3.130444  positif
+40  positif                 zx_dom_neg -3.230012  negatif
+41  positif        zx_neg_1 zx_dom_neg -3.169627  negatif
+42  positif   zx_dom_neg zx_ada_negasi -3.129805  negatif
+43  positif        zx_neg_2 zx_dom_neg -2.929840  negatif
+44  positif        zx_dom_neg zx_neg_1 -2.819330  negatif
+45  positif     zx_ada_negasi zx_neg_1 -2.794250  negatif
+46  positif        zx_neg_3 zx_dom_neg -2.657221  negatif
+47  positif                      males -2.589217  negatif
+48  positif     zx_ada_negasi zx_neg_2 -2.559013  negatif
+49  positif    zx_ada_kontras zx_neg_1 -2.514869  negatif
+50  positif                 zx_dom_pos  5.478032  positif
+51  positif        zx_pos_1 zx_dom_pos  5.351072  positif
+52  positif        zx_dom_pos zx_pos_1  4.977802  positif
+53  positif        zx_pos_2 zx_dom_pos  4.822217  positif
+54  positif        zx_dom_pos zx_pos_2  4.459775  positif
+55  positif   zx_dom_pos zx_ada_negasi  4.051964  positif
+56  positif        zx_pos_3 zx_dom_pos  3.820273  positif
+57  positif  zx_dom_pos zx_ada_kontras  3.544728  positif
+58  positif        zx_dom_pos zx_pos_3  3.461079  positif
+59  positif                     mantap  3.417242  positif
+
+Saved classic_top_features.csv & top_features_classic.png
+Config dimuat dari preprocessing_config.json: EN_MAP=350, PHRASE_MAP=128, POS=55, NEG=171, NEU=36
+[POSITIF] (raw: positif) Aplikasinya sangat membantu, transfer cepat dan gratis admin!
+    -> aug: aplikasi sangat bantu transfer cepat gratis admin zx_pos_3 zx_dom_pos zx_pos_3 zx_dom_pos
+[NEGATIF] (raw: negatif) Saldo saya tiba-tiba hilang dan CS susah dihubungi, kecewa banget.
+    -> aug: saldo tiba tiba hilang cs susah hubung kecewa banget zx_neg_3 zx_dom_neg zx_neg_3 zx_dom_neg
+[POSITIF] (raw: negatif) Lumayan sih, kadang lancar tapi pas jam sibuk agak lemot.
+    -> aug: i pas jam sibuk lambat zx_pos_1 zx_neg_1 zx_neu_1 zx_tie zx_ada_kontras zx_pos_1 zx_neg_1 zx_neu_1 zx_tie zx_ada_kontras
+[NEGATIF] (raw: negatif) I hate this app, money lost and cannot login!
+    -> aug: benci aplikasi uang hilang tidak login zx_neg_3 zx_dom_neg zx_ada_negasi zx_neg_3 zx_dom_neg zx_ada_negasi
+[NEGATIF] (raw: negatif) not good app, always crash after update
+    -> aug: tidak bagus aplikasi selalu crash update zx_neg_1 zx_neu_1 zx_ada_negasi zx_neg_1 zx_neu_1 zx_ada_negasi
+[POSITIF] (raw: positif) the best app, easy and fast
+    -> aug: aplikasi baik mudah cepat zx_pos_3 zx_dom_pos zx_pos_3 zx_dom_pos
+
+NOTEBOOK_EXECUTION_FINISHED

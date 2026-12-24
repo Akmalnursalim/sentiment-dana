@@ -1,0 +1,9 @@
+﻿split,source,n,pct_of_split,negatif,netral,positif,skor_1_2,skor_3,skor_4_5
+train,fallback_rating,3301,27.93,1533,257,1511,1533,257,1511
+train,kata_netral,111,0.94,0,111,0,68,4,39
+train,leksikon_lain,7989,67.59,4985,0,3004,4003,476,3510
+train,tie_pos_neg,418,3.54,212,31,175,212,31,175
+test,fallback_rating,796,26.94,361,58,377,361,58,377
+test,kata_netral,31,1.05,0,31,0,15,2,14
+test,leksikon_lain,2025,68.53,1275,0,750,1028,134,863
+test,tie_pos_neg,103,3.49,47,11,45,47,11,45
