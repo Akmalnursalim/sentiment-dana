@@ -1,0 +1,110 @@
+﻿..\.venv\Scripts\python.exe : D:\NLP\sentiment-dana\.venv\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: 
+Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional 
+selector thread for add_reader support via tornado. Use 
+`asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+At line:1 char:654
++ ... NG='utf-8'; ..\.venv\Scripts\python.exe ..\tmp_run_nb05.py 06_evaluat ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\NLP\sentimen...d this warning.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) 
+is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned 
+CurveZMQ keys to enable transport encryption.
+Setup selesai. Config: preprocessing_config.json
+ TABEL PERBANDINGAN FINAL (TEST SET = 2,955 ULASAN):
+ Saved final_model_comparison.csv & final_model_comparison.png
+Jumlah model dengan Accuracy, Macro-F1, Netral-F1 > 80%: 0
+IndoBERT fine-tuned: benar 2,614/2,955 (88.46%) | salah 341
+
+Pasangan confusion IndoBERT (actual -> predicted):
+Kesepakatan prediksi IndoBERT vs klasik terbaik: 89.92%
+Keduanya benar: 2,541 | Hanya IndoBERT benar: 73 | Hanya klasik benar: 184
+
+Contoh error IndoBERT fine-tuned (5 teratas):
+  [Score:5 | True:positif -> Pred:negatif] HARI JUM'AT 11 DESEMBER 2026, APK DANA EROR TROUBLE, MANA ABIS TOPUP BANYAK LG, TOLONG SEGERA DITINDAK LANJUTI SUPAYA NO
+  [Score:2 | True:negatif -> Pred:netral] tidak ada fitur hapus dana ni
+  [Score:2 | True:negatif -> Pred:netral] nada cicil dibekukan
+  [Score:3 | True:netral -> Pred:positif] sangat bermanfaat untuk transaksi
+  [Score:1 | True:negatif -> Pred:positif] maju pembaruan kaba nih nang
+Total Test: 2,955 | Benar: 2,725 (92.22%) | Salah: 230 (7.78%)
+Penanda sarkasme eksplisit pada test set: 6 baris (di antaranya error: 3)
+
+Contoh error per kategori:
+
+=== KATEGORI: NEGASI (89 error) ===
+  [Score:5 | True:positif -> Pred:negatif] HARI JUM'AT 11 DESEMBER 2026, APK DANA EROR TROUBLE, MANA ABIS TOPUP BANYAK LG, TOLONG SEGERA DITINDAK LANJUTI SUPAYA NO
+  [Score:1 | True:positif -> Pred:negatif] woi ini gimana dah duit baru di TF 200 Langsung ilang 111k mana bukti transaksi nya GK bisa di liat lagi balikin woi dui
+  [Score:3 | True:netral -> Pred:negatif] min dana gw kok nggak bisa pakai dana cicil
+
+=== KATEGORI: ASPEK_GANDA (53 error) ===
+  [Score:3 | True:netral -> Pred:negatif] kenapa sekarang suka eror dana nya padahal ngga kenapa - kenapa malah ngga ada tulisan sma sekali
+  [Score:3 | True:netral -> Pred:negatif] saya bayar sudah lunas untuk dana cicilnya, cuman telat bayar 7 hari doang dikarenakan nunggu waktu gajian, masa dibekuk
+  [Score:3 | True:netral -> Pred:negatif] kenapa dana cicil saya dibekukan sementara padahal udah di tempatin
+
+=== KATEGORI: SARKASME_EKSPLISIT (3 error) ===
+  [Score:5 | True:positif -> Pred:negatif] aku kasih bintang 5 biar di perbaiki ya. kalo aku buka dana coba liat gamesx atau lainnya kenapa gak bisa. cmn muncul pu
+  [Score:5 | True:positif -> Pred:negatif] sengaja kasih bintang 5 biar naek komennya, fitur affiliate dana punya gw udah 14 hari lebih masih blm di diverifikasi o
+  [Score:5 | True:positif -> Pred:negatif] dana cicilnya ga bisa kebuka udah 2 minggu lebih, padahal mau pelunasan, kasih bintang 5 biar di liat
+
+=== KATEGORI: SARKASME_ATAU_MISMATCH (7 error) ===
+  [Score:1 | True:positif -> Pred:negatif] woi ini gimana dah duit baru di TF 200 Langsung ilang 111k mana bukti transaksi nya GK bisa di liat lagi balikin woi dui
+  [Score:1 | True:positif -> Pred:negatif] Aplikasi Sangat lemah dalam keamanan,bisa bisanya oran lain dengan mudah merubah pin saya , pdahal akun sudah premium ,a
+  [Score:5 | True:negatif -> Pred:positif] sangat gampang dan praktis bisa bayar dan kirim uang ke sesama dana dengan tanpa ada administrasi, tidak ribet dan sanga
+Model: MultinomialNB_Word_Tuned
+Kelas: ['negatif', 'netral', 'positif'] | Bias: {'negatif': -0.05, 'netral': 0.15, 'positif': 0.05} | Vocab: 16261
+[POSITIF (100.00%)] Aplikasinya sangat membantu, transfer cepat dan gratis admin!
+    -> preprocessed: aplikasi sangat bantu transfer cepat gratis admin zx_pos_3 zx_dom_pos zx_pos_3 zx_dom_pos
+    -> probabilities: {'negatif': 0.0, 'netral': 0.0, 'positif': 1.0}
+[NEGATIF (100.00%)] Ga bisa login terus dari kemarin, saldo nyangkut dan CS ga respon!
+    -> preprocessed: tidak login terus kemarin saldo nyangkut cs tidak respon zx_neg_3 zx_dom_neg zx_ada_negasi zx_neg_3 zx_dom_neg zx_ada_negasi
+    -> probabilities: {'negatif': 1.0, 'netral': 0.0, 'positif': 0.0}
+[NEGATIF (98.37%)] Fiturnya lengkap tapi kadang pas jam sibuk agak lemot.
+    -> preprocessed: fiturnya lengkap tapi kadang pas jam sibuk lambat zx_neg_1 zx_dom_neg zx_ada_kontras zx_neg_1 zx_dom_neg zx_ada_kontras
+    -> probabilities: {'negatif': 0.9837, 'netral': 0.007, 'positif': 0.0093}
+[NEGATIF (100.00%)] I hate this app, money lost and cannot login!
+    -> preprocessed: benci aplikasi uang hilang tidak login zx_neg_3 zx_dom_neg zx_ada_negasi zx_neg_3 zx_dom_neg zx_ada_negasi
+    -> probabilities: {'negatif': 1.0, 'netral': 0.0, 'positif': 0.0}
+[NEGATIF (98.13%)] not good app, always crash after update
+    -> preprocessed: tidak bagus aplikasi selalu crash update zx_neg_1 zx_neu_1 zx_ada_negasi zx_neg_1 zx_neu_1 zx_ada_negasi
+    -> probabilities: {'negatif': 0.9813, 'netral': 0.0038, 'positif': 0.0149}
+[POSITIF (100.00%)] the best app, easy and fast
+    -> preprocessed: aplikasi baik mudah cepat zx_pos_3 zx_dom_pos zx_pos_3 zx_dom_pos
+    -> probabilities: {'negatif': 0.0, 'netral': 0.0, 'positif': 1.0}
+
+Uji guard anti-halusinasi (input kosong / acak / di luar domain):
+  ''                       -> tidak_diketahui (input kosong / tidak ada kata bermakna)
+  '   '                    -> tidak_diketahui (input kosong / tidak ada kata bermakna)
+  '??'                     -> tidak_diketahui (input kosong / tidak ada kata bermakna)
+  'asdfghjkl qwerty'       -> tidak_diketahui (tidak ada kosakata yang dikenali model (di luar domain))
+  'resep nasi goreng'      -> tidak_diketahui (tidak ada kosakata yang dikenali model (di luar domain))
+  'zzzz'                   -> tidak_diketahui (tidak ada kosakata yang dikenali model (di luar domain))
+
+Abstain pada test set: 62 / 2,955 (2.10%)
+Coverage: 97.90% | Accuracy (covered): 0.9208 | Macro-F1 (covered): 0.7748
+
+Konsistensi prediksi raw-text vs text_svm (baris covered): 100.0000%
+Konsistensi kalimat Inggris vs terjemahannya:
+  [KONSISTEN] 'I hate this app, money lost and cannot login!' -> negatif (100.00%) | ID -> negatif (100.00%)
+  [KONSISTEN] 'not good app, always crash after update' -> negatif (98.13%) | ID -> negatif (98.13%)
+  [KONSISTEN] 'the best app, easy and fast' -> positif (100.00%) | ID -> positif (100.00%)
+
+Input aneh / di luar domain:
+  ''                         -> tidak_diketahui  conf=77.95% input kosong / tidak ada kata bermakna
+  '   '                      -> tidak_diketahui  conf=77.95% input kosong / tidak ada kata bermakna
+  '???'                      -> tidak_diketahui  conf=58.04% input kosong / tidak ada kata bermakna
+  '😀😀😀'                      -> tidak_diketahui  conf=77.95% input kosong / tidak ada kata bermakna
+  'ok'                       -> positif          conf=100.00% 
+  'mantap'                   -> positif          conf=100.00% 
+  'asdfghjkl qwerty'         -> tidak_diketahui  conf=77.95% tidak ada kosakata yang dikenali model (di luar domain)
+  'resep nasi goreng'        -> tidak_diketahui  conf=77.95% tidak ada kosakata yang dikenali model (di luar domain)
+  'harga bitcoin hari ini'   -> negatif          conf=56.34% 
+  'zzzz'                     -> tidak_diketahui  conf=77.95% tidak ada kosakata yang dikenali model (di luar domain)
+
+Threshold confidence (validasi): 0.75
+Test covered: 2,642/2,955 (89.41%) | perlu review/abstain: 313 (abstain: 62)
+Accuracy (covered): 0.9508 | Macro-F1 (covered): 0.8238
+Accuracy (tidak covered, jika dipaksa berlabel): 0.4856
+
+NOTEBOOK_EXECUTION_FINISHED

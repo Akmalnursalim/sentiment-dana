@@ -1,0 +1,218 @@
+=== CHUNK 1 ===
+ Import berhasil! torch: 2.15.0+cpu
+Device: cpu (CPU) | Model: indobenchmark/indobert-lite-base-p1 | CPU threads: 10
+Train: 10,637 | Val: 1,182 | Test: 2,955
+Distribusi train: {'negatif': 6057, 'positif': 4221, 'netral': 359}
+Distribusi val  : {'negatif': 673, 'positif': 469, 'netral': 40}
+Distribusi test : {'negatif': 1683, 'positif': 1172, 'netral': 100}
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|##########| 25/25 [00:00<?, ?it/s]
+Class weights: {'negatif': 0.585, 'netral': 9.877, 'positif': 0.84}
+Total steps: 1332 | Steps/epoch: 333
+Mulai training dari awal
+Epoch 1 step 50/333 loss=1.0933
+Epoch 1 step 100/333 loss=1.0139
+Epoch 1 step 150/333 loss=0.9498
+[PAUSE] Budget waktu habis. Checkpoint disimpan di epoch 1, step 173.
+__TRAIN_PAUSED__
+NOTEBOOK_EXECUTION_PAUSED at cell 9 (code-train)
+CHUNK 1 EXIT=2
+=== CHUNK 2 ===
+ Import berhasil! torch: 2.15.0+cpu
+Device: cpu (CPU) | Model: indobenchmark/indobert-lite-base-p1 | CPU threads: 10
+Train: 10,637 | Val: 1,182 | Test: 2,955
+Distribusi train: {'negatif': 6057, 'positif': 4221, 'netral': 359}
+Distribusi val  : {'negatif': 673, 'positif': 469, 'netral': 40}
+Distribusi test : {'negatif': 1683, 'positif': 1172, 'netral': 100}
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|##########| 25/25 [00:00<00:00, 21651.37it/s]
+Class weights: {'negatif': 0.585, 'netral': 9.877, 'positif': 0.84}
+Total steps: 1332 | Steps/epoch: 333
+Resume checkpoint: epoch 1, step 173, best val F1=-1.0000
+Epoch 1 step 200/333 loss=0.9003
+Epoch 1 step 250/333 loss=0.8610
+Epoch 1 step 300/333 loss=0.8223
+Epoch 1 step 333/333 loss=0.8056
+Epoch 1: train_loss=0.8056 | val acc=0.8536 | val macro-F1=0.6552 | val netral-F1=0.1846
+[PAUSE] Budget waktu habis setelah epoch 1.
+__TRAIN_PAUSED__
+NOTEBOOK_EXECUTION_PAUSED at cell 9 (code-train)
+CHUNK 2 EXIT=2
+=== CHUNK 3 ===
+ Import berhasil! torch: 2.15.0+cpu
+Device: cpu (CPU) | Model: indobenchmark/indobert-lite-base-p1 | CPU threads: 10
+Train: 10,637 | Val: 1,182 | Test: 2,955
+Distribusi train: {'negatif': 6057, 'positif': 4221, 'netral': 359}
+Distribusi val  : {'negatif': 673, 'positif': 469, 'netral': 40}
+Distribusi test : {'negatif': 1683, 'positif': 1172, 'netral': 100}
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|##########| 25/25 [00:00<00:00, 24942.34it/s]
+Class weights: {'negatif': 0.585, 'netral': 9.877, 'positif': 0.84}
+Total steps: 1332 | Steps/epoch: 333
+Resume checkpoint: epoch 2, step 0, best val F1=0.6552
+Epoch 2 step 50/333 loss=0.5603
+Epoch 2 step 100/333 loss=0.5596
+Epoch 2 step 150/333 loss=0.5616
+[PAUSE] Budget waktu habis. Checkpoint disimpan di epoch 2, step 162.
+__TRAIN_PAUSED__
+NOTEBOOK_EXECUTION_PAUSED at cell 9 (code-train)
+CHUNK 3 EXIT=2
+=== CHUNK 4 ===
+ Import berhasil! torch: 2.15.0+cpu
+Device: cpu (CPU) | Model: indobenchmark/indobert-lite-base-p1 | CPU threads: 10
+Train: 10,637 | Val: 1,182 | Test: 2,955
+Distribusi train: {'negatif': 6057, 'positif': 4221, 'netral': 359}
+Distribusi val  : {'negatif': 673, 'positif': 469, 'netral': 40}
+Distribusi test : {'negatif': 1683, 'positif': 1172, 'netral': 100}
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|##########| 25/25 [00:00<00:00, 24948.28it/s]
+Class weights: {'negatif': 0.585, 'netral': 9.877, 'positif': 0.84}
+Total steps: 1332 | Steps/epoch: 333
+Resume checkpoint: epoch 2, step 162, best val F1=0.6552
+Epoch 2 step 200/333 loss=0.5617
+Epoch 2 step 250/333 loss=0.5505
+Epoch 2 step 300/333 loss=0.5474
+[PAUSE] Budget waktu habis. Checkpoint disimpan di epoch 2, step 329.
+__TRAIN_PAUSED__
+NOTEBOOK_EXECUTION_PAUSED at cell 9 (code-train)
+CHUNK 4 EXIT=2
+=== CHUNK 5 ===
+ Import berhasil! torch: 2.15.0+cpu
+Device: cpu (CPU) | Model: indobenchmark/indobert-lite-base-p1 | CPU threads: 10
+Train: 10,637 | Val: 1,182 | Test: 2,955
+Distribusi train: {'negatif': 6057, 'positif': 4221, 'netral': 359}
+Distribusi val  : {'negatif': 673, 'positif': 469, 'netral': 40}
+Distribusi test : {'negatif': 1683, 'positif': 1172, 'netral': 100}
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|##########| 25/25 [00:00<00:00, 25145.71it/s]
+Class weights: {'negatif': 0.585, 'netral': 9.877, 'positif': 0.84}
+Total steps: 1332 | Steps/epoch: 333
+Resume checkpoint: epoch 2, step 329, best val F1=0.6552
+Epoch 2 step 333/333 loss=0.5440
+Epoch 2: train_loss=0.5440 | val acc=0.8519 | val macro-F1=0.6726 | val netral-F1=0.2338
+Epoch 3 step 50/333 loss=0.3889
+Epoch 3 step 100/333 loss=0.3814
+[PAUSE] Budget waktu habis. Checkpoint disimpan di epoch 3, step 121.
+__TRAIN_PAUSED__
+NOTEBOOK_EXECUTION_PAUSED at cell 9 (code-train)
+CHUNK 5 EXIT=2
+=== CHUNK 6 ===
+ Import berhasil! torch: 2.15.0+cpu
+Device: cpu (CPU) | Model: indobenchmark/indobert-lite-base-p1 | CPU threads: 10
+Train: 10,637 | Val: 1,182 | Test: 2,955
+Distribusi train: {'negatif': 6057, 'positif': 4221, 'netral': 359}
+Distribusi val  : {'negatif': 673, 'positif': 469, 'netral': 40}
+Distribusi test : {'negatif': 1683, 'positif': 1172, 'netral': 100}
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|##########| 25/25 [00:00<00:00, 12511.35it/s]
+Class weights: {'negatif': 0.585, 'netral': 9.877, 'positif': 0.84}
+Total steps: 1332 | Steps/epoch: 333
+Resume checkpoint: epoch 3, step 121, best val F1=0.6726
+Epoch 3 step 150/333 loss=0.3873
+Epoch 3 step 200/333 loss=0.3858
+Epoch 3 step 250/333 loss=0.3867
+[PAUSE] Budget waktu habis. Checkpoint disimpan di epoch 3, step 294.
+__TRAIN_PAUSED__
+NOTEBOOK_EXECUTION_PAUSED at cell 9 (code-train)
+CHUNK 6 EXIT=2
+=== CHUNK 7 ===
+ Import berhasil! torch: 2.15.0+cpu
+Device: cpu (CPU) | Model: indobenchmark/indobert-lite-base-p1 | CPU threads: 10
+Train: 10,637 | Val: 1,182 | Test: 2,955
+Distribusi train: {'negatif': 6057, 'positif': 4221, 'netral': 359}
+Distribusi val  : {'negatif': 673, 'positif': 469, 'netral': 40}
+Distribusi test : {'negatif': 1683, 'positif': 1172, 'netral': 100}
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|##########| 25/25 [00:00<?, ?it/s]
+Class weights: {'negatif': 0.585, 'netral': 9.877, 'positif': 0.84}
+Total steps: 1332 | Steps/epoch: 333
+Resume checkpoint: epoch 3, step 294, best val F1=0.6726
+Epoch 3 step 300/333 loss=0.3833
+Epoch 3 step 333/333 loss=0.3899
+Epoch 3: train_loss=0.3899 | val acc=0.8807 | val macro-F1=0.6763 | val netral-F1=0.2115
+Epoch 4 step 50/333 loss=0.2708
+[PAUSE] Budget waktu habis. Checkpoint disimpan di epoch 4, step 96.
+__TRAIN_PAUSED__
+NOTEBOOK_EXECUTION_PAUSED at cell 9 (code-train)
+CHUNK 7 EXIT=2
+=== CHUNK 8 ===
+ Import berhasil! torch: 2.15.0+cpu
+Device: cpu (CPU) | Model: indobenchmark/indobert-lite-base-p1 | CPU threads: 10
+Train: 10,637 | Val: 1,182 | Test: 2,955
+Distribusi train: {'negatif': 6057, 'positif': 4221, 'netral': 359}
+Distribusi val  : {'negatif': 673, 'positif': 469, 'netral': 40}
+Distribusi test : {'negatif': 1683, 'positif': 1172, 'netral': 100}
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|##########| 25/25 [00:00<00:00, 24977.99it/s]
+Class weights: {'negatif': 0.585, 'netral': 9.877, 'positif': 0.84}
+Total steps: 1332 | Steps/epoch: 333
+Resume checkpoint: epoch 4, step 96, best val F1=0.6763
+Epoch 4 step 100/333 loss=0.2493
+Epoch 4 step 150/333 loss=0.2344
+Epoch 4 step 200/333 loss=0.2407
+Epoch 4 step 250/333 loss=0.2433
+[PAUSE] Budget waktu habis. Checkpoint disimpan di epoch 4, step 267.
+__TRAIN_PAUSED__
+NOTEBOOK_EXECUTION_PAUSED at cell 9 (code-train)
+CHUNK 8 EXIT=2
+=== CHUNK 9 ===
+ Import berhasil! torch: 2.15.0+cpu
+Device: cpu (CPU) | Model: indobenchmark/indobert-lite-base-p1 | CPU threads: 10
+Train: 10,637 | Val: 1,182 | Test: 2,955
+Distribusi train: {'negatif': 6057, 'positif': 4221, 'netral': 359}
+Distribusi val  : {'negatif': 673, 'positif': 469, 'netral': 40}
+Distribusi test : {'negatif': 1683, 'positif': 1172, 'netral': 100}
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|##########| 25/25 [00:00<00:00, 24912.71it/s]
+Class weights: {'negatif': 0.585, 'netral': 9.877, 'positif': 0.84}
+Total steps: 1332 | Steps/epoch: 333
+Resume checkpoint: epoch 4, step 267, best val F1=0.6763
+Epoch 4 step 300/333 loss=0.2443
+Epoch 4 step 333/333 loss=0.2513
+Epoch 4: train_loss=0.2513 | val acc=0.8934 | val macro-F1=0.7007 | val netral-F1=0.2785
+   epoch  train_loss  accuracy  ...  recall_macro  f1_macro  netral_f1
+0      1      0.8056    0.8536  ...        0.6787    0.6552     0.1846
+1      2      0.5440    0.8519  ...        0.7247    0.6726     0.2338
+2      3      0.3899    0.8807  ...        0.6880    0.6763     0.2115
+3      4      0.2513    0.8934  ...        0.6976    0.7007     0.2785
+
+[4 rows x 7 columns]
+
+Best epoch: 4 (val macro-F1=0.7007)
+Bias terpilih (validasi): {'negatif': -0.10000000000000003, 'netral': 0.1500000000000007, 'positif': 0.10000000000000003} | val macro-F1: 0.7095
+
+TEST (base) : {'accuracy': 0.8887, 'precision_macro': 0.6883, 'recall_macro': 0.705, 'f1_macro': 0.6948, 'netral_f1': 0.2564}
+TEST (tuned): {'accuracy': 0.8846, 'precision_macro': 0.6831, 'recall_macro': 0.7099, 'f1_macro': 0.6925, 'netral_f1': 0.253}
+
+              precision    recall  f1-score   support
+
+     negatif     0.9285    0.9026    0.9153      1683
+      netral     0.2092    0.3200    0.2530       100
+     positif     0.9117    0.9070    0.9093      1172
+
+    accuracy                         0.8846      2955
+   macro avg     0.6831    0.7099    0.6925      2955
+weighted avg     0.8975    0.8846    0.8905      2955
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|##########| 1/1 [00:00<00:00, 53.98it/s]
+                      Model  Accuracy  ...  F1_Macro  Netral_F1
+0        IndoBERT_Finetuned    0.8887  ...    0.6948     0.2564
+1  IndoBERT_Finetuned_Tuned    0.8846  ...    0.6925     0.2530
+2              IndoBERT_MLP    0.6865  ...    0.4681     0.0000
+3  IndoBERT_LogReg_Balanced    0.5208  ...    0.4397     0.1269
+
+[4 rows x 6 columns]
+
+Saved model, metrics, report, predictions, and confusion matrix.
+[POSITIF (99.66%)] Aplikasinya sangat membantu, transfer cepat dan gratis admin!
+    -> processed: aplikasinya sangat membantu transfer cepat dan gratis admin
+    -> probs: {'negatif': np.float32(0.0017), 'netral': np.float32(0.0017), 'positif': np.float32(0.9966)}
+[NEGATIF (99.59%)] Saldo saya tiba-tiba hilang dan CS susah dihubungi, kecewa banget.
+    -> processed: saldo saya tiba tiba hilang dan cs susah dihubungi kecewa banget
+    -> probs: {'negatif': np.float32(0.9959), 'netral': np.float32(0.0018), 'positif': np.float32(0.0023)}
+[NETRAL (70.50%)] Lumayan sih, kadang lancar tapi pas jam sibuk agak lemot.
+    -> processed: lumayan sih kadang lancar tapi pas jam sibuk agak lemot
+    -> probs: {'negatif': np.float32(0.1908), 'netral': np.float32(0.705), 'positif': np.float32(0.1042)}
+[NEGATIF (99.35%)] I hate this app, money lost and cannot login!
+    -> processed: saya benci aplikasi ini uang hilang dan tidak bisa login
+    -> probs: {'negatif': np.float32(0.9935), 'netral': np.float32(0.0025), 'positif': np.float32(0.0041)}
+[NEGATIF (99.50%)] not good app, always crash after update
+    -> processed: tidak bagus aplikasi selalu crash setelah update
+    -> probs: {'negatif': np.float32(0.995), 'netral': np.float32(0.0017), 'positif': np.float32(0.0032)}
+[POSITIF (99.59%)] the best app, easy and fast
+    -> processed: aplikasi terbaik mudah dan cepat
+    -> probs: {'negatif': np.float32(0.0022), 'netral': np.float32(0.0019), 'positif': np.float32(0.9959)}
+
+NOTEBOOK_EXECUTION_FINISHED
+CHUNK 9 EXIT=0

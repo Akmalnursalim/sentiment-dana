@@ -1,0 +1,70 @@
+{
+  "tahap": "Tahap 4 — Finalisasi model & artefak",
+  "frozen_at": "2026-12-24",
+  "final_model": {
+    "model_name": "MultinomialNB_Word_Tuned",
+    "classes": [
+      "negatif",
+      "netral",
+      "positif"
+    ],
+    "bias_oof": {
+      "negatif": -0.05,
+      "netral": 0.15,
+      "positif": 0.05
+    },
+    "tfidf_vocab_size": 16261
+  },
+  "test_metrics": {
+    "Accuracy": 0.922166,
+    "F1_Macro": 0.775988,
+    "Netral_F1": 0.466165
+  },
+  "dataset": {
+    "train_rows": 11819,
+    "test_rows": 2955,
+    "train_dist": {
+      "negatif": 6730,
+      "positif": 4690,
+      "netral": 399
+    },
+    "test_dist": {
+      "negatif": 1683,
+      "positif": 1172,
+      "netral": 100
+    }
+  },
+  "artifacts": {
+    "classic_pipeline": {
+      "path": "models/classic/best_classic_pipeline.joblib",
+      "model_name": "MultinomialNB_Word_Tuned",
+      "classes": [
+        "negatif",
+        "netral",
+        "positif"
+      ],
+      "bias": {
+        "negatif": -0.05,
+        "netral": 0.15,
+        "positif": 0.05
+      },
+      "tfidf_vocab_size": 16261,
+      "file_size_bytes": 1439256,
+      "sha256": "38f33ea8df887f68a55fc729a185738a534da451437d6766dcf04515ab7c820a"
+    },
+    "preprocessing_config": {
+      "path": "outputs/config/preprocessing_config.json",
+      "file_size_bytes": 19822,
+      "sha256": "0bc68c3964d5813a00e7481bd62342b4d4af83296219807926d1d2c768eee2b7"
+    }
+  },
+  "verification": {
+    "raw_text_vs_training_feature_aug_mismatch": 0,
+    "raw_text_vs_training_feature_prediction_mismatch": 0,
+    "raw_text_vs_training_feature_agreement": 1.0,
+    "abstain_guard_rows": 62,
+    "abstain_guard_rate": 0.020981,
+    "metrics_reproduced_from_raw_text": true
+  },
+  "decision_note": "Model final MultinomialNB_Word_Tuned dipilih berdasarkan Macro-F1 tuned tertinggi (Accuracy & Netral-F1 juga tertinggi). Bias OOF dipertahankan karena dipilih dari OOF train; pada test bias mengubah 22 baris dengan Accuracy 0.9222 vs 0.9222 dan selisih Macro-F1 -0.0011 (noise)."
+}

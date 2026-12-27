@@ -17,6 +17,10 @@ Thumbs.db
 .vscode/
 
 # Large model weights (>25 MB GitHub limit)
-models/indobert/*.safetensors
-models/indobert/*.bin
-models/indobert/*.pt
+models/**/*.safetensors
+models/**/*.bin
+models/**/*.pt
+
+.pytest_cache/
+.agents
+.claude

@@ -1,0 +1,61 @@
+﻿class,token,weight,arah
+negatif,zx_dom_pos,-3.901144408908708,negatif
+negatif,zx_pos_1 zx_dom_pos,-3.8376642992747385,negatif
+negatif,zx_dom_pos zx_pos_1,-3.651029055929662,negatif
+negatif,zx_pos_2 zx_dom_pos,-3.5732366369215427,negatif
+negatif,zx_dom_pos zx_pos_2,-3.3920156135434603,negatif
+negatif,zx_dom_pos zx_ada_negasi,-3.1881103723764053,negatif
+negatif,zx_pos_3 zx_dom_pos,-3.072264873848617,negatif
+negatif,cukup bagus,-2.950475526057037,negatif
+negatif,zx_dom_neu,-2.9493595258523833,negatif
+negatif,zx_neu_1 zx_dom_neu,-2.945065950312907,negatif
+negatif,zx_dom_neg,4.7808154540107966,positif
+negatif,zx_neg_1 zx_dom_neg,4.660043736226654,positif
+negatif,zx_dom_neg zx_ada_negasi,4.580400735959981,positif
+negatif,zx_neg_2 zx_dom_neg,4.180469928268411,positif
+negatif,zx_dom_neg zx_neg_1,3.9594499896205484,positif
+negatif,zx_ada_negasi zx_neg_1,3.909291490425339,positif
+negatif,zx_neg_3 zx_dom_neg,3.6352317081630066,positif
+negatif,zx_ada_negasi zx_neg_2,3.4388172109310524,positif
+negatif,zx_ada_kontras zx_neg_1,3.350527831846887,positif
+negatif,zx_dom_neg zx_ada_kontras,3.2932570119154896,positif
+netral,ribet,-2.0738612545184427,negatif
+netral,bisnis,-1.9378983302805892,negatif
+netral,nyaman,-1.8732185961201395,negatif
+netral,dana zx_pos_1,-1.8207697741400661,negatif
+netral,aplikasi sangat,-1.7770802602239293,negatif
+netral,dana bisnis,-1.7529189750146,negatif
+netral,gampang,-1.751810410939859,negatif
+netral,muas,-1.6908671134461937,negatif
+netral,zx_pos_3,-1.689019818675476,negatif
+netral,cepat,-1.6570218207910328,negatif
+netral,zx_dom_neu,5.253671953290672,positif
+netral,zx_neu_1 zx_dom_neu,5.245084802211718,positif
+netral,zx_dom_neu zx_neu_1,4.698011592685885,positif
+netral,zx_dom_neu zx_ada_negasi,4.447900394743681,positif
+netral,zx_ada_negasi zx_neu_1,3.9649222670384976,positif
+netral,zx_dom_neu zx_ada_kontras,3.6058928082240476,positif
+netral,zx_ada_kontras zx_neu_1,3.430086393639675,positif
+netral,gopay zx_neu_1,3.2713516642087654,positif
+netral,zx_dom_neu zx_tanya,3.1686723411506748,positif
+netral,zx_tanya zx_neu_1,3.130444122631732,positif
+positif,zx_dom_neg,-3.23001247219136,negatif
+positif,zx_neg_1 zx_dom_neg,-3.169626613299288,negatif
+positif,zx_dom_neg zx_ada_negasi,-3.1298051131659523,negatif
+positif,zx_neg_2 zx_dom_neg,-2.9298397093201647,negatif
+positif,zx_dom_neg zx_neg_1,-2.8193297399962365,negatif
+positif,zx_ada_negasi zx_neg_1,-2.79425049039863,negatif
+positif,zx_neg_3 zx_dom_neg,-2.657220599267463,negatif
+positif,males,-2.5892169778276806,negatif
+positif,zx_ada_negasi zx_neg_2,-2.559013350651485,negatif
+positif,zx_ada_kontras zx_neg_1,-2.5148686611094053,negatif
+positif,zx_dom_pos,5.478032229031398,positif
+positif,zx_pos_1 zx_dom_pos,5.351072009763461,positif
+positif,zx_dom_pos zx_pos_1,4.9778015230733095,positif
+positif,zx_pos_2 zx_dom_pos,4.822216685057068,positif
+positif,zx_dom_pos zx_pos_2,4.459774638300905,positif
+positif,zx_dom_pos zx_ada_negasi,4.051964155966793,positif
+positif,zx_pos_3 zx_dom_pos,3.8202731589112133,positif
+positif,zx_dom_pos zx_ada_kontras,3.5447281966204676,positif
+positif,zx_dom_pos zx_pos_3,3.461079027236453,positif
+positif,mantap,3.4172418791079666,positif
