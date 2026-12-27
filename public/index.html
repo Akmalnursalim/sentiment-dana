@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analisis Sentimen DANA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.25s ease-out; }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(2, 6, 23, 0.92) 100%);
+    }
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      header, .fixed, #tab-prediksi, #tab-evaluasi, #tab-eda, #batch-controls, #batch-input, #batch-progress-wrap {
+        display: none !important;
+      }
+      main { padding: 0 !important; max-width: 100% !important; }
+      #tab-batch { display: block !important; }
+      .glass-card { background: #ffffff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+      #batch-results table, #batch-results th, #batch-results td { color: #0f172a !important; border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-sky-500/30 selection:text-sky-200">
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="absolute -top-36 left-1/4 w-[28rem] h-[28rem] bg-sky-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl"></div>
+  </div>
+
+  <header class="border-b border-slate-800/80 bg-slate-900/75 backdrop-blur-md sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 flex items-center justify-center font-extrabold text-slate-950 shadow-lg shadow-sky-500/20">
+          D
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-sky-400">Analisis Sentimen DANA</h1>
+          <p class="text-xs text-slate-400">Kelompok 1 • SVM (TF-IDF) &amp; IndoBERT • Periode 14 Nov–13 Des 2026</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="openCmd()" class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition">
+          <span>Command</span>
+          <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-slate-950 text-slate-400 border border-slate-700">Ctrl K</kbd>
+        </button>
+        <div id="api-status" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs bg-slate-800/90 border border-slate-700 text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span>Cek API...</span>
+        </div>
+        <nav class="flex gap-1.5">
+          <button onclick="switchTab('prediksi')" id="btn-prediksi" class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-sky-500 text-slate-950 shadow-sm">Prediksi</button>
+          <button onclick="switchTab('batch')" id="btn-batch" class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Batch</button>
+          <button onclick="switchTab('evaluasi')" id="btn-evaluasi" class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Evaluasi</button>
+          <button onclick="switchTab('eda')" id="btn-eda" class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">EDA</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-8 space-y-6">
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="glass-card border border-slate-800 rounded-2xl p-4">
+        <p class="text-xs text-slate-400">Pipeline Aktif</p>
+        <p class="text-sm font-mono text-sky-300 mt-1 truncate">best_classic_pipeline.joblib</p>
+      </div>
+      <div class="glass-card border border-slate-800 rounded-2xl p-4">
+        <p class="text-xs text-slate-400">Latensi Terakhir</p>
+        <p id="latency-val" class="text-sm font-mono text-indigo-300 mt-1">— ms</p>
+      </div>
+      <div class="glass-card border border-slate-800 rounded-2xl p-4">
+        <p class="text-xs text-slate-400">Total Uji Sesi</p>
+        <p id="history-count" class="text-sm font-semibold text-emerald-400 mt-1">0 ulasan</p>
+      </div>
+      <div class="glass-card border border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span>Rasio Sesi</span>
+          <div class="flex gap-2">
+            <button onclick="exportHistoryCsv()" class="text-sky-400 hover:underline">CSV</button>
+            <button onclick="exportHistoryJson()" class="text-indigo-400 hover:underline">JSON</button>
+            <button onclick="copyMarkdownReport()" class="text-emerald-400 hover:underline">MD</button>
+          </div>
+        </div>
+        <div id="session-bar" class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden flex mt-2">
+          <div id="bar-pos" class="bg-emerald-400 h-full transition-all duration-500" style="width:0%"></div>
+          <div id="bar-neu" class="bg-amber-400 h-full transition-all duration-500" style="width:0%"></div>
+          <div id="bar-neg" class="bg-rose-400 h-full transition-all duration-500" style="width:0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB PREDIKSI -->
+    <section id="tab-prediksi" class="grid lg:grid-cols-3 gap-6 fade-up">
+      <div class="lg:col-span-2 space-y-6">
+        <div class="glass-card border border-slate-800 rounded-2xl p-6 shadow-xl shadow-black/25">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="text-lg font-semibold">Uji Ulasan Pengguna</h2>
+            <div class="flex items-center gap-2">
+              <button id="mic-btn" onclick="toggleVoice()" class="hidden text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">🎤 Suara</button>
+              <span id="char-count" class="text-xs text-slate-500 font-mono">0 karakter</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 mb-4">Masukkan ulasan aplikasi DANA untuk memprediksi sentimen, aspek, dan kata kunci pendorongnya.</p>
+          <textarea id="review-input" rows="5" oninput="updateCharCount()" onkeydown="handlePredictShortcut(event)" class="w-full rounded-xl bg-slate-950/90 border border-slate-700 p-4 text-sm text-slate-100 focus:outline-none focus:border-sky-500 transition" placeholder="Contoh: Top up saldo cepat banget, tapi pas bayar QRIS sempat gagal. (Ctrl+Enter untuk prediksi)"></textarea>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button onclick="predict()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-sky-500/20">Analisis Sentimen</button>
+            <button onclick="setExample('Aplikasinya sangat membantu, transfer cepat dan promo banyak!')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition">Contoh Positif</button>
+            <button onclick="setExample('Lumayan lah, kadang lancar kadang perlu update dulu.')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition">Contoh Netral</button>
+            <button onclick="setExample('Kecewa banget saldo kepotong tapi transaksi gagal terus!')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition">Contoh Negatif</button>
+          </div>
+          <p id="error-msg" class="text-rose-400 text-sm mt-3 hidden"></p>
+        </div>
+
+        <div class="glass-card border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-semibold text-slate-200">Explainability &amp; Deteksi Aspek</h3>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">Rule-based preview</span>
+            </div>
+            <div id="aspect-tags" class="flex flex-wrap gap-1.5">
+              <span class="text-xs text-slate-500">Menunggu analisis...</span>
+            </div>
+          </div>
+          <div id="highlighted-text" class="text-sm leading-relaxed bg-slate-950/80 border border-slate-800/90 rounded-xl p-3.5 text-slate-300">
+            Kata kunci sentimen akan di-highlight di sini setelah prediksi.
+          </div>
+        </div>
+
+        <div class="glass-card border border-slate-800 rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-semibold text-slate-300">Riwayat Prediksi Terbaru</h3>
+            <div class="flex items-center gap-2">
+              <select id="history-filter" onchange="renderHistory()" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-300">
+                <option value="ALL">Semua</option>
+                <option value="Positif">Positif</option>
+                <option value="Netral">Netral</option>
+                <option value="Negatif">Negatif</option>
+              </select>
+              <button onclick="clearHistory()" class="text-xs text-slate-400 hover:text-rose-300 transition">Reset</button>
+            </div>
+          </div>
+          <div id="history-list" class="space-y-2 text-xs text-slate-400">
+            <p>Belum ada ulasan yang diuji pada sesi ini.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card border border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-xl shadow-black/25">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-medium text-slate-400">Hasil Prediksi</h2>
+            <button onclick="copyResult()" id="copy-btn" class="hidden text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Salin</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="result-badge" class="inline-flex items-center px-4 py-2 rounded-full text-sm font-bold bg-slate-800 text-slate-300">
+              Menunggu input...
+            </div>
+            <span id="confidence-pill" class="hidden px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              Low Confidence
+            </span>
+          </div>
+          <p id="margin-text" class="text-[11px] text-slate-500 mt-2"></p>
+          <div id="prob-bars" class="mt-5 space-y-3"></div>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-6">Model aktif: <span class="font-mono text-slate-400">best_classic_pipeline.joblib</span></p>
+      </div>
+    </section>
+
+    <!-- TAB BATCH -->
+    <section id="tab-batch" class="hidden space-y-6 fade-up">
+      <div class="glass-card border border-slate-800 rounded-2xl p-6 space-y-4">
+        <div id="batch-controls" class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-semibold">Batch Sentiment Tester</h2>
+            <p class="text-sm text-slate-400">Tempel beberapa ulasan (1 baris = 1 ulasan) atau upload file <code>.csv</code> / <code>.jsonl</code>.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200">
+              Upload CSV/JSONL
+              <input id="batch-file" type="file" accept=".csv,.jsonl,.txt" onchange="handleBatchFile(event)" class="hidden" />
+            </label>
+            <button onclick="fillBatchSample()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300">Isi Contoh</button>
+            <button onclick="runBatch()" id="batch-btn" class="px-4 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs">Jalankan Batch</button>
+            <button onclick="exportBatchPdf()" id="batch-pdf-btn" class="hidden px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs">Download PDF</button>
+            <button onclick="exportBatchCsv()" id="batch-csv-btn" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-sky-300">CSV</button>
+            <button onclick="exportBatchJson()" id="batch-json-btn" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-indigo-300">JSON</button>
+          </div>
+        </div>
+
+        <textarea id="batch-input" rows="6" class="w-full rounded-xl bg-slate-950/90 border border-slate-700 p-4 text-sm text-slate-100 focus:outline-none focus:border-sky-500" placeholder="Top up lancar jaya&#10;Saldo kepotong tapi transaksi gagal&#10;Biasa saja, perlu perbaikan UI"></textarea>
+
+        <div id="batch-progress-wrap" class="hidden space-y-1">
+          <div class="flex justify-between text-xs text-slate-400">
+            <span>Memproses batch...</span>
+            <span id="batch-progress-text" class="font-mono">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div id="batch-progress-bar" class="h-full bg-sky-400 transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="batch-summary" class="flex flex-wrap gap-2 text-xs"></div>
+          <select id="batch-filter" onchange="renderBatchTable()" class="hidden bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-300">
+            <option value="ALL">Semua Sentimen</option>
+            <option value="Positif">Positif</option>
+            <option value="Netral">Netral</option>
+            <option value="Negatif">Negatif</option>
+            <option value="Error">Error</option>
+          </select>
+        </div>
+        <p id="batch-error-note" class="text-xs text-rose-400 hidden"></p>
+        <div id="batch-results" class="overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- TAB EVALUASI -->
+    <section id="tab-evaluasi" class="hidden space-y-6 fade-up">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="glass-card border border-sky-500/30 rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-semibold text-sky-300">SVM (TF-IDF) — Serverless Aktif</h3>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300">Production</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">Ringan (&lt;500 MB), <i>cold start</i> cepat di Vercel, mendukung inferensi tunggal &amp; batch.</p>
+        </div>
+        <div class="glass-card border border-indigo-500/30 rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-semibold text-indigo-300">IndoBERT — Benchmark Notebook</h3>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300">05_indobert.ipynb</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">Referensi konteks semantik untuk kasus ambigu/sarkasme; bandingkan dengan tabel metrik di bawah.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-semibold">Metrik &amp; Visualisasi Evaluasi</h2>
+        <input id="filter-eval" oninput="filterFigures()" type="text" placeholder="Filter nama grafik..." class="w-full sm:w-72 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-sky-500" />
+      </div>
+      <div id="metrics-container" class="space-y-4"></div>
+      <div id="eval-figures" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB EDA -->
+    <section id="tab-eda" class="hidden space-y-6 fade-up">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-semibold">Exploratory Data Analysis (EDA)</h2>
+        <input id="filter-eda" oninput="filterFigures()" type="text" placeholder="Filter grafik EDA..." class="w-full sm:w-72 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-100 focus:outline-none focus:border-sky-500" />
+      </div>
+      <div id="eda-figures" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <div id="cmd-modal" onclick="closeCmd()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-start justify-center pt-24 p-4">
+    <div onclick="event.stopPropagation()" class="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
+      <div class="p-3 border-b border-slate-800 flex items-center gap-2">
+        <span class="text-slate-400 text-sm">⌘</span>
+        <input id="cmd-search" oninput="renderCmdList()" type="text" placeholder="Cari aksi..." class="w-full bg-transparent text-sm text-slate-100 focus:outline-none" />
+      </div>
+      <div id="cmd-list" class="max-h-72 overflow-y-auto p-2 space-y-1 text-xs"></div>
+    </div>
+  </div>
+
+  <div id="img-modal" onclick="closeModal()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="max-w-4xl w-full bg-slate-900 border border-slate-700 rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <p id="modal-caption" class="text-xs font-mono text-slate-300 truncate"></p>
+        <button onclick="closeModal()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200">Tutup</button>
+      </div>
+      <img id="modal-img" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-xl bg-slate-950" />
+    </div>
+  </div>
+
+  <div class="fixed bottom-5 right-5 z-40">
+    <div id="chat-panel" class="hidden mb-3 w-80 sm:w-96 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden fade-up">
+      <div class="px-4 py-3 bg-gradient-to-r from-sky-500/20 via-indigo-500/20 to-emerald-500/10 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <p class="text-sm font-semibold text-sky-300">DANA Sentiment Assistant</p>
+          <p class="text-[11px] text-slate-400">Analisis sesi, aspek, laporan MD &amp; navigasi</p>
+        </div>
+        <button onclick="toggleChat()" class="text-slate-400 hover:text-white text-sm px-2">✕</button>
+      </div>
+      <div id="chat-messages" class="p-3 h-72 overflow-y-auto space-y-2.5 text-xs">
+        <div class="bg-slate-800/90 text-slate-200 rounded-xl p-3">
+          Halo! Coba <b>ringkas sesi</b>, <b>export md</b>, <b>pdf batch</b>, atau <b>Uji: [ulasan]</b>.
+        </div>
+      </div>
+      <div class="px-3 pb-2 flex flex-wrap gap-1.5">
+        <button onclick="quickChat('Ringkas sesi')" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300">Ringkas Sesi</button>
+        <button onclick="quickChat('Export md')" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300">Copy MD</button>
+        <button onclick="quickChat('Uji: saldo kepotong tapi gagal')" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300">Uji Keluhan</button>
+      </div>
+      <form onsubmit="sendChat(event)" class="p-3 border-t border-slate-800 flex gap-2">
+        <input id="chat-input" type="text" placeholder="Tulis pesan..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-sky-500" />
+        <button type="submit" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs">Kirim</button>
+      </form>
+    </div>
+    <button onclick="toggleChat()" class="ml-auto flex items-center gap-2 px-4 py-3 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm shadow-xl shadow-sky-500/25 transition">
+      <span>💬</span><span>Chat AI</span>
+    </button>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-sky-500/40 text-xs text-sky-200 shadow-xl"></div>
+
+  <script>
+    const API_BASE = ["127.0.0.1", "localhost"].includes(window.location.hostname)
+      ? "http://127.0.0.1:8000"
+      : "";
+
+    const tabNames = ["prediksi", "batch", "evaluasi", "eda"];
+    let loadedExtra = false;
+    let lastResultText = "";
+    let lastBatchResults = [];
+    let cachedFigs = { evaluation: [], eda: [] };
+    const historyItems = [];
+
+    const POS_WORDS = ["bagus", "mantap", "cepat", "lancar", "membantu", "promo", "mudah", "keren", "puas", "responsif", "aman", "gratis"];
+    const NEG_WORDS = ["jelek", "kecewa", "gagal", "kepotong", "hilang", "lemot", "error", "bug", "susah", "parah", "lambat", "blokir", "penipuan"];
+    const ASPECT_RULES = [
+      { tag: "QRIS / Pembayaran", keys: ["qris", "bayar", "scan", "merchant", "edc"] },
+      { tag: "Top Up / Saldo", keys: ["top up", "topup", "saldo", "kepotong", "tarik", "transfer"] },
+      { tag: "CS / Respon", keys: ["cs", "customer service", "admin", "balas", "komplain"] },
+      { tag: "Bug / Performa", keys: ["bug", "error", "force close", "lemot", "loading", "update", "login"] },
+      { tag: "Promo / Biaya", keys: ["promo", "cashback", "voucher", "admin", "biaya", "gratis"] }
+    ];
+
+    function detectAspects(text) {
+      const lower = text.toLowerCase();
+      const found = ASPECT_RULES.filter(r => r.keys.some(k => lower.includes(k))).map(r => r.tag);
+      return found.length ? found : ["Umum"];
+    }
+
+    function renderHighlight(text) {
+      const escaped = escapeHtml(text);
+      const posRegex = new RegExp(`\\b(${POS_WORDS.join("|")})\\b`, "gi");
+      const negRegex = new RegExp(`\\b(${NEG_WORDS.join("|")})\\b`, "gi");
+      return escaped
+        .replace(posRegex, m => `<mark class="px-1 rounded bg-emerald-500/25 text-emerald-200">${m}</mark>`)
+        .replace(negRegex, m => `<mark class="px-1 rounded bg-rose-500/25 text-rose-200">${m}</mark>`);
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function updateCharCount() {
+      document.getElementById("char-count").textContent = `${document.getElementById("review-input").value.length} karakter`;
+    }
+
+    function handlePredictShortcut(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        predict();
+      }
+    }
+
+    function switchTab(name) {
+      tabNames.forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== name);
+        const btn = document.getElementById(`btn-${t}`);
+        btn.className = t === name
+          ? "px-3.5 py-1.5 rounded-lg text-sm font-medium bg-sky-500 text-slate-950 shadow-sm"
+          : "px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+      });
+      if ((name === "evaluasi" || name === "eda") && !loadedExtra) {
+        loadDashboardData();
+        loadedExtra = true;
+      }
+    }
+
+    function setExample(text) {
+      document.getElementById("review-input").value = text;
+      updateCharCount();
+    }
+
+    function updateSessionBar() {
+      const total = historyItems.length;
+      document.getElementById("history-count").textContent = `${total} ulasan`;
+      if (!total) {
+        ["bar-pos", "bar-neu", "bar-neg"].forEach(id => (document.getElementById(id).style.width = "0%"));
+        return;
+      }
+      const pos = historyItems.filter(i => i.sentiment === "Positif").length;
+      const neu = historyItems.filter(i => i.sentiment === "Netral").length;
+      const neg = historyItems.filter(i => i.sentiment === "Negatif").length;
+      document.getElementById("bar-pos").style.width = `${(pos / total) * 100}%`;
+      document.getElementById("bar-neu").style.width = `${(neu / total) * 100}%`;
+      document.getElementById("bar-neg").style.width = `${(neg / total) * 100}%`;
+    }
+
+    function renderHistory() {
+      const el = document.getElementById("history-list");
+      const filter = document.getElementById("history-filter")?.value || "ALL";
+      updateSessionBar();
+      const filtered = filter === "ALL" ? historyItems : historyItems.filter(i => i.sentiment === filter);
+      if (!filtered.length) {
+        el.innerHTML = "<p>Belum ada ulasan yang cocok pada sesi ini.</p>";
+        return;
+      }
+      el.innerHTML = filtered.slice(0, 8).map(item => `
+        <div onclick="setExample('${escapeAttr(item.text)}'); switchTab('prediksi');" class="cursor-pointer flex items-center justify-between gap-3 bg-slate-950/70 border border-slate-800/80 hover:border-slate-700 rounded-xl px-3 py-2 transition">
+          <span class="truncate text-slate-300">${escapeHtml(item.text)}</span>
+          <span class="shrink-0 px-2.5 py-0.5 rounded-full font-semibold bg-slate-800 text-sky-300">${escapeHtml(item.sentiment)}</span>
+        </div>
+      `).join("");
+    }
+
+    function clearHistory() {
+      historyItems.length = 0;
+      renderHistory();
+      toast("Riwayat sesi direset");
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportHistoryCsv() {
+      if (!historyItems.length) return toast("Belum ada data untuk di-export");
+      const rows = [["text", "sentiment", "aspects", "latency_ms"]];
+      historyItems.forEach(i => rows.push([
+        `"${String(i.text).replace(/"/g, '""')}"`,
+        i.sentiment,
+        `"${(i.aspects || []).join("; ")}"`,
+        i.latency ?? ""
+      ]));
+      downloadFile("sentiment-dana-session.csv", rows.map(r => r.join(",")).join("\n"), "text/csv;charset=utf-8;");
+      toast("CSV sesi diunduh");
+    }
+
+    function exportHistoryJson() {
+      if (!historyItems.length) return toast("Belum ada data untuk di-export");
+      downloadFile("sentiment-dana-session.json", JSON.stringify(historyItems, null, 2), "application/json");
+      toast("JSON sesi diunduh");
+    }
+
+    function copyMarkdownReport() {
+      if (!historyItems.length) return toast("Belum ada data untuk laporan MD");
+      const total = historyItems.length;
+      const pos = historyItems.filter(i => i.sentiment === "Positif").length;
+      const neu = historyItems.filter(i => i.sentiment === "Netral").length;
+      const neg = historyItems.filter(i => i.sentiment === "Negatif").length;
+      const lines = [
+        "# Laporan Sesi Analisis Sentimen DANA",
+        `- Total ulasan: **${total}** (Positif: ${pos}, Netral: ${neu}, Negatif: ${neg})`,
+        "",
+        "| Ulasan | Sentimen | Aspek | Latensi |",
+        "| --- | --- | --- | --- |",
+        ...historyItems.slice(0, 15).map(i => `| ${String(i.text).replace(/\|/g, "\\|")} | ${i.sentiment} | ${(i.aspects || []).join(", ")} | ${i.latency ?? "-"} ms |`)
+      ];
+      navigator.clipboard?.writeText(lines.join("\n"));
+      toast("Laporan Markdown disalin");
+    }
+
+    function copyResult() {
+      if (!lastResultText) return;
+      navigator.clipboard?.writeText(lastResultText);
+      const btn = document.getElementById("copy-btn");
+      btn.textContent = "Tersalin!";
+      setTimeout(() => (btn.textContent = "Salin"), 1500);
+    }
+
+    async function predict(customText = null) {
+      const text = (customText ?? document.getElementById("review-input").value).trim();
+      const errEl = document.getElementById("error-msg");
+      const badge = document.getElementById("result-badge");
+      const confPill = document.getElementById("confidence-pill");
+      const marginText = document.getElementById("margin-text");
+      const probBars = document.getElementById("prob-bars");
+      const copyBtn = document.getElementById("copy-btn");
+      errEl.classList.add("hidden");
+      confPill.classList.add("hidden");
+      marginText.textContent = "";
+
+      if (!text) {
+        errEl.textContent = "Silakan masukkan teks ulasan terlebih dahulu.";
+        errEl.classList.remove("hidden");
+        return { ok: false, error: "Teks kosong" };
+      }
+
+      const aspects = detectAspects(text);
+      document.getElementById("aspect-tags").innerHTML = aspects.map(a =>
+        `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">${escapeHtml(a)}</span>`
+      ).join("");
+      document.getElementById("highlighted-text").innerHTML = renderHighlight(text);
+
+      badge.className = "inline-flex items-center px-4 py-2 rounded-full text-sm font-bold bg-slate-800 text-slate-300";
+      badge.textContent = "Menganalisis...";
+      const t0 = performance.now();
+
+      try {
+        const res = await fetch(`${API_BASE}/api/predict`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text })
+        });
+        const data = await res.json();
+        const latency = Math.round(performance.now() - t0);
+        document.getElementById("latency-val").textContent = `${latency} ms`;
+
+        if (!res.ok) throw new Error(data.detail || "Gagal memproses prediksi.");
+
+        const s = data.sentiment;
+        let color = "bg-slate-700 text-slate-100";
+        if (s === "Positif") color = "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+        if (s === "Netral") color = "bg-amber-500/20 text-amber-300 border border-amber-500/40";
+        if (s === "Negatif") color = "bg-rose-500/20 text-rose-300 border border-rose-500/40";
+        badge.className = `inline-flex items-center px-4 py-2 rounded-full text-sm font-bold ${color}`;
+        badge.textContent = `Sentimen: ${s}`;
+
+        const probs = [...(data.probabilities || [])].sort((a, b) => b.probability - a.probability);
+        const margin = typeof data.confidence_margin === "number"
+          ? data.confidence_margin
+          : (probs.length >= 2 ? +(probs[0].probability - probs[1].probability).toFixed(2) : null);
+        if (margin !== null) {
+          marginText.textContent = `Margin probabilitas: ${margin}%`;
+          if (margin < 12) confPill.classList.remove("hidden");
+        }
+
+        probBars.innerHTML = probs.map(p => `
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300">${escapeHtml(p.label)}</span>
+              <span class="text-slate-400 font-mono">${p.probability}%</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+              <div class="bg-sky-400 h-2 rounded-full transition-all duration-500" style="width: ${p.probability}%"></div>
+            </div>
+          </div>
+        `).join("");
+
+        lastResultText = `Ulasan: "${text}" -> ${s} | Aspek: ${aspects.join(", ")}`;
+        copyBtn.classList.remove("hidden");
+
+        historyItems.unshift({ text, sentiment: s, aspects, latency });
+        renderHistory();
+        return { ok: true, sentiment: s, probs, aspects, latency };
+      } catch (err) {
+        badge.className = "inline-flex items-center px-4 py-2 rounded-full text-sm font-bold bg-rose-500/20 text-rose-300";
+        badge.textContent = "Error";
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+        return { ok: false, error: err.message };
+      }
+    }
+
+    function fillBatchSample() {
+      document.getElementById("batch-input").value = [
+        "Top up DANA cepat banget dan bebas admin!",
+        "Saldo kepotong tapi transaksi QRIS gagal terus",
+        "Lumayan bagus, cuma kadang loading agak lama",
+        "Customer service responsif, masalah langsung beres"
+      ].join("\n");
+    }
+
+    function parseCsvQuoted(raw) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < raw.length; i++) {
+        const ch = raw[i], next = raw[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; continue; }
+        if (ch === '"') { inQuotes = !inQuotes; continue; }
+        if (ch === "," && !inQuotes) { row.push(cell); cell = ""; continue; }
+        if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cell);
+          if (row.some(c => c.trim())) rows.push(row);
+          row = []; cell = ""; continue;
+        }
+        cell += ch;
+      }
+      if (cell.length || row.length) { row.push(cell); if (row.some(c => c.trim())) rows.push(row); }
+      return rows;
+    }
+
+    function handleBatchFile(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const raw = String(reader.result || "");
+        let lines = [];
+        if (file.name.endsWith(".jsonl")) {
+          lines = raw.split(/\r?\n/).map(l => {
+            try { const o = JSON.parse(l); return o.text || o.review || o.content || ""; } catch { return ""; }
+          }).filter(Boolean);
+        } else {
+          const rows = parseCsvQuoted(raw);
+          const header = (rows[0] || []).map(h => h.trim().toLowerCase());
+          const colIdx = ["text", "review", "content", "ulasan"].reduce((acc, k) => acc >= 0 ? acc : header.indexOf(k), -1);
+          const start = colIdx >= 0 ? 1 : 0;
+          lines = rows.slice(start).map(r => (colIdx >= 0 ? r[colIdx] : r[0]) || "").map(s => s.trim()).filter(Boolean);
+        }
+        document.getElementById("batch-input").value = lines.join("\n");
+        toast(`Dimuat ${lines.length} baris dari ${file.name}`);
+      };
+      reader.readAsText(file);
+    }
+
+    async function predictSingleFallback(text) {
+      const res = await fetch(`${API_BASE}/api/predict`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+      return data.sentiment;
+    }
+
+    async function runBatch() {
+      const lines = document.getElementById("batch-input").value
+        .split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      if (!lines.length) return toast("Masukkan minimal 1 baris ulasan");
+
+      const btn = document.getElementById("batch-btn");
+      const progWrap = document.getElementById("batch-progress-wrap");
+      const progBar = document.getElementById("batch-progress-bar");
+      const progText = document.getElementById("batch-progress-text");
+      const errNote = document.getElementById("batch-error-note");
+
+      btn.disabled = true;
+      btn.textContent = "Memproses...";
+      errNote.classList.add("hidden");
+      progWrap.classList.remove("hidden");
+
+      const results = [];
+      const chunkSize = 25;
+      let lastErr = "";
+
+      for (let i = 0; i < lines.length; i += chunkSize) {
+        const chunk = lines.slice(i, i + chunkSize);
+        const t0 = performance.now();
+        try {
+          const res = await fetch(`${API_BASE}/api/predict/batch`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ texts: chunk })
+          });
+          if (res.status === 404) {
+            for (const text of chunk) {
+              const s0 = performance.now();
+              const sentiment = await predictSingleFallback(text);
+              const aspects = detectAspects(text);
+              const latency = Math.round(performance.now() - s0);
+              results.push({ text, sentiment, aspects, latency });
+              historyItems.unshift({ text, sentiment, aspects, latency });
+            }
+          } else {
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+            const latency = Math.round((performance.now() - t0) / chunk.length);
+            (data.results || []).forEach((item, idx) => {
+              const text = chunk[idx];
+              const aspects = detectAspects(text);
+              results.push({ text, sentiment: item.sentiment, aspects, latency });
+              historyItems.unshift({ text, sentiment: item.sentiment, aspects, latency });
+            });
+          }
+        } catch (err) {
+          lastErr = err.message || "Gagal menghubungi API batch";
+          for (const text of chunk) {
+            const aspects = detectAspects(text);
+            results.push({ text, sentiment: "Error", aspects, latency: 0 });
+          }
+        }
+        const pct = Math.min(100, Math.round(((i + chunk.length) / lines.length) * 100));
+        progBar.style.width = `${pct}%`;
+        progText.textContent = `${pct}%`;
+      }
+
+      if (lastErr) {
+        errNote.textContent = `Detail error: ${lastErr}. Pastikan Uvicorn sudah di-restart setelah update api/index.py.`;
+        errNote.classList.remove("hidden");
+      }
+
+      lastBatchResults = results;
+      renderHistory();
+      renderBatchSummary();
+      renderBatchTable();
+      document.getElementById("batch-filter").classList.remove("hidden");
+      ["batch-pdf-btn", "batch-csv-btn", "batch-json-btn"].forEach(id =>
+        document.getElementById(id).classList.remove("hidden")
+      );
+      btn.disabled = false;
+      btn.textContent = "Jalankan Batch";
+      toast(`Batch selesai (${results.length} ulasan)`);
+    }
+
+    function renderBatchSummary() {
+      const counts = lastBatchResults.reduce((acc, r) => ((acc[r.sentiment] = (acc[r.sentiment] || 0) + 1), acc), {});
+      document.getElementById("batch-summary").innerHTML = Object.entries(counts)
+        .map(([k, v]) => `<span class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-200">${escapeHtml(k)}: <b>${v}</b></span>`)
+        .join("");
+    }
+
+    function renderBatchTable() {
+      const filter = document.getElementById("batch-filter")?.value || "ALL";
+      const rows = filter === "ALL" ? lastBatchResults : lastBatchResults.filter(r => r.sentiment === filter);
+      document.getElementById("batch-results").innerHTML = `
+        <table class="w-full border-collapse text-xs">
+          <thead>
+            <tr class="text-left text-slate-400 border-b border-slate-800">
+              <th class="py-2 px-3">Ulasan</th>
+              <th class="py-2 px-3">Sentimen</th>
+              <th class="py-2 px-3">Aspek</th>
+              <th class="py-2 px-3">Latensi</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr class="border-b border-slate-800/60">
+                <td class="py-2 px-3 text-slate-200">${escapeHtml(r.text)}</td>
+                <td class="py-2 px-3 font-semibold ${r.sentiment === "Error" ? "text-rose-400" : "text-sky-300"}">${escapeHtml(r.sentiment)}</td>
+                <td class="py-2 px-3 text-indigo-300">${escapeHtml((r.aspects || []).join(", "))}</td>
+                <td class="py-2 px-3 font-mono text-slate-400">${r.latency} ms</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>`;
+    }
+
+    function exportBatchPdf() {
+      if (!lastBatchResults.length) return toast("Jalankan batch dulu sebelum download PDF");
+      const jsPDF = window.jspdf?.jsPDF;
+      if (!jsPDF) {
+        const prevTitle = document.title;
+        document.title = "Batch-Sentiment-DANA";
+        window.print();
+        setTimeout(() => (document.title = prevTitle), 500);
+        return;
+      }
+      const doc = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
+      const counts = lastBatchResults.reduce((acc, r) => ((acc[r.sentiment] = (acc[r.sentiment] || 0) + 1), acc), {});
+      const summaryLine = Object.entries(counts).map(([k, v]) => `${k}: ${v}`).join(" | ");
+
+      doc.setFontSize(15);
+      doc.text("Laporan Batch Analisis Sentimen DANA", 40, 46);
+      doc.setFontSize(10);
+      doc.text(`Total: ${lastBatchResults.length} | ${summaryLine}`, 40, 64);
+
+      if (typeof doc.autoTable === "function") {
+        doc.autoTable({
+          startY: 80,
+          head: [["Ulasan", "Sentimen", "Aspek", "Latensi"]],
+          body: lastBatchResults.map(r => [r.text, r.sentiment, (r.aspects || []).join(", "), `${r.latency ?? 0} ms`]),
+          styles: { fontSize: 8, cellPadding: 5 },
+          headStyles: { fillColor: [2, 132, 199] }
+        });
+        doc.save("batch-sentiment-dana.pdf");
+        toast("PDF batch diunduh");
+      } else {
+        window.print();
+      }
+    }
+
+    function exportBatchCsv() {
+      if (!lastBatchResults.length) return toast("Belum ada hasil batch");
+      const rows = [["text", "sentiment", "aspects", "latency_ms"]];
+      lastBatchResults.forEach(r => rows.push([
+        `"${String(r.text).replace(/"/g, '""')}"`,
+        r.sentiment,
+        `"${(r.aspects || []).join("; ")}"`,
+        r.latency ?? ""
+      ]));
+      downloadFile("batch-sentiment-dana.csv", rows.map(r => r.join(",")).join("\n"), "text/csv;charset=utf-8;");
+      toast("CSV batch diunduh");
+    }
+
+    function exportBatchJson() {
+      if (!lastBatchResults.length) return toast("Belum ada hasil batch");
+      downloadFile("batch-sentiment-dana.json", JSON.stringify(lastBatchResults, null, 2), "application/json");
+      toast("JSON batch diunduh");
+    }
+
+    async function loadDashboardData() {
+      const mRes = await fetch(`${API_BASE}/api/metrics`);
+      const metrics = await mRes.json();
+      const container = document.getElementById("metrics-container");
+      container.innerHTML = "";
+      Object.entries(metrics).forEach(([key, val]) => {
+        if (!Array.isArray(val) || val.length === 0) return;
+        const cols = Object.keys(val[0]);
+        const thead = cols.map(c => `<th class="px-3 py-2 text-left text-xs font-semibold text-slate-400 border-b border-slate-800">${escapeHtml(c)}</th>`).join("");
+        const tbody = val.map(row => `<tr>${cols.map(c => `<td class="px-3 py-2 text-xs text-slate-200 border-b border-slate-800/60">${escapeHtml(row[c])}</td>`).join("")}</tr>`).join("");
+        container.innerHTML += `
+          <div class="glass-card border border-slate-800 rounded-2xl p-5 overflow-x-auto">
+            <h3 class="text-sm font-semibold text-sky-400 mb-3">${escapeHtml(key)}</h3>
+            <table class="w-full border-collapse"><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table>
+          </div>`;
+      });
+      const fRes = await fetch(`${API_BASE}/api/figures-list`);
+      cachedFigs = await fRes.json();
+      filterFigures();
+    }
+
+    function filterFigures() {
+      const qEval = (document.getElementById("filter-eval")?.value || "").toLowerCase();
+      const qEda = (document.getElementById("filter-eda")?.value || "").toLowerCase();
+      document.getElementById("eval-figures").innerHTML = (cachedFigs.evaluation || [])
+        .filter(s => s.toLowerCase().includes(qEval)).map(renderFigureCard).join("");
+      document.getElementById("eda-figures").innerHTML = (cachedFigs.eda || [])
+        .filter(s => s.toLowerCase().includes(qEda)).map(renderFigureCard).join("");
+    }
+
+    function renderFigureCard(src) {
+      return `
+        <div onclick="openModal('${escapeAttr(src)}')" class="group cursor-pointer glass-card border border-slate-800 hover:border-sky-500/50 rounded-2xl p-3 transition">
+          <img src="${escapeAttr(src)}" class="w-full rounded-xl group-hover:scale-[1.01] transition" alt="${escapeAttr(src)}" />
+          <p class="text-[11px] font-mono text-slate-400 mt-2 truncate">${escapeHtml(src)}</p>
+        </div>`;
+    }
+
+    function openModal(src) {
+      document.getElementById("modal-img").src = src;
+      document.getElementById("modal-caption").textContent = src;
+      const m = document.getElementById("img-modal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+    function closeModal() {
+      const m = document.getElementById("img-modal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+
+    const cmdActions = [
+      { label: "Buka Tab Prediksi", run: () => switchTab("prediksi") },
+      { label: "Buka Tab Batch Tester", run: () => switchTab("batch") },
+      { label: "Buka Tab Evaluasi", run: () => switchTab("evaluasi") },
+      { label: "Buka Tab EDA", run: () => switchTab("eda") },
+      { label: "Download PDF Batch", run: () => exportBatchPdf() },
+      { label: "Copy Laporan Markdown", run: () => copyMarkdownReport() },
+      { label: "Export Riwayat CSV", run: () => exportHistoryCsv() },
+      { label: "Export Riwayat JSON", run: () => exportHistoryJson() },
+      { label: "Reset Riwayat Sesi", run: () => clearHistory() }
+    ];
+
+    function openCmd() {
+      const m = document.getElementById("cmd-modal");
+      m.classList.remove("hidden"); m.classList.add("flex");
+      const inp = document.getElementById("cmd-search");
+      inp.value = ""; renderCmdList(); inp.focus();
+    }
+    function closeCmd() {
+      const m = document.getElementById("cmd-modal");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+    function renderCmdList() {
+      const q = document.getElementById("cmd-search").value.toLowerCase();
+      const filtered = cmdActions.filter(a => a.label.toLowerCase().includes(q));
+      const el = document.getElementById("cmd-list");
+      el.innerHTML = filtered.map((a, idx) =>
+        `<button onclick="runCmd(${idx})" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-slate-200 transition">${escapeHtml(a.label)}</button>`
+      ).join("") || `<p class="px-3 py-2 text-slate-500">Tidak ada aksi cocok.</p>`;
+      el._filtered = filtered;
+    }
+    function runCmd(idx) {
+      const item = document.getElementById("cmd-list")._filtered?.[idx];
+      closeCmd(); item?.run();
+    }
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let rec = null;
+    if (SpeechRec) {
+      document.getElementById("mic-btn").classList.remove("hidden");
+      rec = new SpeechRec(); rec.lang = "id-ID";
+      rec.onresult = (ev) => { setExample(ev.results[0]?.[0]?.transcript || ""); toast("Suara terdeteksi"); };
+    }
+    function toggleVoice() { if (rec) { rec.start(); toast("Mendengarkan..."); } }
+
+    function toggleChat() { document.getElementById("chat-panel").classList.toggle("hidden"); }
+    function appendChat(role, html) {
+      const box = document.getElementById("chat-messages");
+      const div = document.createElement("div");
+      div.className = role === "user"
+        ? "ml-auto max-w-[85%] bg-sky-500 text-slate-950 font-medium rounded-xl p-2.5"
+        : "mr-auto max-w-[90%] bg-slate-800/90 text-slate-200 rounded-xl p-2.5";
+      div.innerHTML = html;
+      box.appendChild(div); box.scrollTop = box.scrollHeight;
+    }
+    function quickChat(text) { document.getElementById("chat-input").value = text; sendChat(new Event("submit")); }
+
+    async function sendChat(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const msg = input.value.trim();
+      if (!msg) return;
+      input.value = "";
+      appendChat("user", escapeHtml(msg));
+      const lower = msg.toLowerCase();
+
+      if (lower.includes("ringkas")) {
+        const total = historyItems.length;
+        if (!total) return appendChat("bot", "Belum ada ulasan yang diuji di sesi ini.");
+        const pos = historyItems.filter(i => i.sentiment === "Positif").length;
+        const neu = historyItems.filter(i => i.sentiment === "Netral").length;
+        const neg = historyItems.filter(i => i.sentiment === "Negatif").length;
+        return appendChat("bot", `Dari <b>${total}</b> ulasan: Positif <b>${pos}</b>, Netral <b>${neu}</b>, Negatif <b>${neg}</b>.`);
+      }
+      if (lower.includes("export md") || lower.includes("laporan")) { copyMarkdownReport(); return appendChat("bot", "Laporan MD disalin."); }
+      if (lower.includes("pdf")) { exportBatchPdf(); return appendChat("bot", "Menyiapkan PDF batch."); }
+      if (lower.includes("batch")) { switchTab("batch"); return appendChat("bot", "Tab <b>Batch</b> dibuka."); }
+      if (lower.includes("evaluasi")) { switchTab("evaluasi"); return appendChat("bot", "Tab <b>Evaluasi</b> dibuka."); }
+      if (lower.includes("eda")) { switchTab("eda"); return appendChat("bot", "Tab <b>EDA</b> dibuka."); }
+      if (lower.startsWith("uji:") || lower.includes("prediksi")) {
+        const sample = msg.replace(/^uji:\s*/i, "").trim() || "Top up saldo cepat tapi gagal bayar QRIS";
+        switchTab("prediksi"); setExample(sample);
+        const res = await predict(sample);
+        return appendChat("bot", res.ok ? `Hasil: <b>${escapeHtml(res.sentiment)}</b> (${res.latency} ms).` : `Gagal: ${escapeHtml(res.error)}.`);
+      }
+      try {
+        const r = await fetch(`${API_BASE}/api/chat`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: msg, history: historyItems.slice(0, 10) })
+        });
+        if (r.ok) { const d = await r.json(); if (d.reply) return appendChat("bot", escapeHtml(d.reply)); }
+      } catch {}
+      appendChat("bot", "Coba: <b>Ringkas sesi</b>, <b>Export md</b>, <b>PDF</b>, atau <b>Uji: [ulasan]</b>.");
+    }
+
+    function escapeHtml(v) {
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function escapeAttr(v) { return escapeHtml(v).replace(/'/g, "&#39;"); }
+
+    async function checkHealth() {
+      const el = document.getElementById("api-status");
+      try {
+        const res = await fetch(`${API_BASE}/api/health`);
+        if (!res.ok) throw new Error();
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>API Online</span>`;
+      } catch {
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>API Offline</span>`;
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmd(); }
+      else if (e.key === "Escape") { closeCmd(); closeModal(); }
+    });
+
+    checkHealth();
+  </script>
+</body>
+</html>
