@@ -1,137 +1,155 @@
+
+===== CELL 2 (code) =====
 Setup selesai. Gold dir: D:\NLP\sentiment-dana\dataset\gold
+
+===== CELL 4 (code) =====
 === PROCESSED (n=15,713) ===
- confidence: {'high': 9468, 'low': 4362, 'medium': 1883}
- mismatch: 1,208 (7.69%)
+ confidence: {'high': 10065, 'low': 3587, 'medium': 2061}
+ mismatch: 1,277 (8.13%)
 sentiment   negatif  netral  positif
 confidence                          
-high           5414       0     4054
-low            1945     322     2095
-medium         1225     192      466
+high           5888       0     4177
+low            1452     251     1884
+medium         1324     288      449
 
-=== TRAIN (n=11,819) ===
- confidence: {'high': 7047, 'low': 3301, 'medium': 1471}
- mismatch: 942 (7.97%)
+=== TRAIN (n=11,784) ===
+ confidence: {'high': 7511, 'low': 2665, 'medium': 1608}
+ mismatch: 992 (8.42%)
 sentiment   negatif  netral  positif
 confidence                          
-high           4232       0     2815
-low            1533     257     1511
-medium          965     142      364
+high           4616       0     2895
+low            1132     193     1340
+medium         1034     224      350
 
-=== TEST (n=2,955) ===
- confidence: {'high': 1795, 'low': 796, 'medium': 364}
- mismatch: 230 (7.78%)
+=== TEST (n=2,947) ===
+ confidence: {'high': 1883, 'low': 664, 'medium': 400}
+ mismatch: 246 (8.35%)
 sentiment   negatif  netral  positif
 confidence                          
-high           1094       0      701
-low             361      58      377
-medium          228      42       94
+high           1166       0      717
+low             275      51      338
+medium          255      53       92
 
         split sentiment confidence  mismatch     n  pct_of_split
-0   processed   negatif       high     False  5414         34.46
-1   processed   negatif        low     False  1945         12.38
-2   processed   negatif     medium     False   261          1.66
-3   processed   negatif     medium      True   964          6.14
-4   processed    netral        low     False   322          2.05
-5   processed    netral     medium     False   192          1.22
-6   processed   positif       high     False  4054         25.80
-7   processed   positif        low     False  2095         13.33
-8   processed   positif     medium     False   222          1.41
-9   processed   positif     medium      True   244          1.55
-10      train   negatif       high     False  4232         35.81
-11      train   negatif        low     False  1533         12.97
-12      train   negatif     medium     False   212          1.79
-13      train   negatif     medium      True   753          6.37
-14      train    netral        low     False   257          2.17
-15      train    netral     medium     False   142          1.20
-16      train   positif       high     False  2815         23.82
-17      train   positif        low     False  1511         12.78
-18      train   positif     medium     False   175          1.48
-19      train   positif     medium      True   189          1.60
-
+0   processed   negatif       high     False  5888         37.47
+1   processed   negatif        low     False  1452          9.24
+2   processed   negatif     medium     False   295          1.88
+3   processed   negatif     medium      True  1029          6.55
+4   processed    netral        low     False   251          1.60
+5   processed    netral     medium     False   288          1.83
+6   processed   positif       high     False  4177         26.58
+7   processed   positif        low     False  1884         11.99
+8   processed   positif     medium     False   201          1.28
+9   processed   positif     medium      True   248          1.58
+10      train   negatif       high     False  4616         39.17
+11      train   negatif        low     False  1132          9.61
+12      train   negatif     medium     False   233          1.98
+13      train   negatif     medium      True   801          6.80
+14      train    netral        low     False   193          1.64
+15      train    netral     medium     False   224          1.90
+16      train   positif       high     False  2895         24.57
+17      train   positif        low     False  1340         11.37
+18      train   positif     medium     False   159          1.35
+19      train   positif     medium      True   191          1.62
 
 === SUMBER LABEL (train & test) ===
-   split           source     n  ...  skor_1_2  skor_3  skor_4_5
-0  train  fallback_rating  3301  ...      1533     257      1511
-1  train      kata_netral   111  ...        68       4        39
-2  train    leksikon_lain  7989  ...      4003     476      3510
-3  train      tie_pos_neg   418  ...       212      31       175
-4   test  fallback_rating   796  ...       361      58       377
-5   test      kata_netral    31  ...        15       2        14
-6   test    leksikon_lain  2025  ...      1028     134       863
-7   test      tie_pos_neg   103  ...        47      11        45
+   split           source     n  pct_of_split  negatif  netral  positif  \
+0  train  fallback_rating  2665         22.62     1132     193     1340   
+1  train      kata_netral   183          1.55        0     183        0   
+2  train    leksikon_lain  8503         72.16     5417       0     3086   
+3  train      tie_pos_neg   433          3.67      233      41      159   
+4   test  fallback_rating   664         22.53      275      51      338   
+5   test      kata_netral    42          1.43        0      42        0   
+6   test    leksikon_lain  2129         72.24     1361       0      768   
+7   test      tie_pos_neg   112          3.80       60      11       41   
 
-[8 rows x 10 columns]
-
-train: label netral dari tie=31 | di antaranya skor 1-2: 0 | skor 4-5: 0
+   skor_1_2  skor_3  skor_4_5  
+0      1132     193      1340  
+1        97      11        75  
+2      4343     530      3630  
+3       233      41       159  
+4       275      51       338  
+5        19       3        20  
+6      1098     132       899  
+7        60      11        41  
+train: label netral dari tie=41 | di antaranya skor 1-2: 0 | skor 4-5: 0
 test: label netral dari tie=11 | di antaranya skor 1-2: 0 | skor 4-5: 0
 Saved label_audit_summary.csv, neutral_label_source_summary.csv, label_confidence_distribution.png
+
+===== CELL 6 (code) =====
 Jumlah populasi per kategori (processed):
-  mismatch_negatif_skor_tinggi: 964
-  mismatch_positif_skor_rendah: 244
+  mismatch_negatif_skor_tinggi: 1,029
+  mismatch_positif_skor_rendah: 248
   netral_tie_skor_rendah: 0
   netral_tie_skor_tinggi: 0
-  low_confidence_rating_fallback: 4,362
+  low_confidence_rating_fallback: 3,587
 
 Contoh 3 baris per kategori:
 
 === MISMATCH_NEGATIF_SKOR_TINGGI ===
-  [train|skor 5|label negatif|conf medium|pos=0,neg=1,neu=0] dana ku ada yg nga bisa login ada salldo nya nomer hilang kendala otp
-  [train|skor 4|label negatif|conf medium|pos=3,neg=4,neu=0] akhir-akhir ini dana suka ga jelas, suka transaksi sendiri. padahal di my bills itu ga ada tagihan dan pembayaran atau transaksi y
-  [train|skor 4|label negatif|conf medium|pos=0,neg=1,neu=0] ga jelas tagihan dana cicil sudah lunas tapi di kira belum di lunasin aneh banget, udah lapor ke diana udah lapor ke email ga ada 
+  [train|skor 5|label negatif|conf medium|pos=0,neg=1,neu=0] hallooooooo tidak bisa bertransaksi ini gimana ?
+  [train|skor 5|label negatif|conf medium|pos=0,neg=2,neu=0] gimana ini kita transfer tapi ga masuk ke orang nya, di saldo ke sedot, kecewa si sama apk dana ini
+  [train|skor 5|label negatif|conf medium|pos=0,neg=2,neu=0] tidak bisa digunakan dana cicil ya padahal dah lama saya transaksi di dana
 
 === MISMATCH_POSITIF_SKOR_RENDAH ===
-  [train|skor 1|label positif|conf medium|pos=1,neg=0,neu=1] tolong kepada pihak dana kenpa akun dana saya tiba2 ada tagihan yang tidak wajar padahal saya tidak pernh mencairkan dana cicil sa
-  [test|skor 1|label positif|conf medium|pos=1,neg=0,neu=1] aplikasi dana sangat membantu tidak usaha ke bank atau bawa ATM cukup dengan dana baik pengiriman maupun pengambilan mksih
-  [train|skor 1|label positif|conf medium|pos=1,neg=0,neu=0] tolong di perbaiki dong aplikasinya masa mau buka detail transaksi ngga bisa padhl sinyal juga bagus
+  [test|skor 2|label positif|conf medium|pos=2,neg=1,neu=0] masa dana instan saya habis pelunasan tidak bisa ajukan lagi kalau dana instan saya baik kembali saya rating 5 bintang lg
+  [train|skor 2|label positif|conf medium|pos=2,neg=0,neu=0] aman dan nyaman
+  [test|skor 1|label positif|conf medium|pos=1,neg=0,neu=0] apasi apk gajelas katanya apk aman 100% ini malah tiba" saldonya ke ambil sendiri oleh apk UC Drive padahal saya ga ada apk UC DRI
 
 === LOW_CONFIDENCE_RATING_FALLBACK ===
-  [train|skor 1|label negatif|conf low|pos=0,neg=0,neu=0] woi perketat dong uang gw ilang nih 😔
-  [train|skor 3|label netral|conf low|pos=0,neg=0,neu=0] ko gx bisa di buka fiturnya ..terus setruk pengiriman pun gx bisa di buka
-  [train|skor 1|label negatif|conf low|pos=0,neg=0,neu=0] kebanyakan gangguan kasian pelanggan
+  [train|skor 5|label positif|conf low|pos=0,neg=0,neu=0] bgus skli bos
+  [train|skor 1|label negatif|conf low|pos=0,neg=0,neu=0] layanan dana cicil ngx jelas
+  [train|skor 2|label negatif|conf low|pos=0,neg=0,neu=0] gercep 👍
 
 Saved label_audit_samples.csv
+
+===== CELL 8 (code) =====
 gelisah in POSITIVE_WORDS: False
 top in POSITIVE_WORDS   : False
 
 === TRAIN ===
-Baris dengan token 'top'            : 185
-  di antaranya frasa 'top up'       : 151
-  label baris top-up: {'negatif': 121, 'positif': 27, 'netral': 3}
-  mismatch positif yang kena 'top'  : 9/189
+Baris dengan token 'top'            : 180
+  di antaranya frasa 'top up'       : 152
+  label baris top-up: {'negatif': 123, 'positif': 25, 'netral': 4}
+  mismatch positif yang kena 'top'  : 10/191
 Baris dengan kata 'gelisah'         : 0
 
 === TEST ===
-Baris dengan token 'top'            : 43
-  di antaranya frasa 'top up'       : 35
-  label baris top-up: {'negatif': 26, 'positif': 7, 'netral': 2}
-  mismatch positif yang kena 'top'  : 3/49
+Baris dengan token 'top'            : 42
+  di antaranya frasa 'top up'       : 34
+  label baris top-up: {'negatif': 31, 'positif': 2, 'netral': 1}
+  mismatch positif yang kena 'top'  : 0/51
 Baris dengan kata 'gelisah'         : 0
-   split  n_rows  ...  mismatch_positif_total  rows_gelisah
-0  train   11819  ...                     189             0
-1   test    2955  ...                      49             0
+   split  n_rows  rows_token_top  rows_top_up  topup_label_positif  \
+0  train   11784             180          152                   25   
+1   test    2947              42           34                    2   
 
-[2 rows x 9 columns]
+   topup_label_negatif  mismatch_positif_kena_top  mismatch_positif_total  \
+0                  123                         10                     191   
+1                   31                          0                      51   
 
+   rows_gelisah  
+0             0  
+1             0  
 
 Contoh baris top-up berlabel positif dengan rating rendah (test):
-  [skor 1|pos=1,neg=0] apk aneh mau top up ke wallet lain ngk bisa tapi ke wallet dana lancar.
-  [skor 1|pos=1,neg=0] saya mengalami kenada top up dana di konter nya udah sukses tapi di akun saya belom masuk tolong di perbaiki kendala seperti ini d
-  [skor 1|pos=2,neg=1] ga banget top up e toll disini, pembayaran berhasil, saldo kepotong, tapi saldo e toll ga nambah, plis lah, kalo ada gangguan gaga
 
 Saved lexicon_bug_audit.csv
+
+===== CELL 10 (code) =====
 Overlap content         : 0
 Overlap content_en      : 0
 Overlap text_clean      : 0
 Overlap text_normalized : 0
 Overlap text_svm        : 0
 Overlap text_indobert   : 0
-Duplikat internal train: content=0 | content_en(alnum)=8
-Duplikat internal test: content=0 | content_en(alnum)=3
+Duplikat internal train: content=0 | content_en(alnum)=11
+Duplikat internal test: content=0 | content_en(alnum)=0
 
-TF-IDF tersimpan: vocab=16,261 | refit train: vocab=16,261
+TF-IDF tersimpan: vocab=16,266 | refit train: vocab=16,266
 Vocabulary identik dengan TF-IDF yang di-fit pada TRAIN saja: True
 Maks selisih IDF vs refit-train: 0.0
-Token unik test yang tidak ada di vocabulary train: 1319
+Token unik test yang tidak ada di vocabulary train: 1317
                                        check   value status
 0                            overlap_content     0.0   PASS
 1                         overlap_content_en     0.0   PASS
@@ -140,13 +158,14 @@ Token unik test yang tidak ada di vocabulary train: 1319
 4                           overlap_text_svm     0.0   PASS
 5                      overlap_text_indobert     0.0   PASS
 6            duplikat_internal_train_content     0.0   PASS
-7   duplikat_internal_train_content_en_alnum     8.0   INFO
+7   duplikat_internal_train_content_en_alnum    11.0   INFO
 8             duplikat_internal_test_content     0.0   PASS
-9    duplikat_internal_test_content_en_alnum     3.0   INFO
+9    duplikat_internal_test_content_en_alnum     0.0   INFO
 10       tfidf_vocab_equals_train_only_refit     1.0   PASS
 11         tfidf_max_idf_diff_vs_train_refit     0.0   PASS
-12             test_only_tokens_not_in_vocab  1319.0   INFO
+12             test_only_tokens_not_in_vocab  1317.0   INFO
 
+===== CELL 12 (code) =====
 Gold subset dibuat: 200 sampel -> gold_subset_blind.csv & gold_subset_key.csv
 Distribusi sampel gold vs label silver (key):
 silver_label
@@ -156,17 +175,24 @@ netral     40
 Name: count, dtype: int64
 
 Pratinjau file blind (tanpa rating/label/prediksi):
-  sample_id                             review_id  ...  gold_label  catatan
-0      G001  e85905d0-e5be-46b5-8fbe-458b0521c51a  ...         NaN      NaN
-1      G002  5f7e74ad-953c-407a-b7e8-a7e5ee6254af  ...         NaN      NaN
-2      G003  89f1f9e0-f52c-4bb7-a657-79f354bb4906  ...         NaN      NaN
-3      G004  5ffc1a4e-bade-4287-a30d-9026868932f7  ...         NaN      NaN
-4      G005  22d6e472-046f-4edb-9401-19530ba9e119  ...         NaN      NaN
+  sample_id                             review_id  \
+0      G001  5d296af8-ad73-4098-b1e8-5f2b79f75213   
+1      G002  0c52e7f8-2f03-4280-b8bf-7bdfed237c65   
+2      G003  637e7b5e-ae15-4067-bc0c-75d56792e318   
+3      G004  96f92f31-fdaf-4d62-b087-c2d7d649efbc   
+4      G005  dddb425b-dcfc-48ff-841b-345f3d3926f5   
 
-[5 rows x 5 columns]
+                                             content  gold_label  catatan  
+0  chat Diana gak guna,help center juga sama ,mau...         NaN      NaN  
+1  saya beberapa kali dalam waktu beberapa hari i...         NaN      NaN  
+2  ini dana kenapa??saya transaksi qris saldo ber...         NaN      NaN  
+3            Aplikasi penyimpanan DANA yang terjamin         NaN      NaN  
+4                               bagus dan bermanfaat         NaN      NaN  
 
+===== CELL 14 (code) =====
 Belum ada anotasi gold_label yang terisi.
 Isi kolom gold_label (negatif / netral / positif) pada: D:\NLP\sentiment-dana\dataset\gold\gold_subset_blind.csv
 Jumlah sampel menunggu anotasi: 200
 
 NOTEBOOK_EXECUTION_FINISHED
+ELAPSED: 7.5s

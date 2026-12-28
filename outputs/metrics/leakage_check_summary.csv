@@ -6,9 +6,9 @@ overlap_text_normalized,0.0,PASS
 overlap_text_svm,0.0,PASS
 overlap_text_indobert,0.0,PASS
 duplikat_internal_train_content,0.0,PASS
-duplikat_internal_train_content_en_alnum,8.0,INFO
+duplikat_internal_train_content_en_alnum,11.0,INFO
 duplikat_internal_test_content,0.0,PASS
-duplikat_internal_test_content_en_alnum,3.0,INFO
+duplikat_internal_test_content_en_alnum,0.0,INFO
 tfidf_vocab_equals_train_only_refit,1.0,PASS
 tfidf_max_idf_diff_vs_train_refit,0.0,PASS
-test_only_tokens_not_in_vocab,1319.0,INFO
+test_only_tokens_not_in_vocab,1317.0,INFO

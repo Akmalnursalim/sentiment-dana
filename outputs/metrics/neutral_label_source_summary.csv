@@ -1,9 +1,9 @@
 ﻿split,source,n,pct_of_split,negatif,netral,positif,skor_1_2,skor_3,skor_4_5
-train,fallback_rating,3301,27.93,1533,257,1511,1533,257,1511
-train,kata_netral,111,0.94,0,111,0,68,4,39
-train,leksikon_lain,7989,67.59,4985,0,3004,4003,476,3510
-train,tie_pos_neg,418,3.54,212,31,175,212,31,175
-test,fallback_rating,796,26.94,361,58,377,361,58,377
-test,kata_netral,31,1.05,0,31,0,15,2,14
-test,leksikon_lain,2025,68.53,1275,0,750,1028,134,863
-test,tie_pos_neg,103,3.49,47,11,45,47,11,45
+train,fallback_rating,2665,22.62,1132,193,1340,1132,193,1340
+train,kata_netral,183,1.55,0,183,0,97,11,75
+train,leksikon_lain,8503,72.16,5417,0,3086,4343,530,3630
+train,tie_pos_neg,433,3.67,233,41,159,233,41,159
+test,fallback_rating,664,22.53,275,51,338,275,51,338
+test,kata_netral,42,1.43,0,42,0,19,3,20
+test,leksikon_lain,2129,72.24,1361,0,768,1098,132,899
+test,tie_pos_neg,112,3.8,60,11,41,60,11,41

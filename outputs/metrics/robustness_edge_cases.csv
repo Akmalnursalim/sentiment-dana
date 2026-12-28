@@ -1,13 +1,13 @@
 ﻿input,prediksi,confidence,alasan
-'',tidak_diketahui,0.7795,input kosong / tidak ada kata bermakna
-'   ',tidak_diketahui,0.7795,input kosong / tidak ada kata bermakna
-'???',tidak_diketahui,0.5804,input kosong / tidak ada kata bermakna
-'😀😀😀',tidak_diketahui,0.7795,input kosong / tidak ada kata bermakna
-'ok',positif,1.0,
-'mantap',positif,1.0,
-'asdfghjkl qwerty',tidak_diketahui,0.7795,tidak ada kosakata yang dikenali model (di luar domain)
-'resep nasi goreng',tidak_diketahui,0.7795,tidak ada kosakata yang dikenali model (di luar domain)
-'harga bitcoin hari ini',ragu_perlu_review,0.5634,
-'zzzz',tidak_diketahui,0.7795,tidak ada kosakata yang dikenali model (di luar domain)
-'dana',positif,0.8044,
-'bagus lemot error',negatif,0.9999,
+'',tidak_diketahui,0.7304,input kosong / tidak ada kata bermakna
+'   ',tidak_diketahui,0.7304,input kosong / tidak ada kata bermakna
+'???',tidak_diketahui,0.4042,input kosong / tidak ada kata bermakna
+'😀😀😀',tidak_diketahui,0.7304,input kosong / tidak ada kata bermakna
+'ok',positif,0.9945,
+'mantap',positif,0.9978,
+'asdfghjkl qwerty',tidak_diketahui,0.7304,tidak ada kosakata yang dikenali model (di luar domain)
+'resep nasi goreng',tidak_diketahui,0.7304,tidak ada kosakata yang dikenali model (di luar domain)
+'harga bitcoin hari ini',positif,0.5549,
+'zzzz',tidak_diketahui,0.7304,tidak ada kosakata yang dikenali model (di luar domain)
+'dana',positif,0.7667,
+'bagus lemot error',negatif,0.9186,

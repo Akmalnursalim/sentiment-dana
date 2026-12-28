@@ -1,7 +1,7 @@
 ﻿Model,Accuracy,F1_Macro,Netral_F1,Varian,Selected,Alasan
-MultinomialNB_Word_Tuned,0.922165820642978,0.7759879104657758,0.46616541353383456,Classic (Tuned),True,Macro-F1 tuned tertinggi; Accuracy & Netral-F1 juga tertinggi di antara kandidat tuned
-LogReg_Word_Tuned,0.9194585448392555,0.7733554326072757,0.46153846153846156,Classic (Tuned),False,
-LinearSVC_Word_Tuned,0.9164128595600677,0.7644536318792111,0.4411764705882353,Classic (Tuned),False,
-LogReg_WordChar_Tuned,0.9197969543147209,0.7603476929419286,0.4195804195804196,Classic (Tuned),False,
-Ensemble_WordChar_SoftVoting,0.9187817258883249,0.7597811585005997,0.4195804195804196,Classic (Tuned),False,
-IndoBERT_Finetuned,0.888663282571912,0.6947597293001792,0.2564102564102564,IndoBERT (Finetuned),False,
+LinearSVC_Word_Tuned,0.9317950458092976,0.8133574391830048,0.5616438356164384,Classic (Tuned),True,Macro-F1 tuned tertinggi; Accuracy & Netral-F1 juga tertinggi di antara kandidat tuned
+MultinomialNB_Word_Tuned,0.9277231082456736,0.8112667095676276,0.5637583892617449,Classic (Tuned),False,
+Ensemble_WordChar_SoftVoting,0.9267051238547676,0.8078908347933785,0.5555555555555556,Classic (Tuned),False,
+LogReg_Word_Tuned,0.9222938581608415,0.8077625430523553,0.5637583892617449,Classic (Tuned),False,
+LogReg_WordChar_Tuned,0.9253478113335596,0.8067742489192012,0.5540540540540541,Classic (Tuned),False,
+IndoBERT_Finetuned,0.9110960298608755,0.7894029570581971,0.5114503816793893,IndoBERT (Finetuned),False,

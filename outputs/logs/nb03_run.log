@@ -1,18 +1,33 @@
- Import berhasil!
-Menggunakan dataset penuh: D:\NLP\sentiment-dana\dataset\raw\dana_reviews_1bulan_full.csv
-Dataset berhasil dimuat & dideduplikasi: 23,336 -> 15,713 baris (dihapus 7,623 duplikat/kosong)
+
+===== CELL 2 (code) ===== Import berhasil!
+
+===== CELL 3 (code) =====Menggunakan dataset penuh: D:\NLP\sentiment-dana\dataset\raw\dana_reviews_1bulan_full.csv
+
+===== CELL 5 (code) =====Dataset berhasil dimuat & dideduplikasi: 23,336 -> 15,713 baris (dihapus 7,623 duplikat/kosong)
 Ukuran: (15713, 6)
 Kolom: ['review_id', 'content', 'score', 'at', 'thumbs_up_count', 'app_version']
-                              review_id  ... app_version
-0  caab911c-85cf-4ff8-abe4-df9e22752916  ...         NaN
-1  5b5bdf37-fd5c-4c8b-9677-8591d14f00f2  ...      2.99.1
-2  07f49e4f-1614-4876-ae90-48c931a18050  ...     2.155.1
-3  82de689b-735e-4ae7-b726-6a8514e8431f  ...     2.155.1
-4  a66582ea-63c6-4df5-95ac-a462e4a67457  ...     2.154.0
+                              review_id  \
+0  caab911c-85cf-4ff8-abe4-df9e22752916   
+1  5b5bdf37-fd5c-4c8b-9677-8591d14f00f2   
+2  07f49e4f-1614-4876-ae90-48c931a18050   
+3  82de689b-735e-4ae7-b726-6a8514e8431f   
+4  a66582ea-63c6-4df5-95ac-a462e4a67457   
 
-[5 rows x 6 columns]
+                                             content  score  \
+0  verifikasi wajah harus diperbaikin masa login ...      1   
+1                    dancil malah berkurang,apk aneh      1   
+2                                               asik      5   
+3                             sangat bagus dan cepat      5   
+4  terimaksih dana telah membantu dis egala trnsa...      5   
 
- Contoh hasil terjemahan:
+                          at  thumbs_up_count app_version  
+0  2026-12-14 23:59:52+07:00                0         NaN  
+1  2026-12-14 23:59:50+07:00                0      2.99.1  
+2  2026-12-14 23:59:34+07:00                0     2.155.1  
+3  2026-12-14 23:56:17+07:00                0     2.155.1  
+4  2026-12-14 23:55:06+07:00                0     2.154.0  
+
+===== CELL 8 (code) ===== Contoh hasil terjemahan:
   'I like this app' -> 'saya suka aplikasi ini'
   'not good app' -> 'tidak bagus aplikasi'
   "can't login to my account" -> 'tidak bisa login akun saya'
@@ -22,147 +37,264 @@ Kolom: ['review_id', 'content', 'score', 'at', 'thumbs_up_count', 'app_version']
   'app always lag and crash after update' -> 'aplikasi selalu lambat dan crash setelah update'
   'not bad, good job' -> 'lumayan , kerja bagus'
 
-Baris yang berubah karena terjemahan: 7,742 / 15,713
- Sentiment dictionaries loaded: pos=55, neg=171, netral=36
+Baris yang berubah karena terjemahan: 7,993 / 15,713
+
+===== CELL 10 (code) ===== Sentiment dictionaries loaded: pos=71, neg=234, netral=41
  Contoh analisis teks:
-  'tidak aman uang terpotong' -> pos, neg, neu = (0, 2, 0)
+  'tidak aman uang terpotong' -> pos, neg, neu = (0, 1, 1)
   'tidak memuaskan karena kendala mulu' -> pos, neg, neu = (0, 1, 0)
   'bagus aja' -> pos, neg, neu = (1, 0, 0)
   'lumayan' -> pos, neg, neu = (0, 0, 1)
-  'tidak ada masalah' -> pos, neg, neu = (1, 0, 0)
-  'not good app, always crash' -> pos, neg, neu = (0, 1, 1)
+  'tidak ada masalah' -> pos, neg, neu = (1, 0, 1)
+  'not good app, always crash' -> pos, neg, neu = (0, 2, 0)
   'the best app' -> pos, neg, neu = (1, 0, 0)
-  Applying smart sentiment labeling...
+
+===== CELL 11 (code) =====  Applying smart sentiment labeling...
 
  Labeling complete!
 
  Sentiment Distribution:
 sentiment
-negatif    8584
-positif    6615
-netral      514
+negatif    8664
+positif    6510
+netral      539
 Name: count, dtype: int64
 
 Percentage:
 sentiment
-negatif    54.63
-positif    42.10
-netral      3.27
+negatif    55.14
+positif    41.43
+netral      3.43
 Name: count, dtype: float64
 
-  Mismatch cases: 1208 (7.69%)
+  Mismatch cases: 1277 (8.13%)
 
  Confidence:
 confidence
-high      9468
-low       4362
-medium    1883
+high      10065
+low        3587
+medium     2061
 Name: count, dtype: int64
-  CONTOH ULASAN BERBAHASA INGGRIS & HASIL LABELING:
 
-                                               content  ... confidence
-0    verifikasi wajah harus diperbaikin masa login ...  ...        low
-5                                               i like  ...       high
-18                                                good  ...       high
-69   dana ke ambil sendiri tanpa langganan, app ter...  ...     medium
-97                                            the best  ...       high
-98                                         susah login  ...       high
-150  ini kepada gak bisa dibuka ya? error apa kek m...  ...     medium
-173                                               best  ...       high
-202                                          Good job!  ...       high
-225                            I like this aplikasi 🥰🥰  ...       high
-238  MOHON sekali untuk login jangan di persulit, d...  ...       high
-249  Dana cicil error terus, tolong diperbaiki. ter...  ...     medium
-283  apa apaan dah aplikasi DANA, saya ingin login ...  ...       high
-328  Apk Dana sangatlah membantuku,Terbaik deh the ...  ...       high
-333                                      good markotop  ...       high
+===== CELL 12 (code) =====  CONTOH ULASAN BERBAHASA INGGRIS & HASIL LABELING:
 
-[15 rows x 7 columns]
+                                               content  \
+0    verifikasi wajah harus diperbaikin masa login ...   
+5                                               i like   
+18                                                good   
+69   dana ke ambil sendiri tanpa langganan, app ter...   
+97                                            the best   
+98                                         susah login   
+150  ini kepada gak bisa dibuka ya? error apa kek m...   
+173                                               best   
+202                                          Good job!   
+225                            I like this aplikasi 🥰🥰   
+238  MOHON sekali untuk login jangan di persulit, d...   
+249  Dana cicil error terus, tolong diperbaiki. ter...   
+283  apa apaan dah aplikasi DANA, saya ingin login ...   
+328  Apk Dana sangatlah membantuku,Terbaik deh the ...   
+333                                      good markotop   
 
+                                            content_en  score sentiment  \
+0    verifikasi wajah harus diperbaikin masa login ...      1   negatif   
+5                                            saya suka      5   positif   
+18                                               bagus      5   positif   
+69   dana ke ambil sendiri tanpa langganan , aplika...      1   positif   
+97                                             terbaik      5   positif   
+98                                         susah login      3   negatif   
+150  ini kepada gak bisa dibuka ya ? error apa kek ...      5   negatif   
+173                                            terbaik      5   positif   
+202                                      kerja bagus !      5   positif   
+225                         saya suka ini aplikasi 🥰 🥰      5   positif   
+238  mohon sekali untuk login jangan di persulit , ...      2   negatif   
+249  dana cicil error terus , tolong diperbaiki . t...      1   negatif   
+283  apa apaan dah aplikasi dana , saya ingin login...      1   negatif   
+328  apk dana sangatlah membantuku , terbaik deh te...      5   positif   
+333                                     bagus markotop      5   positif   
+
+     pos_count  neg_count confidence  
+0            0          1       high  
+5            1          0       high  
+18           1          0       high  
+69           1          0     medium  
+97           1          0       high  
+98           0          1       high  
+150          0          2     medium  
+173          1          0       high  
+202          1          0       high  
+225          1          0       high  
+238          0          3       high  
+249          1          1     medium  
+283          0          1       high  
+328          2          0       high  
+333          1          0       high  
 
   MISMATCH EXAMPLES (Rating vs Text):
 
-                                               content  ... confidence
-11   lumayan juga,tapi lemotnya minta ampun,agak ri...  ...     medium
-32   kenapa dana saya tidak bisa di buka sudah di u...  ...     medium
-49                                                 oke  ...     medium
-69   dana ke ambil sendiri tanpa langganan, app ter...  ...     medium
-72                            sangat bagus skli apknya  ...     medium
-102             aplikasi tidak bisa digunakan,gmn dong  ...     medium
-131                                    kena bug teruss  ...     medium
-132  saya tidak bisa membuka aplikasi dana dan pada...  ...     medium
-150  ini kepada gak bisa dibuka ya? error apa kek m...  ...     medium
-198        DANA INSTAN saya kenapa tidak bisa diakses?  ...     medium
+                                               content  score sentiment  \
+11   lumayan juga,tapi lemotnya minta ampun,agak ri...      5   negatif   
+32   kenapa dana saya tidak bisa di buka sudah di u...      5   negatif   
+49                                                 oke      2   positif   
+69   dana ke ambil sendiri tanpa langganan, app ter...      1   positif   
+72                            sangat bagus skli apknya      1   positif   
+102             aplikasi tidak bisa digunakan,gmn dong      4   negatif   
+126  kendala saldo dari pihak lain mengirim telat M...      5   negatif   
+131                                    kena bug teruss      5   negatif   
+132  saya tidak bisa membuka aplikasi dana dan pada...      5   negatif   
+150  ini kepada gak bisa dibuka ya? error apa kek m...      5   negatif   
 
-[10 rows x 6 columns]
+     pos_count  neg_count confidence  
+11           0          2     medium  
+32           0          1     medium  
+49           1          0     medium  
+69           1          0     medium  
+72           1          0     medium  
+102          0          1     medium  
+126          0          2     medium  
+131          0          1     medium  
+132          0          1     medium  
+150          0          2     medium  
 
- Cleaning text...
+===== CELL 15 (code) ===== Cleaning text...
  Done!
-  Kamus normalisasi: 49 entri
+
+===== CELL 17 (code) =====  Kamus normalisasi: 59 entri
  Normalizing...
  Done!
-  Removing stopwords...
+
+===== CELL 19 (code) =====  Removing stopwords...
  Done!
   Protected words dipertahankan: ['banget', 'belum', 'bukan', 'jangan', 'lebih', 'meskipun', 'namun', 'padahal', 'paling', 'sangat', 'sekali', 'tapi', 'tetapi', 'tidak']
-Applying cached stemming...
+
+===== CELL 21 (code) =====Applying cached stemming...
 Done!
- Quality Summary:
+
+===== CELL 23 (code) ===== Quality Summary:
   Total: 15,713
   SVM usable: 15,618 (99.40%)
   IndoBERT usable: 15,623 (99.43%)
 
  Final sentiment (SVM usable):
 sentiment
-negatif    8578
-positif    6530
-netral      510
+negatif    8658
+positif    6425
+netral      535
 Name: count, dtype: int64
 
 Percentage:
 sentiment
-negatif    54.92
-positif    41.81
-netral      3.27
+negatif    55.44
+positif    41.14
+netral      3.43
 Name: count, dtype: float64
 
  Konsistensi pipeline (content -> translate -> preprocess) vs text_svm: 15,713/15,713 baris identik
- Sample preprocessing results:
 
-                                             content  ...                                           text_svm
-0  verifikasi wajah harus diperbaikin masa login ...  ...  verifikasi wajah diperbaikin masa login aplika...
-1                    dancil malah berkurang,apk aneh  ...                  dancil malah kurang aplikasi aneh
-2                                               asik  ...                                               asik
-3                             sangat bagus dan cepat  ...                                 sangat bagus cepat
-4  terimaksih dana telah membantu dis egala trnsa...  ...  terimaksih dana bantu dis egala trnsaksi lebih...
-5                                             i like  ...                                               suka
-6  ini sebenarnya DANA kenapa sii ?! trakhir saya...  ...  benar dana sii trakhir pakai dana tidak pakai ...
-7                                         tingkatkan  ...                                            tingkat
-8                                          depo trus  ...                                          depo trus
-9                               Memudahkan Transaksi  ...                                    mudah transaksi
+===== CELL 24 (code) ===== Sample preprocessing results:
 
-[10 rows x 12 columns]
+                                             content  \
+0  verifikasi wajah harus diperbaikin masa login ...   
+1                    dancil malah berkurang,apk aneh   
+2                                               asik   
+3                             sangat bagus dan cepat   
+4  terimaksih dana telah membantu dis egala trnsa...   
+5                                             i like   
+6  ini sebenarnya DANA kenapa sii ?! trakhir saya...   
+7                                         tingkatkan   
+8                                          depo trus   
+9                               Memudahkan Transaksi   
 
- Config tersimpan di: D:\NLP\sentiment-dana\outputs\config\preprocessing_config.json
- Deduplikasi text_svm pada data usable: 15,618 -> 14,774 baris
+                                          content_en  score sentiment  \
+0  verifikasi wajah harus diperbaikin masa login ...      1   negatif   
+1                  dancil malah berkurang , apk aneh      1   negatif   
+2                                               asik      5   positif   
+3                             sangat bagus dan cepat      5   positif   
+4  terimaksih dana telah membantu dis egala trnsa...      5   positif   
+5                                          saya suka      5   positif   
+6  ini sebenarnya dana kenapa sii ? ! trakhir say...      1   negatif   
+7                                         tingkatkan      5   positif   
+8                                          depo trus      1   negatif   
+9                               memudahkan transaksi      5   positif   
+
+   pos_count  neg_count  mismatch confidence  \
+0          0          1     False       high   
+1          0          1     False       high   
+2          0          0     False        low   
+3          2          0     False       high   
+4          5          0     False       high   
+5          1          0     False       high   
+6          0          2     False       high   
+7          0          0     False        low   
+8          0          0     False        low   
+9          1          0     False       high   
+
+                                          text_clean  \
+0  verifikasi wajah harus diperbaikin masa login ...   
+1                    dancil malah berkurang apk aneh   
+2                                               asik   
+3                             sangat bagus dan cepat   
+4  terimaksih dana telah membantu dis egala trnsa...   
+5                                          saya suka   
+6  ini sebenarnya dana kenapa sii trakhir saya pa...   
+7                                         tingkatkan   
+8                                          depo trus   
+9                               memudahkan transaksi   
+
+                                     text_normalized  \
+0  verifikasi wajah harus diperbaikin masa login ...   
+1               dancil malah berkurang aplikasi aneh   
+2                                               asik   
+3                             sangat bagus dan cepat   
+4  terimaksih dana telah membantu dis egala trnsa...   
+5                                          saya suka   
+6  ini sebenarnya dana kenapa sii trakhir saya pa...   
+7                                         tingkatkan   
+8                                          depo trus   
+9                               memudahkan transaksi   
+
+                                   text_no_stopwords  \
+0  verifikasi wajah diperbaikin masa login aplika...   
+1               dancil malah berkurang aplikasi aneh   
+2                                               asik   
+3                                 sangat bagus cepat   
+4  terimaksih dana membantu dis egala trnsaksi le...   
+5                                               suka   
+6  sebenarnya dana sii trakhir pakai dana tidak p...   
+7                                         tingkatkan   
+8                                          depo trus   
+9                               memudahkan transaksi   
+
+                                            text_svm  
+0  verifikasi wajah diperbaikin masa login aplika...  
+1                  dancil malah kurang aplikasi aneh  
+2                                               asik  
+3                                 sangat bagus cepat  
+4  terimaksih dana bantu dis egala trnsaksi lebih...  
+5                                               suka  
+6  benar dana sii trakhir pakai dana tidak pakai ...  
+7                                            tingkat  
+8                                          depo trus  
+9                                    mudah transaksi  
+
+===== CELL 26 (code) ===== Config tersimpan di: D:\NLP\sentiment-dana\outputs\config\preprocessing_config.json
+ Deduplikasi text_svm pada data usable: 15,618 -> 14,731 baris
  Overlap text_svm train-test: 0 | Overlap text_indobert: 0
  Preprocessing complete!
  Preprocessed saved to: D:\NLP\sentiment-dana\dataset\processed\dana_reviews_preprocessed.csv
- Final train (11,819) & test (2,955) saved to: D:\NLP\sentiment-dana\dataset\final
+ Final train (11,784) & test (2,947) saved to: D:\NLP\sentiment-dana\dataset\final
 
  Train Sentiment Distribution:
 sentiment
-negatif    6730
-positif    4690
-netral      399
+negatif    6782
+positif    4585
+netral      417
 Name: count, dtype: int64
-
 
  Test Sentiment Distribution:
 sentiment
-negatif    1683
-positif    1172
-netral      100
+negatif    1696
+positif    1147
+netral      104
 Name: count, dtype: int64
-
 
 NOTEBOOK_EXECUTION_FINISHED

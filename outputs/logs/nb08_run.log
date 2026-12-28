@@ -1,151 +1,175 @@
+
+===== CELL 2 (code) =====
 Setup selesai.
-Train: 11,819 | Test: 2,955
-Model terbaik: MultinomialNB_Word_Tuned | classes=['negatif', 'netral', 'positif'] | bias={'negatif': -0.05, 'netral': 0.15, 'positif': 0.05}
-Train dist: {'negatif': 6730, 'positif': 4690, 'netral': 399}
-Test dist : {'negatif': 1683, 'positif': 1172, 'netral': 100}
-Test Macro-F1 (tuned): 0.776
+
+===== CELL 4 (code) =====
+Train: 11,784 | Test: 2,947
+Model terbaik: LinearSVC_Word_Tuned | classes=['negatif', 'netral', 'positif'] | bias={'negatif': -0.0, 'netral': -0.35, 'positif': 0.0}
+Train dist: {'negatif': 6782, 'positif': 4585, 'netral': 417}
+Test dist : {'negatif': 1696, 'positif': 1147, 'netral': 104}
+
+===== CELL 5 (code) =====
+Test Macro-F1 (tuned): 0.8134
               precision    recall  f1-score   support
 
-     negatif     0.9038    0.9774    0.9392      1683
-      netral     0.9394    0.3100    0.4662       100
-     positif     0.9519    0.8951    0.9226      1172
+     negatif     0.9399    0.9593    0.9495      1696
+      netral     0.9762    0.3942    0.5616       104
+     positif     0.9182    0.9398    0.9289      1147
 
-    accuracy                         0.9222      2955
-   macro avg     0.9317    0.7275    0.7760      2955
-weighted avg     0.9241    0.9222    0.9166      2955
+    accuracy                         0.9318      2947
+   macro avg     0.9448    0.7645    0.8134      2947
+weighted avg     0.9328    0.9318    0.9278      2947
 
-5-fold CV Macro-F1: mean=0.7602 | std=0.0147 | scores=[0.7722, 0.7797, 0.7373, 0.7551, 0.7566]
-Bootstrap 95% CI Macro-F1 test: [0.7389, 0.8116] (mean 0.7761)
+
+===== CELL 7 (code) =====
+5-fold CV Macro-F1: mean=0.8193 | std=0.0182 | scores=[0.7972, 0.8454, 0.8206, 0.8321, 0.8014]
+Bootstrap 95% CI Macro-F1 test: [0.7813, 0.8474] (mean 0.8147)
+
+===== CELL 8 (code) =====
    frac  n_train  f1_train  f1_val  val_std
-0  0.10     1181    0.9211  0.7464   0.0171
-1  0.25     2954    0.9180  0.7471   0.0155
-2  0.50     5909    0.8901  0.7538   0.0164
-3  0.75     8864    0.8941  0.7577   0.0166
-4  1.00    11819    0.8932  0.7602   0.0147
-
+0  0.10     1178    0.9920  0.7924   0.0203
+1  0.25     2946    0.9890  0.8006   0.0126
+2  0.50     5892    0.9876  0.8126   0.0149
+3  0.75     8838    0.9856  0.8150   0.0166
+4  1.00    11784    0.9840  0.8193   0.0182
 Saved learning_curve_classic.csv & learning_curve_classic.png
-                   Varian  Accuracy  F1_Macro  Netral_F1
-0  Dengan leksikon (zx_*)    0.9222    0.7771     0.4697
-1          Tanpa leksikon    0.8585    0.5844     0.0198
 
-Kontribusi token leksikon (tanpa bias): Δ Macro-F1 = +0.1927
-Total error positif → negatif: 123 dari 230 error
+===== CELL 10 (code) =====
+                   Varian  Accuracy  F1_Macro  Netral_F1
+0  Dengan leksikon (zx_*)    0.9291    0.8058     0.5368
+1          Tanpa leksikon    0.8887    0.6971     0.2840
+Kontribusi token leksikon (tanpa bias): Δ Macro-F1 = +0.1087
+
+===== CELL 12 (code) =====
+Total error positif → negatif: 69 dari 201 error
 audit_kategori
-perlu_review_manual         62
-keluhan_berlabel_positif    45
-aspek_ganda                  9
-label_noise_mismatch         6
-sarkasme_eksplisit           1
+perlu_review_manual         42
+keluhan_berlabel_positif    20
+aspek_ganda                  4
+label_noise_mismatch         3
 Name: count, dtype: int64
 
-Distribusi confidence: {'low': 100, 'medium': 23}
-Distribusi rating: {1: 5, 2: 1, 4: 23, 5: 94}
+Distribusi confidence: {'low': 50, 'medium': 18, 'high': 1}
+Distribusi rating: {1: 3, 4: 17, 5: 49}
 
 30 contoh positif → negatif:
-[5|conf medium|pc=1 nc=1 uc=0|perlu_review_manual] HARI JUM'AT 11 DESEMBER 2026, APK DANA EROR TROUBLE, MANA ABIS TOPUP BANYAK LG, TOLONG SEGERA DITINDAK LANJUTI SUPAYA NORMAL KEMBALI, PIHAK 
-[1|conf medium|pc=1 nc=0 uc=0|label_noise_mismatch] woi ini gimana dah duit baru di TF 200 Langsung ilang 111k mana bukti transaksi nya GK bisa di liat lagi balikin woi duit akhir bulan gw gim
-[4|conf low|pc=0 nc=0 uc=0|perlu_review_manual] kritik membangun terus terang kebanyakan admin nya dana ini.masak top up kena admin transfer kesesama ewalet kena admin juga.belanja pun tin
-[4|conf low|pc=0 nc=0 uc=0|perlu_review_manual] apk dana sekarang terlalu banyak pemeliharaan/maintance nyaa,jadi malah ganggu giliran mau transfer tengah malem malah gabisa gara gara gang
-[5|conf low|pc=0 nc=0 uc=0|aspek_ganda] sbnenernya di apk ini saya cuma minta satu! kalo memang ada pembayaran langganan. tolong kasih notif!! main langsung ptong aja uang nya hera
-[5|conf low|pc=0 nc=0 uc=0|keluhan_berlabel_positif] dana cicil sudah rutin pakai tapi gak pernah naik limit udah 5bulan ini 🙏
-[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] masak gax DA aplikasi an gymn...dana harus gymn thow
-[5|conf low|pc=0 nc=0 uc=0|keluhan_berlabel_positif] app dana sy ga bs trbuka
-[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] banyak nya iklan judol danasuransi di setiap pengunaan dana dan pemberitahuan koin gem. mohon tinjau dan nonaktif kan iklan serupa yg dapat 
-[1|conf medium|pc=1 nc=0 uc=0|label_noise_mismatch] Aplikasi Sangat lemah dalam keamanan,bisa bisanya oran lain dengan mudah merubah pin saya , pdahal akun sudah premium ,apakah verifikasi muk
-[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] knp saya tdk bisa menggunakan dana cicil,trus tsk juga bisa daftar ulang.
-[5|conf low|pc=0 nc=0 uc=0|keluhan_berlabel_positif] kenapa saldo dana cicil saya nggak bisa di pakai padahal limit nya ada
-[5|conf low|pc=0 nc=0 uc=0|keluhan_berlabel_positif] gak ada dua nya deh,,,
+[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] terbekuk sendiri
+[1|conf medium|pc=1 nc=0 uc=1|label_noise_mismatch] chat Diana gak guna,help center juga sama ,mau ada keluhan gak customer service nya ,ada Kendala suruh nunggu ,ini namanya aplikasi, mending
+[5|conf low|pc=0 nc=0 uc=0|keluhan_berlabel_positif] aktivitas dana ny tidak muncul...
+[4|conf medium|pc=2 nc=2 uc=0|keluhan_berlabel_positif] kenapa sekarang dana jadi gini ya, saya mau cek investasi emas tapi nggak ke buka kebuka, mana eror teruss, tolong dong perbaiki mana lagi b
+[4|conf low|pc=0 nc=0 uc=0|perlu_review_manual] tolong dong cepet di perbaiki ini gangguan nya
+[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] Adakah batasan max transaksi.?
+[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] terlalu sering untuk di update,
+[4|conf low|pc=0 nc=0 uc=0|perlu_review_manual] mengapa tarif untuk pajak terlalu besar 500idr/perak itu bukannya terlalu besar jika semua mengunakan di era digital sekang sebaiknya gunaka
+[1|conf medium|pc=1 nc=0 uc=1|label_noise_mismatch] beberapa kali saldo kepotong begitu aja ngga masalah kalo 1k 2k TIBA' SALDO MELAYANG 100K
+[4|conf medium|pc=1 nc=1 uc=0|perlu_review_manual] kadangg suka eror
+[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] ko sering ganggu ya sekarang
+[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] dana sekrang sering gangguan bayar lampu gangguan
+[4|conf medium|pc=1 nc=1 uc=0|keluhan_berlabel_positif] Mau nanya Min , setiap saya sehabis download DANA tidak bisa Terbuka , muncul " Dana Terhenti " mohon bantuan nya Min dan Terima kasih
+[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] Pay sering bermasalah
+[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] transaksi trus dana cicil di bekukan pdahal bayar tepat waktu
+[5|conf medium|pc=1 nc=1 uc=0|keluhan_berlabel_positif] puas banget pake dana cuman gak bisa buat pinjaman saldo,pdahal limit gua dahgede
+[5|conf medium|pc=2 nc=2 uc=0|aspek_ganda] bagus dan cepat proses kirim dan Terima uang, masalah cuma 1 kadang uang nya hilang dari dana saja
+[4|conf low|pc=0 nc=0 uc=0|perlu_review_manual] tolong di perbaiki saldo terkuras terus
+[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] GILAAA!!!! DANA STRESS BGT UDH 3BULAN DANA CICIL MASIH DIBEKUKAN JUGA GIMANA SI INI PIHAK DANA GAJELAS BANGETT!!!!
+[5|conf low|pc=0 nc=0 uc=0|keluhan_berlabel_positif] apa apps dana, uang sy sy disedot otomatis Tampa konfirmasi dan verifikasi dulu dr pemilik akun ini yg ke 2 X na emang tidak banyak 32 ribu 
+[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] kebanyakan gangguan gjls
+[5|conf low|pc=0 nc=0 uc=0|aspek_ganda] tambahin limit dana cicil ku boss .. sering transaksi loh padahal masa limit awal cuman 25k doang🤣
+[5|conf medium|pc=1 nc=1 uc=0|keluhan_berlabel_positif] terima kasih banyak berkat ada aplikasi Dana mau tarik uang jadi gampang mau transfer ke saudara gampang apa lagi kalau mau jajan ke Mall ti
+[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] apk gajelas gua buka mini games malah black screen kocak
+[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] 2 hari 2 malam , tak ada solusi pengembalian dana , terlalu banyak alasan
+[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] mengapa fitur dana cicil dibekukan padahal g ad lagi tagihan
+[4|conf low|pc=0 nc=0 uc=0|keluhan_berlabel_positif] betulin dong dana cicil sya... limit kok di bekukan pdhal GK ada tunggakan
+[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] banyak gratisannya 🥰
+[4|conf low|pc=0 nc=0 uc=0|perlu_review_manual] Bermasalah terus ni dana nya dibenerin lh
 [5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] Apa maksudnya mau kirim uang selalu kembali diarahkan ke upgrade premium padahal sudah premium, kenapa diarahkan upgrade ke premium lagi?
-[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] halo min kasih tampilan dana pokemon skin legendaris yang paling menyala dong🤣,biar yang nengok pada kaget
-[4|conf low|pc=0 nc=0 uc=0|keluhan_berlabel_positif] sayangnya knpa dana cicilku GK BSA dibuka!!
-[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] Tolong dana cicil nya di perbolehkan di akun dana saya
-[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] mohon dana cicilnya knapa dibekukan padahal bayar terus:)
-[4|conf medium|pc=1 nc=1 uc=0|keluhan_berlabel_positif] suka tb² tf ke langganan sendiri ga suka
-[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] dana instan bisa diaktivasi
-[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] kenapa sering kali setiap mau mengirim uang ada kendala terus. mohon di perhatikan lagi dong
-[4|conf low|pc=0 nc=0 uc=0|keluhan_berlabel_positif] belum bisa transaksi
-[5|conf low|pc=0 nc=0 uc=0|keluhan_berlabel_positif] dana cicil ya belum naik padahal aktipitas tiap hari dana instan pun belum ada
-[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] aplikasinya jadi bobrok banget, semua menu di persusah
-[4|conf low|pc=0 nc=0 uc=0|perlu_review_manual] tolong kalo ada perbaikan fitur riwayat transaksi nya bisa dibuka min ,sama kasih tau kalo maintenance
-[5|conf low|pc=0 nc=0 uc=0|perlu_review_manual] kenapa sih sekarang harus upgrade dana premium.
-[5|conf low|pc=0 nc=0 uc=0|keluhan_berlabel_positif] mf KK...aplikasi dana sy Tdk bisa dgunakan...sy dri kmren..GK bisa aktivitas...tidak bs terbuka KA...tlong dbntu...terimksih
-[5|conf medium|pc=1 nc=1 uc=0|keluhan_berlabel_positif] aku kasih bintang 5 biar di perbaiki ya. kalo aku buka dana coba liat gamesx atau lainnya kenapa gak bisa. cmn muncul putih terus
-[5|conf low|pc=0 nc=0 uc=0|keluhan_berlabel_positif] Baguss aplikasinya, kalo bisa skin nya di buat merata jadi tidak hanya di beranda saja
-[5|conf low|pc=0 nc=0 uc=0|keluhan_berlabel_positif] dna instannya gk blum trsefia trus
-Baris test dengan penanda sarkasme eksplisit: 6 / 2955
-  di antaranya error: 3 | benar: 3
-{'positif': 4, 'negatif': 2}
-           error_category  jumlah  persentase_dari_error
-0                  negasi      89                  38.70
-1             aspek_ganda      53                  23.04
-2      sarkasme_eksplisit       3                   1.30
-3  sarkasme_atau_mismatch       7                   3.04
-4         ambiguitas_umum     115                  50.00
 
+===== CELL 14 (code) =====
+Baris test dengan penanda sarkasme eksplisit: 4 / 2947
+  di antaranya error: 0 | benar: 4
+{'positif': 4}
+           error_category  jumlah  persentase_dari_error
+0                  negasi      65                  32.34
+1             aspek_ganda      49                  24.38
+2      sarkasme_eksplisit       0                   0.00
+3  sarkasme_atau_mismatch       3                   1.49
+4         ambiguitas_umum     110                  54.73
 
 Contoh sarkasme eksplisit (semua):
-  [benar|score 1|true negatif->negatif] kalau ada bintang 0 gw kasih bintang kosong, banyak alasan gua kasih bintang 0 pertama banyak bug, kedua riwayat aktifasi/transaks
-  [ERROR|score 5|true positif->negatif] aku kasih bintang 5 biar di perbaiki ya. kalo aku buka dana coba liat gamesx atau lainnya kenapa gak bisa. cmn muncul putih terus
-  [ERROR|score 5|true positif->negatif] sengaja kasih bintang 5 biar naek komennya, fitur affiliate dana punya gw udah 14 hari lebih masih blm di diverifikasi oleh pihak 
-  [benar|score 5|true positif->positif] sengaja kasih bintang lima biar di baca ,, pake dana dari 2019 pas pengajuan dana cicil malah di tolak dan skrg aplikasi erorr, to
-  [benar|score 5|true negatif->negatif] aplikasi yang disebut aplikasi perbankan kok gampang trobel,kalo misal ada yang butuh uang tiba tiba gimana coba.. sengaja tak kas
-  [ERROR|score 5|true positif->negatif] dana cicilnya ga bisa kebuka udah 2 minggu lebih, padahal mau pelunasan, kasih bintang 5 biar di liat
+  [benar|score 5|true positif->positif] masih banyak bug di sistem nya udah lebih berapa kali qris atau transfer malah delay gajelas, alasan saya kasih bintang 5 biar kom
+  [benar|score 5|true positif->positif] sengaja kasih bintang 5 biar naek komennya, fitur affiliate dana punya gw udah 14 hari lebih masih blm di diverifikasi oleh pihak 
+  [benar|score 5|true positif->positif] aku kasih bintang 5 biar di perbaiki ya. kalo aku buka dana coba liat gamesx atau lainnya kenapa gak bisa. cmn muncul putih terus
+  [benar|score 5|true positif->positif] semoga di liat oleh petugas dana "tolong kepada petugas dana, perbaiki akun saya setiap saya ingin transfer selalu tidak bisa kare
 
 Contoh sarkasme/mismatch lain (skor rendah + label positif atau skor tinggi + label negatif):
-  [score 1|true positif->negatif] woi ini gimana dah duit baru di TF 200 Langsung ilang 111k mana bukti transaksi nya GK bisa di liat lagi balikin woi duit akhir bu
-  [score 1|true positif->negatif] Aplikasi Sangat lemah dalam keamanan,bisa bisanya oran lain dengan mudah merubah pin saya , pdahal akun sudah premium ,apakah veri
-  [score 5|true negatif->positif] sangat gampang dan praktis bisa bayar dan kirim uang ke sesama dana dengan tanpa ada administrasi, tidak ribet dan sangat membantu
-  [score 2|true positif->negatif] aplikasi dana kalau kuotaku lagi abis mau beli pulsa lewat aplikasi inii susaah, jadikuota abis tapi mau pulsa harus ada kuota sed
-  [score 1|true positif->negatif] update mulu, tp bot nya kga D update,, mlah makin tolol... cs bot kga membantu sama sekali
-  [score 1|true positif->negatif] aplikasi gak guna kemaren masuk bisa gak pake otp pas login lagih pake otp ngapain pake sandi kalo sering pake otp mending unistal
-  [score 1|true positif->negatif] dana tolong benerin sistem lu,gua beli paket data lewat Kris XL udah note pembayaran berhasil dari pihak Lo dan uang gua udah Lo a
+  [score 1|true positif->negatif] chat Diana gak guna,help center juga sama ,mau ada keluhan gak customer service nya ,ada Kendala suruh nunggu ,ini namanya aplikas
+  [score 1|true positif->negatif] beberapa kali saldo kepotong begitu aja ngga masalah kalo 1k 2k TIBA' SALDO MELAYANG 100K
+  [score 1|true positif->negatif] apasi apk gajelas katanya apk aman 100% ini malah tiba" saldonya ke ambil sendiri oleh apk UC Drive padahal saya ga ada apk UC DRI
+
+===== CELL 16 (code) =====
         Model   Brier     ECE     Acc
-0         Raw  0.1357  0.0281  0.9162
-1  Calibrated  0.1359  0.0598  0.9146
-
+0         Raw  0.1291  0.0809  0.9203
+1  Calibrated  0.1132  0.0120  0.9211
 Saved calibration_metrics.csv & reliability_diagram.png
+
+===== CELL 17 (code) =====
     threshold  coverage  accuracy_covered  perlu_review
-0        0.30    1.0000            0.9162             0
-1        0.35    1.0000            0.9162             0
-2        0.40    1.0000            0.9162             0
-3        0.45    1.0000            0.9162             0
-4        0.50    0.9915            0.9198            10
-5        0.55    0.9805            0.9215            23
-6        0.60    0.9687            0.9249            37
-7        0.65    0.9526            0.9298            56
-8        0.70    0.9357            0.9349            76
-9        0.75    0.9086            0.9432           108
-10       0.80    0.8519            0.9573           175
-11       0.85    0.8164            0.9710           217
-12       0.90    0.7885            0.9775           250
-13       0.95    0.7343            0.9885           314
+0        0.30    1.0000            0.9203             0
+1        0.35    0.9992            0.9211             1
+2        0.40    0.9881            0.9279            14
+3        0.45    0.9567            0.9433            51
+4        0.50    0.9211            0.9558            93
+5        0.55    0.8838            0.9674           137
+6        0.60    0.8524            0.9771           174
+7        0.65    0.8185            0.9813           214
+8        0.70    0.7854            0.9870           253
+9        0.75    0.7422            0.9954           304
+10       0.80    0.7116            0.9988           340
+11       0.85    0.6726            1.0000           386
+12       0.90    0.5895            1.0000           484
+13       0.95    0.3910            1.0000           718
+Threshold dipilih (coverage >= 90%): 0.50
+Test: coverage 92.06% (2,713/2,947) | Perlu review: 234
+Accuracy (covered): 0.9606 | Macro-F1 (covered): 0.8734
+Accuracy (needs review) jika dipaksa berlabel: 0.5983
 
-Threshold dipilih (coverage >= 90%): 0.75
-Test: coverage 91.51% (2,704/2,955) | Perlu review: 251
-Accuracy (covered): 0.9516 | Macro-F1 (covered): 0.8245
-Accuracy (needs review) jika dipaksa berlabel: 0.6056
-Fungsi inferensi + confidence siap. Threshold: 0.75
-[KONSISTEN] EN: negatif (100.00%) | ID: negatif (100.00%) | I hate this app, money lost and cannot login!
-[KONSISTEN] EN: negatif (98.13%) | ID: negatif (98.13%) | not good app, always crash after update
-[KONSISTEN] EN: positif (100.00%) | ID: positif (100.00%) | the best app, easy and fast
-[KONSISTEN] EN: positif (99.97%) | ID: positif (99.99%) | excellent, usefull app, best app ever
-                       input  ...                                             alasan
-0                         ''  ...             input kosong / tidak ada kata bermakna
-1                      '   '  ...             input kosong / tidak ada kata bermakna
-2                      '???'  ...             input kosong / tidak ada kata bermakna
-3                      '😀😀😀'  ...             input kosong / tidak ada kata bermakna
-4                       'ok'  ...                                                   
-5                   'mantap'  ...                                                   
-6         'asdfghjkl qwerty'  ...  tidak ada kosakata yang dikenali model (di lua...
-7        'resep nasi goreng'  ...  tidak ada kosakata yang dikenali model (di lua...
-8   'harga bitcoin hari ini'  ...                                                   
-9                     'zzzz'  ...  tidak ada kosakata yang dikenali model (di lua...
-10                    'dana'  ...                                                   
-11       'bagus lemot error'  ...                                                   
+===== CELL 19 (code) =====
+Fungsi inferensi + confidence siap. Threshold: 0.5
 
-[12 rows x 4 columns]
+===== CELL 20 (code) =====
+[KONSISTEN] EN: negatif (98.40%) | ID: negatif (98.40%) | I hate this app, money lost and cannot login!
+[KONSISTEN] EN: negatif (95.94%) | ID: negatif (83.08%) | not good app, always crash after update
+[KONSISTEN] EN: positif (89.79%) | ID: positif (89.79%) | the best app, easy and fast
+[KONSISTEN] EN: positif (82.57%) | ID: positif (86.30%) | excellent, usefull app, best app ever
+                       input         prediksi  confidence  \
+0                         ''  tidak_diketahui      0.7304   
+1                      '   '  tidak_diketahui      0.7304   
+2                      '???'  tidak_diketahui      0.4042   
+3                      '😀😀😀'  tidak_diketahui      0.7304   
+4                       'ok'          positif      0.9945   
+5                   'mantap'          positif      0.9978   
+6         'asdfghjkl qwerty'  tidak_diketahui      0.7304   
+7        'resep nasi goreng'  tidak_diketahui      0.7304   
+8   'harga bitcoin hari ini'          positif      0.5549   
+9                     'zzzz'  tidak_diketahui      0.7304   
+10                    'dana'          positif      0.7667   
+11       'bagus lemot error'          negatif      0.9186   
 
+                                               alasan  
+0              input kosong / tidak ada kata bermakna  
+1              input kosong / tidak ada kata bermakna  
+2              input kosong / tidak ada kata bermakna  
+3              input kosong / tidak ada kata bermakna  
+4                                                      
+5                                                      
+6   tidak ada kosakata yang dikenali model (di lua...  
+7   tidak ada kosakata yang dikenali model (di lua...  
+8                                                      
+9   tidak ada kosakata yang dikenali model (di lua...  
+10                                                     
+11                                                     
 
 Uji robustness selesai.
 
 NOTEBOOK_EXECUTION_FINISHED
+ELAPSED: 47.4s

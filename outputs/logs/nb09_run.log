@@ -1,56 +1,96 @@
-﻿..\.venv\Scripts\python.exe : D:\NLP\sentiment-dana\.venv\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: 
-Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional 
-selector thread for add_reader support via tornado. Use 
-`asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
-At line:1 char:654
-+ ... NG='utf-8'; ..\.venv\Scripts\python.exe ..\tmp_run_nb05.py 09_tahap4_ ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (D:\NLP\sentimen...d this warning.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-  self._get_loop()
-[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) 
-is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned 
-CurveZMQ keys to enable transport encryption.
+
+===== CELL 2 (code) =====
 Setup selesai.
-Model final terpilih : MultinomialNB_Word_Tuned
-  Accuracy           : 0.9222
-  Macro-F1           : 0.7760
-  Netral-F1          : 0.4662
-Runner-up            : LogReg_Word_Tuned | Acc 0.9195 | Macro-F1 0.7734 | Netral-F1 0.4615
-Selisih vs runner-up : Acc +0.0027 | Macro-F1 +0.0026 | Netral-F1 +0.0046
-Selisih vs IndoBERT  : Macro-F1 +0.0812
-Artefak termuat: MultinomialNB_Word_Tuned | classes: ['negatif', 'netral', 'positif'] | bias: {'negatif': -0.05, 'netral': 0.15, 'positif': 0.05}
-Baris test yang berubah keputusan karena bias: 22 / 2955
-Keputusan: bias OOF dipertahankan karena meningkatkan Macro-F1 OOF train (0.7570 -> 0.7606); selisih test -0.0011 dan Accuracy 0.9222 vs 0.9222 (praktis identik / noise).
+
+===== CELL 4 (code) =====
+Model final terpilih : LinearSVC_Word_Tuned
+  Accuracy           : 0.9318
+  Macro-F1           : 0.8134
+  Netral-F1          : 0.5616
+Runner-up            : MultinomialNB_Word_Tuned | Acc 0.9277 | Macro-F1 0.8113 | Netral-F1 0.5638
+Selisih vs runner-up : Acc +0.0041 | Macro-F1 +0.0021 | Netral-F1 -0.0021
+Selisih vs IndoBERT  : Macro-F1 +0.0240
+                          Model  Accuracy  F1_Macro  Netral_F1  \
+0          LinearSVC_Word_Tuned    0.9318    0.8134     0.5616   
+1      MultinomialNB_Word_Tuned    0.9277    0.8113     0.5638   
+2  Ensemble_WordChar_SoftVoting    0.9267    0.8079     0.5556   
+3             LogReg_Word_Tuned    0.9223    0.8078     0.5638   
+4         LogReg_WordChar_Tuned    0.9253    0.8068     0.5541   
+5            IndoBERT_Finetuned    0.9111    0.7894     0.5115   
+
+                 Varian  Selected  \
+0       Classic (Tuned)      True   
+1       Classic (Tuned)     False   
+2       Classic (Tuned)     False   
+3       Classic (Tuned)     False   
+4       Classic (Tuned)     False   
+5  IndoBERT (Finetuned)     False   
+
+                                              Alasan  
+0  Macro-F1 tuned tertinggi; Accuracy & Netral-F1...  
+1                                                     
+2                                                     
+3                                                     
+4                                                     
+5                                                     
+
+===== CELL 6 (code) =====
+Artefak termuat: LinearSVC_Word_Tuned | classes: ['negatif', 'netral', 'positif'] | bias: {'negatif': -0.0, 'netral': -0.35, 'positif': 0.0}
+                Split                   Bias  Accuracy  F1_Macro  Netral_F1
+0  OOF Train (5-fold)  tanpa bias (baseline)    0.9204    0.7996     0.5351
+1  OOF Train (5-fold)     bias OOF tersimpan    0.9260    0.8198     0.5934
+2                Test  tanpa bias (baseline)    0.9291    0.8058     0.5368
+3                Test     bias OOF tersimpan    0.9318    0.8134     0.5616
+Baris test yang berubah keputusan karena bias: 44 / 2947
+Keputusan: bias OOF dipertahankan karena meningkatkan Macro-F1 OOF train (0.7996 -> 0.8198); selisih test +0.0075 dan Accuracy 0.9318 vs 0.9291 (praktis identik / noise).
+
+===== CELL 8 (code) =====
 Artefak model  : models\classic\best_classic_pipeline.joblib
-  model_name   : MultinomialNB_Word_Tuned
-  classes      : ['negatif', 'netral', 'positif'] | bias: {'negatif': -0.05, 'netral': 0.15, 'positif': 0.05} | vocab: 16261
-  size (bytes) : 1439256
-  SHA-256      : 38f33ea8df887f68a55fc729a185738a534da451437d6766dcf04515ab7c820a
+  model_name   : LinearSVC_Word_Tuned
+  classes      : ['negatif', 'netral', 'positif'] | bias: {'negatif': -0.0, 'netral': -0.35, 'positif': 0.0} | vocab: 16266
+  size (bytes) : 1049180
+  SHA-256      : 39f2b7157962a398c922b604d4d2f761e8796c4fb0b805a326a412f00ec146cf
 Config         : outputs\config\preprocessing_config.json
-  size (bytes) : 19822
-  SHA-256      : 0bc68c3964d5813a00e7481bd62342b4d4af83296219807926d1d2c768eee2b7
-Baris test diperiksa                : 2,955
+  size (bytes) : 30520
+  SHA-256      : 23afb78f85340b45465f43ee205a74e6e6c26e7c19afec1c838dab9f6f27d6ff
+
+===== CELL 10 (code) =====
+Baris test diperiksa                : 2,947
 Ketidakcocokan representasi teks    : 0
 Ketidakcocokan prediksi raw vs train: 0
 Kesesuaian prediksi                 : 100.0000%
 
 Metrik dari prediksi teks mentah:
-  Accuracy  : 0.922166 (report tersimpan: 0.922166)
-  Macro-F1  : 0.775988 (report tersimpan: 0.775988)
-  Netral-F1 : 0.466165 (report tersimpan: 0.466165)
+  Accuracy  : 0.931795 (report tersimpan: 0.931795)
+  Macro-F1  : 0.813357 (report tersimpan: 0.813357)
+  Netral-F1 : 0.561644 (report tersimpan: 0.561644)
 
-Guard anti-halusinasi: abstain 62/2,955 (2.10%)
+Guard anti-halusinasi: abstain 50/2,947 (1.70%)
 Prediksi model (sebelum abstain) identik 100% dengan fitur training: True
+
+===== CELL 12 (code) =====
 Manifest tersimpan: outputs\metrics\final_artifact_manifest.json
 {
   "raw_text_vs_training_feature_aug_mismatch": 0,
   "raw_text_vs_training_feature_prediction_mismatch": 0,
   "raw_text_vs_training_feature_agreement": 1.0,
-  "abstain_guard_rows": 62,
-  "abstain_guard_rate": 0.020981,
+  "abstain_guard_rows": 50,
+  "abstain_guard_rate": 0.016966,
   "metrics_reproduced_from_raw_text": true
 }
+                                            Kriteria Status  \
+0  Model final dipilih (Macro-F1 tertinggi; Accur...  LULUS   
+1    Artefak model + config dibekukan dengan SHA-256  LULUS   
+2  Prediksi teks mentah identik 100% dengan fitur...  LULUS   
+3  Metrik test tereproduksi dari inferensi teks m...  LULUS   
+4                        Guard anti-halusinasi aktif  LULUS   
+
+                                               Bukti  
+0  LinearSVC_Word_Tuned: Acc 0.9318 | Macro-F1 0....  
+1  model 39f2b7157962a398… | config 23afb78f85340...  
+2                             2,947/2,947 baris sama  
+3                   Accuracy 0.9318; Macro-F1 0.8134  
+4                           50 baris abstain (1.70%)  
 
 NOTEBOOK_EXECUTION_FINISHED
+ELAPSED: 162.3s

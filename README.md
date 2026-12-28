@@ -10,8 +10,8 @@ Ulasan pengguna aplikasi dompet digital **DANA** (`id.dana`) di Google Play Stor
 - **Volume Data:**
   - Data mentah penuh: **23.336 ulasan** (`dataset/raw/dana_reviews_1bulan_full.csv`).
   - Setelah pembersihan dan deduplikasi: **15.713 ulasan unik** (`dataset/processed/dana_reviews_preprocessed.csv`).
-  - Dataset final siap latih (bebas duplikat `text_svm` & bebas *data leakage*): **14.774 ulasan** (`dataset/final/train.csv`: **11.819** | `dataset/final/test.csv`: **2.955**).
-- **Distribusi label final (dataset processed 15.713 ulasan):** `negatif` 8.584, `positif` 6.615, `netral` 514 (train: 6.730 / 4.690 / 399; test: 1.683 / 1.172 / 100) setelah terjemahan EN→ID (kamus diperluas pada Tahap 3: 319 → 350 entri), labeling sadar-negasi, dan perbaikan audit label (kata `top`/`gelisah` dihapus dari `POSITIVE_WORDS`; *tie* `pos_count == neg_count` mengikuti rating).
+  - Dataset final siap latih (bebas duplikat `text_svm` & bebas *data leakage*): **14.731 ulasan** (`dataset/final/train.csv`: **11.784** | `dataset/final/test.csv`: **2.947**).
+- **Distribusi label final (dataset processed 15.713 ulasan):** `negatif` 8.664, `positif` 6.510, `netral` 539 (train: 6.782 / 4.585 / 417; test: 1.696 / 1.147 / 104) setelah terjemahan EN→ID (kamus Tahap 5: 350 → 642 entri kata + 128 → 188 frasa), labeling sadar-negasi, normalisasi reduplikasi, negasi kata negatif → netral (`tidak jelek` → netral), dan ragam negasi/slang (`kaga`, `ngk`, `gabisa`, dll.) dinormalkan sebelum pencocokan leksikon.
 
 ## 3. Struktur Proyek
 ```text
@@ -39,33 +39,36 @@ sentiment-dana/
 │   ├── figures/              # Grafik EDA, perbandingan model, confusion matrix, top fitur, error analysis
 │   ├── logs/                 # Log eksekusi notebook (nb03–nb09)
 │   └── metrics/              # Tabel metrik JSON/CSV, error analysis, manifest freeze & seleksi model final
-├── presentation/             # Slide progres proyek (.pptx)
-├── docs/                     # Spesifikasi tugas besar (.docx)
-├── requirements.txt          # Dependensi dengan versi terkunci (pip install -r requirements.txt)
+├── docs/                     # Spesifikasi tugas besar, laporan akhir (.docx), template laporan (.pdf)
+├── api/                      # FastAPI serverless entry (Vercel): /api/predict, /api/predict/batch, /api/metrics, /api/figures, /api/chat
+├── public/                   # Frontend dashboard (index.html)
+├── vercel.json               # Rewrite /api/* ke api/index
+├── requirements.txt          # Dependensi notebook + API dengan versi terkunci
+├── requirements-vercel.txt   # Dependensi ringan untuk deploy Vercel
 └── README.md
 ```
 
-## 4. Ringkasan Performa Model (Test Set = 2.955 Ulasan)
+## 4. Ringkasan Performa Model (Test Set = 2.947 Ulasan)
 | Model | Accuracy | Macro-F1 | Netral-F1 |
 |---|---:|---:|---:|
-| **`MultinomialNB_Word_Tuned`** (Tuned: TF-IDF Word + leksikon + bias OOF) | **0.9222** | **0.7760** | **0.4662** |
-| `LogReg_Word_Tuned` (Tuned) | 0.9195 | 0.7734 | 0.4615 |
-| `LinearSVC_Word_Tuned` (Tuned) | 0.9164 | 0.7645 | 0.4412 |
-| `LogReg_WordChar_Tuned` (Tuned) | 0.9198 | 0.7603 | 0.4196 |
-| `Ensemble_WordChar_SoftVoting` (Tuned) | 0.9188 | 0.7598 | 0.4196 |
-| `MultinomialNB_Word_Tuned` (Baseline, tanpa threshold) | 0.9222 | 0.7771 | 0.4697 |
-| `LinearSVC_Word_Tuned` (Baseline) | 0.9117 | 0.7542 | 0.4086 |
-| `Ensemble_WordChar_SoftVoting` (Baseline) | 0.9063 | 0.7369 | 0.3578 |
-| `LogReg_Word_Tuned` (Baseline) | 0.8978 | 0.7303 | 0.3431 |
-| `LogReg_WordChar_Tuned` (Baseline) | 0.8917 | 0.7219 | 0.3213 |
-| `IndoBERT_Finetuned` *(fine-tuned 4 epoch, CPU, tanpa bias; epoch terbaik 4)* | 0.8887 | 0.6948 | 0.2564 |
-| `IndoBERT_Finetuned_Tuned` *(fine-tuned 4 epoch, CPU, + bias validasi)* | 0.8846 | 0.6925 | 0.2530 |
+| **`LinearSVC_Word_Tuned`** (Tuned: TF-IDF Word + leksikon + bias OOF) | **0.9318** | **0.8134** | **0.5616** |
+| `MultinomialNB_Word_Tuned` (Tuned) | 0.9277 | 0.8113 | 0.5638 |
+| `Ensemble_WordChar_SoftVoting` (Tuned) | 0.9267 | 0.8079 | 0.5556 |
+| `LogReg_Word_Tuned` (Tuned) | 0.9223 | 0.8078 | 0.5638 |
+| `LogReg_WordChar_Tuned` (Tuned) | 0.9253 | 0.8068 | 0.5541 |
+| `MultinomialNB_Word_Tuned` (Baseline, tanpa threshold) | 0.9274 | 0.8147 | 0.5753 |
+| `LinearSVC_Word_Tuned` (Baseline) | 0.9291 | 0.8058 | 0.5368 |
+| `Ensemble_WordChar_SoftVoting` (Baseline) | 0.9189 | 0.7802 | 0.4739 |
+| `LogReg_Word_Tuned` (Baseline) | 0.9148 | 0.7805 | 0.4762 |
+| `LogReg_WordChar_Tuned` (Baseline) | 0.9067 | 0.7733 | 0.4648 |
+| `IndoBERT_Finetuned_Tuned` *(fine-tuned 4 epoch, CPU, + bias validasi)* | 0.9196 | 0.8020 | 0.5421 |
+| `IndoBERT_Finetuned` *(fine-tuned 4 epoch, CPU, tanpa bias; epoch terbaik 4)* | 0.9111 | 0.7894 | 0.5115 |
 | `IndoBERT_MLP` *(frozen embedding, CPU — baseline lama)* | 0.6865 | 0.4681 | 0.0000 |
 | `IndoBERT_LogReg_Balanced` *(frozen embedding, CPU — baseline lama)* | 0.5208 | 0.4397 | 0.1269 |
 
-**Catatan Tahap 2–3:** setelah audit label (Notebook 07), aturan labeling diperbaiki (kata `top`/`gelisah` dihapus dari `POSITIVE_WORDS`; *tie* `pos_count == neg_count` mengikuti rating); pada Tahap 3 kamus EN→ID diperluas (319 → 350 entri) dan seluruh pipeline dijalankan ulang 03 → 08. Kelas `netral` menyusut menjadi 399 sampel latih / 100 sampel uji sehingga seluruh model memiliki Netral-F1 di bawah 0,5. Model klasik *tuned* terbaik `MultinomialNB_Word_Tuned` (Acc 0,9222 | Macro-F1 0,7760 | Netral-F1 0,4662), gap OOF-train vs test −0,0107 (seimbang). Fine-tuning IndoBERT Lite (CPU, 4 epoch, weighted CrossEntropyLoss, epoch terbaik 4, bias dari validasi) menaikkan Macro-F1 dari 0,4681 (frozen) menjadi 0,6948 (base) — masih di bawah model klasik (selisih ± 8,1 poin) karena keterbatasan model *lite*, pelatihan CPU 4 epoch, dan kelas `netral` yang minim (399 sampel latih).
-**Penguatan evaluasi (Notebook 08):** 5-fold CV Macro-F1 0,7602 ± 0,0147; bootstrap 95% CI test [0,7389; 0,8116]; learning curve mulai plateau di 75–100% data; ablation leksikon Δ Macro-F1 +0,1927 (tanpa token `zx_*` jatuh ke 0,5844); kalibrasi raw Brier 0,1357 / ECE 0,0281; threshold confidence 0,75 → coverage test 91,51% (2.704/2.955; 251 baris perlu review) dengan Accuracy covered 0,9516 dan Macro-F1 covered 0,8245; setelah digabung guard anti-halusinasi (62 abstain) coverage efektif 89,41% (2.642 baris) dengan Accuracy 0,9508 dan Macro-F1 0,8238 (313 baris perlu review/abstain). Anti-leakage lulus: overlap train–test = 0 di semua representasi teks dan TF-IDF tersimpan identik dengan refit khusus train (vocab 16.261, maks selisih IDF 0,0). Gold subset 200 sampel (80/80/40) siap dianotasi manual di `dataset/gold/`.
-**Finalisasi (Notebook 09, Tahap 4):** model final `MultinomialNB_Word_Tuned` dipilih berdasarkan Macro-F1 tuned tertinggi (Acc 0,9222 | Macro-F1 0,7760 | Netral-F1 0,4662; mengungguli runner-up `LogReg_Word_Tuned` +0,0027 Acc / +0,0026 Macro-F1 / +0,0046 Netral-F1). Keputusan bias OOF: pada OOF train 5-fold bias menaikkan Macro-F1 0,7570 → 0,7606; di test bias hanya mengubah 22 baris (Accuracy identik 0,9222, Macro-F1 −0,0011) sehingga artefak *tuned* dipertahankan karena dipilih dari OOF, bukan test. Artefak dibekukan: `models/classic/best_classic_pipeline.joblib` (1.439.256 byte; SHA-256 `38f33ea8df887f68a55fc729a185738a534da451437d6766dcf04515ab7c820a`) dan `outputs/config/preprocessing_config.json` (19.822 byte; SHA-256 `0bc68c3964d5813a00e7481bd62342b4d4af83296219807926d1d2c768eee2b7`); manifest lengkap di `outputs/metrics/final_artifact_manifest.json`. Verifikasi end-to-end: prediksi dari teks mentah identik **100%** dengan prediksi atas fitur training (`text_svm` + marker leksikon) pada 2.955/2.955 baris (0 ketidakcocokan representasi & prediksi); metrik test tereproduksi persis dari teks mentah; guard abstain 62 baris (2,10%). Notebook 06 dijalankan ulang setelah freeze dan tetap menghasilkan 92,22% / 0,7760.
+**Catatan Tahap 2–5:** audit label (Notebook 07) memperbaiki `top`/`gelisah` di `POSITIVE_WORDS` dan *tie* mengikuti rating; audit Tahap 5 memperbaiki kamus EN→ID (kata negatif/slang/kontraksi: `shit`, `sucks`, `awful`, `garbage`, `fuck`, `wtf`, `stupid`, `dumb`, `idiot`, dll. — 350 → 642 entri kata, 128 → 188 frasa), menambah normalisasi reduplikasi (`jelek jelek` → `jelek`, `tiba-tiba`/`tiba2` → `tiba tiba`), menghitung negasi kata negatif sebagai **netral** (`tidak jelek`, `gak gagal`), memindahkan `tidak bagus` ke negatif, menormalkan ragam negasi/slang (`kaga`, `ngk`, `ndak`, `tida`, `gabisa`, `gbs`), serta melengkapi leksikon negatif/positif/netral (71 positif, 234 negatif, 41 netral). Seluruh pipeline dijalankan ulang 03 → 09. Model klasik *tuned* terbaik **`LinearSVC_Word_Tuned`** (Acc 0,9318 | Macro-F1 0,8134 | Netral-F1 0,5616), gap OOF-train vs test −0,0058 (seimbang). IndoBERT Lite fine-tuned (CPU, 4 epoch, epoch terbaik 4, bias validasi) mencapai Macro-F1 0,8020 — hanya 0,0240 di bawah model klasik.
+**Penguatan evaluasi (Notebook 08):** 5-fold CV Macro-F1 0,8193 ± 0,0182; bootstrap 95% CI test [0,7813; 0,8474]; learning curve plateau di 75–100% data; ablation leksikon Δ Macro-F1 +0,1087 (tanpa token `zx_*` jatuh ke 0,6971); kalibrasi raw Brier 0,1291 / ECE 0,0809; threshold confidence 0,50 → coverage test 92,11% (2.714/2.947; 233 baris perlu review) dengan Accuracy covered 0,9558 dan Macro-F1 covered 0,8734; setelah digabung guard anti-halusinasi (50 abstain) coverage efektif 90,36% (2.663 baris) dengan Accuracy 0,9609 dan Macro-F1 0,8736 (284 baris perlu review/abstain). Anti-leakage lulus: overlap train–test = 0 di semua representasi teks dan TF-IDF tersimpan identik dengan refit khusus train (vocab 16.266, maks selisih IDF 0,0). Gold subset 200 sampel (80/80/40) siap dianotasi manual di `dataset/gold/`.
+**Finalisasi (Notebook 09, Tahap 4):** model final `LinearSVC_Word_Tuned` dipilih berdasarkan Macro-F1 tuned tertinggi (Acc 0,9318 | Macro-F1 0,8134 | Netral-F1 0,5616; mengungguli runner-up `MultinomialNB_Word_Tuned` +0,0041 Acc / +0,0021 Macro-F1). Keputusan bias OOF: pada OOF train 5-fold bias menaikkan Macro-F1 0,7996 → 0,8198; di test bias mengubah 44 baris (Accuracy 0,9318 vs 0,9291, Macro-F1 +0,0075). Artefak dibekukan: `models/classic/best_classic_pipeline.joblib` (1.049.180 byte; SHA-256 `39f2b7157962a398c922b604d4d2f761e8796c4fb0b805a326a412f00ec146cf`) dan `outputs/config/preprocessing_config.json` (30.520 byte; SHA-256 `23afb78f85340b45465f43ee205a74e6e6c26e7c19afec1c838dab9f6f27d6ff`); manifest lengkap di `outputs/metrics/final_artifact_manifest.json`. Verifikasi end-to-end: prediksi dari teks mentah identik **100%** dengan prediksi atas fitur training (`text_svm` + marker leksikon) pada 2.947/2.947 baris (0 ketidakcocokan representasi & prediksi); metrik test tereproduksi persis dari teks mentah; guard abstain 50 baris (1,70%).
 
 ## 5. Cara Menjalankan Secara Lokal
 ```bash

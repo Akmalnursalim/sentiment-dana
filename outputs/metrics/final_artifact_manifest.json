@@ -1,70 +1,70 @@
 {
   "tahap": "Tahap 4 — Finalisasi model & artefak",
-  "frozen_at": "2026-12-24",
+  "frozen_at": "2026-12-28",
   "final_model": {
-    "model_name": "MultinomialNB_Word_Tuned",
+    "model_name": "LinearSVC_Word_Tuned",
     "classes": [
       "negatif",
       "netral",
       "positif"
     ],
     "bias_oof": {
-      "negatif": -0.05,
-      "netral": 0.15,
-      "positif": 0.05
+      "negatif": -0.0,
+      "netral": -0.35,
+      "positif": 0.0
     },
-    "tfidf_vocab_size": 16261
+    "tfidf_vocab_size": 16266
   },
   "test_metrics": {
-    "Accuracy": 0.922166,
-    "F1_Macro": 0.775988,
-    "Netral_F1": 0.466165
+    "Accuracy": 0.931795,
+    "F1_Macro": 0.813357,
+    "Netral_F1": 0.561644
   },
   "dataset": {
-    "train_rows": 11819,
-    "test_rows": 2955,
+    "train_rows": 11784,
+    "test_rows": 2947,
     "train_dist": {
-      "negatif": 6730,
-      "positif": 4690,
-      "netral": 399
+      "negatif": 6782,
+      "positif": 4585,
+      "netral": 417
     },
     "test_dist": {
-      "negatif": 1683,
-      "positif": 1172,
-      "netral": 100
+      "negatif": 1696,
+      "positif": 1147,
+      "netral": 104
     }
   },
   "artifacts": {
     "classic_pipeline": {
       "path": "models/classic/best_classic_pipeline.joblib",
-      "model_name": "MultinomialNB_Word_Tuned",
+      "model_name": "LinearSVC_Word_Tuned",
       "classes": [
         "negatif",
         "netral",
         "positif"
       ],
       "bias": {
-        "negatif": -0.05,
-        "netral": 0.15,
-        "positif": 0.05
+        "negatif": -0.0,
+        "netral": -0.35,
+        "positif": 0.0
       },
-      "tfidf_vocab_size": 16261,
-      "file_size_bytes": 1439256,
-      "sha256": "38f33ea8df887f68a55fc729a185738a534da451437d6766dcf04515ab7c820a"
+      "tfidf_vocab_size": 16266,
+      "file_size_bytes": 1049180,
+      "sha256": "39f2b7157962a398c922b604d4d2f761e8796c4fb0b805a326a412f00ec146cf"
     },
     "preprocessing_config": {
       "path": "outputs/config/preprocessing_config.json",
-      "file_size_bytes": 19822,
-      "sha256": "0bc68c3964d5813a00e7481bd62342b4d4af83296219807926d1d2c768eee2b7"
+      "file_size_bytes": 30520,
+      "sha256": "23afb78f85340b45465f43ee205a74e6e6c26e7c19afec1c838dab9f6f27d6ff"
     }
   },
   "verification": {
     "raw_text_vs_training_feature_aug_mismatch": 0,
     "raw_text_vs_training_feature_prediction_mismatch": 0,
     "raw_text_vs_training_feature_agreement": 1.0,
-    "abstain_guard_rows": 62,
-    "abstain_guard_rate": 0.020981,
+    "abstain_guard_rows": 50,
+    "abstain_guard_rate": 0.016966,
     "metrics_reproduced_from_raw_text": true
   },
-  "decision_note": "Model final MultinomialNB_Word_Tuned dipilih berdasarkan Macro-F1 tuned tertinggi (Accuracy & Netral-F1 juga tertinggi). Bias OOF dipertahankan karena dipilih dari OOF train; pada test bias mengubah 22 baris dengan Accuracy 0.9222 vs 0.9222 dan selisih Macro-F1 -0.0011 (noise)."
+  "decision_note": "Model final LinearSVC_Word_Tuned dipilih berdasarkan Macro-F1 tuned tertinggi (Accuracy & Netral-F1 juga tertinggi). Bias OOF dipertahankan karena dipilih dari OOF train; pada test bias mengubah 44 baris dengan Accuracy 0.9318 vs 0.9291 dan selisih Macro-F1 +0.0075 (noise)."
 }
