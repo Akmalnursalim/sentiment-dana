@@ -1,70 +1,40 @@
 
 ===== CELL 2 (code) =====
+
 Setup selesai. Config: preprocessing_config.json
 
-===== CELL 4 (code) =====
- TABEL PERBANDINGAN FINAL (TEST SET = 2,947 ULASAN):
-                           Model                Varian  Accuracy  F1_Macro  \
-0       MultinomialNB_Word_Tuned    Classic (Baseline)    0.9274    0.8147   
-1           LinearSVC_Word_Tuned    Classic (Baseline)    0.9291    0.8058   
-2              LogReg_Word_Tuned    Classic (Baseline)    0.9148    0.7805   
-3   Ensemble_WordChar_SoftVoting    Classic (Baseline)    0.9189    0.7802   
-4          LogReg_WordChar_Tuned    Classic (Baseline)    0.9067    0.7733   
-5           LinearSVC_Word_Tuned       Classic (Tuned)    0.9318    0.8134   
-6       MultinomialNB_Word_Tuned       Classic (Tuned)    0.9277    0.8113   
-7   Ensemble_WordChar_SoftVoting       Classic (Tuned)    0.9267    0.8079   
-8              LogReg_Word_Tuned       Classic (Tuned)    0.9223    0.8078   
-9          LogReg_WordChar_Tuned       Classic (Tuned)    0.9253    0.8068   
-10      IndoBERT_Finetuned_Tuned  IndoBERT (Finetuned)    0.9196    0.8020   
-11            IndoBERT_Finetuned  IndoBERT (Finetuned)    0.9111    0.7894   
-12                  IndoBERT_MLP     IndoBERT (Frozen)    0.6865    0.4681   
-13      IndoBERT_LogReg_Balanced     IndoBERT (Frozen)    0.5208    0.4397   
 
-    Netral_F1  
-0      0.5753  
-1      0.5368  
-2      0.4762  
-3      0.4739  
-4      0.4648  
-5      0.5616  
-6      0.5638  
-7      0.5556  
-8      0.5638  
-9      0.5541  
-10     0.5421  
-11     0.5115  
-12     0.0000  
-13     0.1269  
+===== CELL 4 (code) =====
+
+ TABEL PERBANDINGAN FINAL (TEST SET = 2,947 ULASAN):
+
+                      Model        Varian  Accuracy  F1_Macro  Netral_F1
+0           SVM_TFIDF_Tuned  SVM (TF-IDF)    0.9318    0.8134     0.5616
+1  IndoBERT_Finetuned_Tuned      IndoBERT    0.9196    0.8020     0.5421
+
+Model dengan Macro-F1 tertinggi: SVM_TFIDF_Tuned (SVM (TF-IDF)) — Macro-F1 0.8134 | Accuracy 0.9318 | Netral-F1 0.5616
+
  Saved final_model_comparison.csv & final_model_comparison.png
 
-===== CELL 5 (code) =====
-                           Model                Varian  Accuracy  F1_Macro  \
-5           LinearSVC_Word_Tuned       Classic (Tuned)    0.9318    0.8134   
-6       MultinomialNB_Word_Tuned       Classic (Tuned)    0.9277    0.8113   
-7   Ensemble_WordChar_SoftVoting       Classic (Tuned)    0.9267    0.8079   
-8              LogReg_Word_Tuned       Classic (Tuned)    0.9223    0.8078   
-9          LogReg_WordChar_Tuned       Classic (Tuned)    0.9253    0.8068   
-10      IndoBERT_Finetuned_Tuned  IndoBERT (Finetuned)    0.9196    0.8020   
-11            IndoBERT_Finetuned  IndoBERT (Finetuned)    0.9111    0.7894   
-12                  IndoBERT_MLP     IndoBERT (Frozen)    0.6865    0.4681   
-13      IndoBERT_LogReg_Balanced     IndoBERT (Frozen)    0.5208    0.4397   
 
-    Netral_F1  Semua > 80%  
-5      0.5616        False  
-6      0.5638        False  
-7      0.5556        False  
-8      0.5638        False  
-9      0.5541        False  
-10     0.5421        False  
-11     0.5115        False  
-12     0.0000        False  
-13     0.1269        False  
+===== CELL 5 (code) =====
+
+                      Model        Varian  Accuracy  F1_Macro  Netral_F1  \
+0           SVM_TFIDF_Tuned  SVM (TF-IDF)    0.9318    0.8134     0.5616   
+1  IndoBERT_Finetuned_Tuned      IndoBERT    0.9196    0.8020     0.5421   
+
+   Semua > 80%  
+0        False  
+1        False  
 Jumlah model dengan Accuracy, Macro-F1, Netral-F1 > 80%: 0
 
+
 ===== CELL 8 (code) =====
+
 IndoBERT fine-tuned: benar 2,710/2,947 (91.96%) | salah 237
 
 Pasangan confusion IndoBERT (actual -> predicted):
+
   sentiment predicted  jumlah
 4   positif   negatif     104
 0   negatif    netral      35
@@ -72,8 +42,8 @@ Pasangan confusion IndoBERT (actual -> predicted):
 2    netral   negatif      33
 5   positif    netral      17
 3    netral   positif      13
-Kesepakatan prediksi IndoBERT vs klasik terbaik: 91.25%
-Keduanya benar: 2,610 | Hanya IndoBERT benar: 100 | Hanya klasik benar: 136
+Kesepakatan prediksi IndoBERT vs SVM (TF-IDF): 91.25%
+Keduanya benar: 2,610 | Hanya IndoBERT benar: 100 | Hanya SVM benar: 136
 
 Contoh error IndoBERT fine-tuned (5 teratas):
   [Score:5 | True:positif -> Pred:negatif] terbekuk sendiri
@@ -82,8 +52,11 @@ Contoh error IndoBERT fine-tuned (5 teratas):
   [Score:1 | True:negatif -> Pred:positif] apk dana meman sangat membantu namun sayang terkadang ada saja fitur di dalam apk yg nga bisa kita jalankan sesuai harap
   [Score:2 | True:netral -> Pred:negatif] tolong perbaiki dana cicil saya tidak muncul terus riwayat transaksi tidak muncul malah bug gimana sih ini
 
+
 ===== CELL 10 (code) =====
+
 Total Test: 2,947 | Benar: 2,746 (93.18%) | Salah: 201 (6.82%)
+
            error_category  jumlah  persentase_dari_error
 0                  negasi      65                  32.34
 1             aspek_ganda      49                  24.38
@@ -117,9 +90,12 @@ Contoh error per kategori:
   [Score:1 | True:positif -> Pred:negatif] beberapa kali saldo kepotong begitu aja ngga masalah kalo 1k 2k TIBA' SALDO MELAYANG 100K
   [Score:1 | True:positif -> Pred:negatif] apasi apk gajelas katanya apk aman 100% ini malah tiba" saldonya ke ambil sendiri oleh apk UC Drive padahal saya ga ada 
 
+
 ===== CELL 13 (code) =====
-Model: LinearSVC_Word_Tuned
+
+Model: SVM_TFIDF_Tuned
 Kelas: ['negatif', 'netral', 'positif'] | Bias: {'negatif': -0.0, 'netral': -0.35, 'positif': 0.0} | Vocab: 16266
+
 [POSITIF (94.07%)] Aplikasinya sangat membantu, transfer cepat dan gratis admin!
     -> preprocessed: aplikasi sangat bantu transfer cepat gratis admin zx_pos_3 zx_dom_pos zx_pos_3 zx_dom_pos
     -> probabilities: {'negatif': 0.0331, 'netral': 0.0262, 'positif': 0.9407}
@@ -145,14 +121,18 @@ Uji guard anti-halusinasi (input kosong / acak / di luar domain):
   '??'                     -> tidak_diketahui (input kosong / tidak ada kata bermakna)
   'asdfghjkl qwerty'       -> tidak_diketahui (tidak ada kosakata yang dikenali model (di luar domain))
   'resep nasi goreng'      -> tidak_diketahui (tidak ada kosakata yang dikenali model (di luar domain))
+
   'zzzz'                   -> tidak_diketahui (tidak ada kosakata yang dikenali model (di luar domain))
+
 
 Abstain pada test set: 50 / 2,947 (1.70%)
 Coverage: 98.30% | Accuracy (covered): 0.9317 | Macro-F1 (covered): 0.8131
 
 Konsistensi prediksi raw-text vs text_svm (baris covered): 100.0000%
 
+
 ===== CELL 15 (code) =====
+
 Konsistensi kalimat Inggris vs terjemahannya:
   [KONSISTEN] 'I hate this app, money lost and cannot login!' -> negatif (98.40%) | ID -> negatif (98.40%)
   [KONSISTEN] 'not good app, always crash after update' -> negatif (95.94%) | ID -> negatif (83.08%)
@@ -167,6 +147,7 @@ Input aneh / di luar domain:
   'mantap'                   -> positif          conf=99.78% 
   'asdfghjkl qwerty'         -> tidak_diketahui  conf=73.04% tidak ada kosakata yang dikenali model (di luar domain)
   'resep nasi goreng'        -> tidak_diketahui  conf=73.04% tidak ada kosakata yang dikenali model (di luar domain)
+
   'harga bitcoin hari ini'   -> positif          conf=55.49% 
   'zzzz'                     -> tidak_diketahui  conf=73.04% tidak ada kosakata yang dikenali model (di luar domain)
 
@@ -175,5 +156,3 @@ Test covered: 2,663/2,947 (90.36%) | perlu review/abstain: 284 (abstain: 50)
 Accuracy (covered): 0.9609 | Macro-F1 (covered): 0.8736
 Accuracy (tidak covered, jika dipaksa berlabel): 0.4930
 
-NOTEBOOK_EXECUTION_FINISHED
-ELAPSED: 162.3s

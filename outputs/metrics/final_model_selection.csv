@@ -1,7 +1,3 @@
 ﻿Model,Accuracy,F1_Macro,Netral_F1,Varian,Selected,Alasan
-LinearSVC_Word_Tuned,0.9317950458092976,0.8133574391830048,0.5616438356164384,Classic (Tuned),True,Macro-F1 tuned tertinggi; Accuracy & Netral-F1 juga tertinggi di antara kandidat tuned
-MultinomialNB_Word_Tuned,0.9277231082456736,0.8112667095676276,0.5637583892617449,Classic (Tuned),False,
-Ensemble_WordChar_SoftVoting,0.9267051238547676,0.8078908347933785,0.5555555555555556,Classic (Tuned),False,
-LogReg_Word_Tuned,0.9222938581608415,0.8077625430523553,0.5637583892617449,Classic (Tuned),False,
-LogReg_WordChar_Tuned,0.9253478113335596,0.8067742489192012,0.5540540540540541,Classic (Tuned),False,
-IndoBERT_Finetuned,0.9110960298608755,0.7894029570581971,0.5114503816793893,IndoBERT (Finetuned),False,
+SVM_TFIDF_Tuned,0.9317950458092976,0.8133574391830048,0.5616438356164384,SVM (TF-IDF),True,Macro-F1 tertinggi di antara SVM (TF-IDF) dan IndoBERT; Accuracy & Netral-F1 juga lebih tinggi
+IndoBERT_Finetuned_Tuned,0.9195792331184256,0.8020401129108418,0.5420560747663551,IndoBERT,False,

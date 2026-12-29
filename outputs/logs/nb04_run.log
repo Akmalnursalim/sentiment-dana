@@ -1,80 +1,50 @@
 
-===== CELL 2 (code) =====
-
 ===== CELL 4 (code) =====
+
 Train: 11,784 | Test: 2,947
 Train dist: {'negatif': 6782, 'positif': 4585, 'netral': 417}
 Test dist : {'negatif': 1696, 'positif': 1147, 'netral': 104}
 Kolom tersedia: ['review_id', 'content', 'content_en', 'score', 'sentiment', 'text_clean', 'text_normalized', 'text_no_stopwords', 'text_svm', 'text_indobert', 'pos_count', 'neg_count', 'neu_count', 'mismatch', 'confidence', 'svm_usable', 'indobert_usable']
 
+
 ===== CELL 6 (code) =====
+
 Contoh text_aug:
   alhamdulillah pake dana lebih mudah zx_pos_1 zx_dom_pos zx_pos_1 zx_dom_pos
   suka aplikasi dana serba zx_pos_1 zx_dom_pos zx_pos_1 zx_dom_pos
 
+
 ===== CELL 8 (code) =====
-Tuning LogReg_Word_Tuned...
-  CV F1-Macro: 0.7654 | Test Acc: 0.9148 | Test F1-Macro: 0.7805 | Netral F1: 0.4762
-Tuning LinearSVC_Word_Tuned...
-  CV F1-Macro: 0.7990 | Test Acc: 0.9291 | Test F1-Macro: 0.8058 | Netral F1: 0.5368
-Tuning MultinomialNB_Word_Tuned...
-  CV F1-Macro: 0.8219 | Test Acc: 0.9274 | Test F1-Macro: 0.8147 | Netral F1: 0.5753
-Tuning LogReg_WordChar_Tuned...
-  CV F1-Macro: 0.7583 | Test Acc: 0.9067 | Test F1-Macro: 0.7733 | Netral F1: 0.4648
-Training Ensemble_WordChar_SoftVoting...
-  CV F1-Macro: 0.7893 | Test Acc: 0.9189 | Test F1-Macro: 0.7802 | Netral F1: 0.4739
-                          Model  CV_F1_Macro  Accuracy  Precision_Macro  \
-0      MultinomialNB_Word_Tuned     0.821865  0.927384         0.954354   
-1          LinearSVC_Word_Tuned     0.798988  0.929080         0.822372   
-2             LogReg_Word_Tuned     0.765372  0.914829         0.760658   
-3  Ensemble_WordChar_SoftVoting     0.789280  0.918901         0.777843   
-4         LogReg_WordChar_Tuned     0.758289  0.906685         0.747611   
 
-   Recall_Macro  F1_Macro  Netral_F1  \
-0      0.760684  0.814696   0.575342   
-1      0.792506  0.805809   0.536842   
-2      0.810482  0.780482   0.476190   
-3      0.782661  0.780207   0.473934   
-4      0.823347  0.773311   0.464789   
+Tuning SVM_TFIDF...
 
-                                         Best_Params  
-0                                {"clf__alpha": 0.1}  
-1   {"clf__C": 1.0, "clf__class_weight": "balanced"}  
-2   {"clf__C": 2.0, "clf__class_weight": "balanced"}  
-3  {"voting": "soft", "weights": [2, 1], "lr_C": ...  
-4   {"clf__C": 1.0, "clf__class_weight": "balanced"}  
+             Model  CV_F1_Macro  Accuracy  Precision_Macro  Recall_Macro  \
+0  SVM_TFIDF_Tuned        0.799    0.9291           0.8224        0.7925   
+
+   F1_Macro  Netral_F1                                       Best_Params  
+0    0.8058     0.5368  {"clf__C": 1.0, "clf__class_weight": "balanced"}  
+CV F1-Macro: 0.7990 | Test Acc: 0.9291 | Test F1-Macro: 0.8058 | Netral F1: 0.5368
+
 
 ===== CELL 10 (code) =====
-Classes: [np.str_('negatif'), np.str_('netral'), np.str_('positif')]
-Menghitung OOF probabilities & tuning bias...
-LogReg_WordChar_Tuned: best OOF F1-Macro=0.8202 | OOF Acc=0.9268 | bias={'negatif': 0.1499999999999999, 'netral': -0.5, 'positif': -0.1499999999999999}
-LogReg_Word_Tuned: best OOF F1-Macro=0.8203 | OOF Acc=0.9255 | bias={'negatif': 0.1499999999999999, 'netral': -0.5, 'positif': -0.1499999999999999}
-LinearSVC_Word_Tuned: best OOF F1-Macro=0.8198 | OOF Acc=0.9260 | bias={'negatif': -5.551115123125783e-17, 'netral': -0.35000000000000003, 'positif': 5.551115123125783e-17}
-MultinomialNB_Word_Tuned: best OOF F1-Macro=0.8255 | OOF Acc=0.9280 | bias={'negatif': -0.050000000000000044, 'netral': 0.19999999999999984, 'positif': 0.050000000000000044}
-Ensemble_WordChar_SoftVoting: best OOF F1-Macro=0.8243 | OOF Acc=0.9287 | bias={'negatif': 0.09999999999999992, 'netral': -0.45, 'positif': -0.09999999999999992}
-                          Model  CV_F1_Macro  Accuracy  Accuracy_Tuned  \
-0          LinearSVC_Word_Tuned       0.7990    0.9291          0.9318   
-1      MultinomialNB_Word_Tuned       0.8219    0.9274          0.9277   
-2  Ensemble_WordChar_SoftVoting       0.7893    0.9189          0.9267   
-3             LogReg_Word_Tuned       0.7654    0.9148          0.9223   
-4         LogReg_WordChar_Tuned       0.7583    0.9067          0.9253   
 
-   F1_Macro  F1_Macro_Tuned  Netral_F1  Netral_F1_Tuned  \
-0    0.8058          0.8134     0.5368           0.5616   
-1    0.8147          0.8113     0.5753           0.5638   
-2    0.7802          0.8079     0.4739           0.5556   
-3    0.7805          0.8078     0.4762           0.5638   
-4    0.7733          0.8068     0.4648           0.5541   
+Classes: ['negatif', 'netral', 'positif']
+Menghitung OOF probabilities & tuning bias untuk SVM...
+
+SVM_TFIDF_Tuned: best OOF F1-Macro=0.8198 | OOF Acc=0.9260 | bias={'negatif': -5.551115123125783e-17, 'netral': -0.35000000000000003, 'positif': 5.551115123125783e-17}
+
+             Model  CV_F1_Macro  Accuracy  Accuracy_Tuned  F1_Macro  \
+0  SVM_TFIDF_Tuned        0.799    0.9291          0.9318    0.8058   
+
+   F1_Macro_Tuned  Netral_F1  Netral_F1_Tuned  \
+0          0.8134     0.5368           0.5616   
 
                                                 Bias  
 0  {"negatif": -0.0, "netral": -0.35, "positif": ...  
-1  {"negatif": -0.05, "netral": 0.2, "positif": 0...  
-2  {"negatif": 0.1, "netral": -0.45, "positif": -...  
-3  {"negatif": 0.15, "netral": -0.5, "positif": -...  
-4  {"negatif": 0.15, "netral": -0.5, "positif": -...  
 
 ===== CELL 13 (code) =====
-Best Classic Model (Tuned): LinearSVC_Word_Tuned
+
+Best SVM Model (Tuned): SVM_TFIDF_Tuned
 Bias: {'negatif': -0.0, 'netral': -0.35, 'positif': 0.0}
               precision    recall  f1-score   support
 
@@ -90,14 +60,19 @@ weighted avg     0.9328    0.9318    0.9278      2947
 === ANALISIS OVERFITTING / UNDERFITTING ===
 OOF Train Accuracy (approx): 0.9260 | Test Accuracy: 0.9318 | Gap: -0.0058
 OOF Train F1-Macro (approx): 0.8198 | Test F1-Macro: 0.8134
+
 Training Accuracy (full fit, untuk perbandingan): 0.9918
 Diagnosis: SEIMBANG (tidak overfit/underfit signifikan)
 
+
 ===== CELL 14 (code) =====
-Saved classic pipeline (with bias metadata) & metrics!
+
+Saved SVM pipeline (with bias metadata) & metrics!
 Saved to: D:\NLP\sentiment-dana\models\classic\best_classic_pipeline.joblib
 
+
 ===== CELL 15 (code) =====
+
       class                     token    weight     arah
 0   negatif                zx_dom_pos -3.319924  negatif
 1   negatif  zx_dom_pos zx_ada_negasi -2.503924  negatif
@@ -161,12 +136,14 @@ Saved to: D:\NLP\sentiment-dana\models\classic\best_classic_pipeline.joblib
 59  positif                     mudah  1.577120  positif
 Saved classic_top_features.csv & top_features_classic.png
 
-===== CELL 17 (code) =====
 
-===== CELL 19 (code) =====
+===== CELL 18 (code) =====
+
 Config dimuat dari preprocessing_config.json: EN_MAP=642, PHRASE_MAP=188, POS=71, NEG=234, NEU=41
 
-===== CELL 20 (code) =====
+
+===== CELL 19 (code) =====
+
 [POSITIF] (raw: positif) Aplikasinya sangat membantu, transfer cepat dan gratis admin!
     -> aug: aplikasi sangat bantu transfer cepat gratis admin zx_pos_3 zx_dom_pos zx_pos_3 zx_dom_pos
 [NEGATIF] (raw: negatif) Saldo saya tiba-tiba hilang dan CS susah dihubungi, kecewa banget.
@@ -180,5 +157,3 @@ Config dimuat dari preprocessing_config.json: EN_MAP=642, PHRASE_MAP=188, POS=71
 [POSITIF] (raw: positif) the best app, easy and fast
     -> aug: aplikasi baik mudah cepat zx_pos_3 zx_dom_pos zx_pos_3 zx_dom_pos
 
-NOTEBOOK_EXECUTION_FINISHED
-ELAPSED: 144.8s

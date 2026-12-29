@@ -1,41 +1,31 @@
 
 ===== CELL 2 (code) =====
+
 Setup selesai.
 
+
 ===== CELL 4 (code) =====
-Model final terpilih : LinearSVC_Word_Tuned
+
+Model final terpilih : SVM_TFIDF_Tuned (SVM (TF-IDF))
   Accuracy           : 0.9318
   Macro-F1           : 0.8134
   Netral-F1          : 0.5616
-Runner-up            : MultinomialNB_Word_Tuned | Acc 0.9277 | Macro-F1 0.8113 | Netral-F1 0.5638
-Selisih vs runner-up : Acc +0.0041 | Macro-F1 +0.0021 | Netral-F1 -0.0021
-Selisih vs IndoBERT  : Macro-F1 +0.0240
-                          Model  Accuracy  F1_Macro  Netral_F1  \
-0          LinearSVC_Word_Tuned    0.9318    0.8134     0.5616   
-1      MultinomialNB_Word_Tuned    0.9277    0.8113     0.5638   
-2  Ensemble_WordChar_SoftVoting    0.9267    0.8079     0.5556   
-3             LogReg_Word_Tuned    0.9223    0.8078     0.5638   
-4         LogReg_WordChar_Tuned    0.9253    0.8068     0.5541   
-5            IndoBERT_Finetuned    0.9111    0.7894     0.5115   
+Runner-up            : IndoBERT_Finetuned_Tuned (IndoBERT) | Acc 0.9196 | Macro-F1 0.8020 | Netral-F1 0.5421
+Selisih vs runner-up : Acc +0.0122 | Macro-F1 +0.0113 | Netral-F1 +0.0196
 
-                 Varian  Selected  \
-0       Classic (Tuned)      True   
-1       Classic (Tuned)     False   
-2       Classic (Tuned)     False   
-3       Classic (Tuned)     False   
-4       Classic (Tuned)     False   
-5  IndoBERT (Finetuned)     False   
+                      Model  Accuracy  F1_Macro  Netral_F1        Varian  \
+0           SVM_TFIDF_Tuned    0.9318    0.8134     0.5616  SVM (TF-IDF)   
+1  IndoBERT_Finetuned_Tuned    0.9196    0.8020     0.5421      IndoBERT   
 
-                                              Alasan  
-0  Macro-F1 tuned tertinggi; Accuracy & Netral-F1...  
-1                                                     
-2                                                     
-3                                                     
-4                                                     
-5                                                     
+   Selected                                             Alasan  
+0      True  Macro-F1 tertinggi di antara SVM (TF-IDF) dan ...  
+1     False                                                     
 
 ===== CELL 6 (code) =====
-Artefak termuat: LinearSVC_Word_Tuned | classes: ['negatif', 'netral', 'positif'] | bias: {'negatif': -0.0, 'netral': -0.35, 'positif': 0.0}
+
+Artefak termuat:
+ SVM_TFIDF_Tuned | classes: ['negatif', 'netral', 'positif'] | bias: {'negatif': -0.0, 'netral': -0.35, 'positif': 0.0}
+
                 Split                   Bias  Accuracy  F1_Macro  Netral_F1
 0  OOF Train (5-fold)  tanpa bias (baseline)    0.9204    0.7996     0.5351
 1  OOF Train (5-fold)     bias OOF tersimpan    0.9260    0.8198     0.5934
@@ -44,17 +34,21 @@ Artefak termuat: LinearSVC_Word_Tuned | classes: ['negatif', 'netral', 'positif'
 Baris test yang berubah keputusan karena bias: 44 / 2947
 Keputusan: bias OOF dipertahankan karena meningkatkan Macro-F1 OOF train (0.7996 -> 0.8198); selisih test +0.0075 dan Accuracy 0.9318 vs 0.9291 (praktis identik / noise).
 
+
 ===== CELL 8 (code) =====
+
 Artefak model  : models\classic\best_classic_pipeline.joblib
-  model_name   : LinearSVC_Word_Tuned
+  model_name   : SVM_TFIDF_Tuned
   classes      : ['negatif', 'netral', 'positif'] | bias: {'negatif': -0.0, 'netral': -0.35, 'positif': 0.0} | vocab: 16266
-  size (bytes) : 1049180
-  SHA-256      : 39f2b7157962a398c922b604d4d2f761e8796c4fb0b805a326a412f00ec146cf
+  size (bytes) : 1049007
+  SHA-256      : 9adffb3118f2168fb9f232b280f83d7903eaac32cec473c3c1685adff6436f25
 Config         : outputs\config\preprocessing_config.json
   size (bytes) : 30520
   SHA-256      : 23afb78f85340b45465f43ee205a74e6e6c26e7c19afec1c838dab9f6f27d6ff
 
+
 ===== CELL 10 (code) =====
+
 Baris test diperiksa                : 2,947
 Ketidakcocokan representasi teks    : 0
 Ketidakcocokan prediksi raw vs train: 0
@@ -68,7 +62,9 @@ Metrik dari prediksi teks mentah:
 Guard anti-halusinasi: abstain 50/2,947 (1.70%)
 Prediksi model (sebelum abstain) identik 100% dengan fitur training: True
 
+
 ===== CELL 12 (code) =====
+
 Manifest tersimpan: outputs\metrics\final_artifact_manifest.json
 {
   "raw_text_vs_training_feature_aug_mismatch": 0,
@@ -78,6 +74,7 @@ Manifest tersimpan: outputs\metrics\final_artifact_manifest.json
   "abstain_guard_rate": 0.016966,
   "metrics_reproduced_from_raw_text": true
 }
+
                                             Kriteria Status  \
 0  Model final dipilih (Macro-F1 tertinggi; Accur...  LULUS   
 1    Artefak model + config dibekukan dengan SHA-256  LULUS   
@@ -86,11 +83,8 @@ Manifest tersimpan: outputs\metrics\final_artifact_manifest.json
 4                        Guard anti-halusinasi aktif  LULUS   
 
                                                Bukti  
-0  LinearSVC_Word_Tuned: Acc 0.9318 | Macro-F1 0....  
-1  model 39f2b7157962a398… | config 23afb78f85340...  
+0  SVM_TFIDF_Tuned: Acc 0.9318 | Macro-F1 0.8134 ...  
+1  model 9adffb3118f2168f… | config 23afb78f85340...  
 2                             2,947/2,947 baris sama  
 3                   Accuracy 0.9318; Macro-F1 0.8134  
 4                           50 baris abstain (1.70%)  
-
-NOTEBOOK_EXECUTION_FINISHED
-ELAPSED: 162.3s

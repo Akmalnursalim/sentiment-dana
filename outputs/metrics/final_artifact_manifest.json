@@ -1,8 +1,8 @@
 {
   "tahap": "Tahap 4 — Finalisasi model & artefak",
-  "frozen_at": "2026-12-28",
+  "frozen_at": "2026-12-30",
   "final_model": {
-    "model_name": "LinearSVC_Word_Tuned",
+    "model_name": "SVM_TFIDF_Tuned",
     "classes": [
       "negatif",
       "netral",
@@ -37,7 +37,7 @@
   "artifacts": {
     "classic_pipeline": {
       "path": "models/classic/best_classic_pipeline.joblib",
-      "model_name": "LinearSVC_Word_Tuned",
+      "model_name": "SVM_TFIDF_Tuned",
       "classes": [
         "negatif",
         "netral",
@@ -49,8 +49,8 @@
         "positif": 0.0
       },
       "tfidf_vocab_size": 16266,
-      "file_size_bytes": 1049180,
-      "sha256": "39f2b7157962a398c922b604d4d2f761e8796c4fb0b805a326a412f00ec146cf"
+      "file_size_bytes": 1049007,
+      "sha256": "9adffb3118f2168fb9f232b280f83d7903eaac32cec473c3c1685adff6436f25"
     },
     "preprocessing_config": {
       "path": "outputs/config/preprocessing_config.json",
@@ -66,5 +66,5 @@
     "abstain_guard_rate": 0.016966,
     "metrics_reproduced_from_raw_text": true
   },
-  "decision_note": "Model final LinearSVC_Word_Tuned dipilih berdasarkan Macro-F1 tuned tertinggi (Accuracy & Netral-F1 juga tertinggi). Bias OOF dipertahankan karena dipilih dari OOF train; pada test bias mengubah 44 baris dengan Accuracy 0.9318 vs 0.9291 dan selisih Macro-F1 +0.0075 (noise)."
+  "decision_note": "Model final SVM_TFIDF_Tuned dipilih berdasarkan Macro-F1 tuned tertinggi (Accuracy & Netral-F1 juga tertinggi). Bias OOF dipertahankan karena dipilih dari OOF train; pada test bias mengubah 44 baris dengan Accuracy 0.9318 vs 0.9291 dan selisih Macro-F1 +0.0075 (noise)."
 }

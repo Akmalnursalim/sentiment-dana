@@ -1,18 +1,26 @@
 
 ===== CELL 2 (code) =====
+
  Import berhasil! torch: 2.15.0+cpu
 
+
 ===== CELL 3 (code) =====
+
 Device: cpu (CPU) | Model: indobenchmark/indobert-lite-base-p1 | CPU threads: 10
 
+
 ===== CELL 5 (code) =====
+
 Train: 10,605 | Val: 1,179 | Test: 2,947
 Distribusi train: {'negatif': 6104, 'positif': 4126, 'netral': 375}
 Distribusi val  : {'negatif': 678, 'positif': 459, 'netral': 42}
 Distribusi test : {'negatif': 1696, 'positif': 1147, 'netral': 104}
 
+
 ===== CELL 7 (code) =====
+
 [transformers] You passed `num_labels=3` which is incompatible to the `id2label` map of length `5`.
+
 Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]
 [transformers] [1mAlbertForSequenceClassification LOAD REPORT[0m from: indobenchmark/indobert-lite-base-p1
 Key               | Status  | 
@@ -22,19 +30,31 @@ classifier.bias   | MISSING |
 
 Notes:
 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+
 Class weights: {'negatif': 0.579, 'netral': 9.427, 'positif': 0.857}
 Total steps: 1328 | Steps/epoch: 332
 
+
 ===== CELL 9 (code) =====
+
 Resume checkpoint: epoch 4, step 0, best val F1=0.6908
+
 Epoch 4 step 50/332 loss=0.5078
+
 Epoch 4 step 100/332 loss=0.4669
+
 Epoch 4 step 150/332 loss=0.4245
+
 Epoch 4 step 200/332 loss=0.4224
+
 Epoch 4 step 250/332 loss=0.4117
+
 Epoch 4 step 300/332 loss=0.4182
+
 Epoch 4 step 332/332 loss=0.4126
+
 Epoch 4: train_loss=0.4126 | val acc=0.9228 | val macro-F1=0.8114 | val netral-F1=0.5600
+
    epoch  train_loss  accuracy  precision_macro  recall_macro  f1_macro  \
 0      1      0.8016    0.8280           0.6594        0.7133    0.6629   
 1      2      0.5549    0.8619           0.6832        0.7247    0.6906   
@@ -48,8 +68,11 @@ Epoch 4: train_loss=0.4126 | val acc=0.9228 | val macro-F1=0.8114 | val netral-F
 3     0.5600  
 Best epoch: 4 (val macro-F1=0.8114)
 
+
 ===== CELL 11 (code) =====
+
 Bias terpilih (validasi): {'negatif': 0.1499999999999999, 'netral': -0.19999999999999962, 'positif': -0.1499999999999999} | val macro-F1: 0.8317
+
 
 TEST (base) : {'accuracy': 0.9111, 'precision_macro': 0.7672, 'recall_macro': 0.8269, 'f1_macro': 0.7894, 'netral_f1': 0.5115}
 TEST (tuned): {'accuracy': 0.9196, 'precision_macro': 0.8016, 'recall_macro': 0.8036, 'f1_macro': 0.802, 'netral_f1': 0.5421}
@@ -65,34 +88,31 @@ TEST (tuned): {'accuracy': 0.9196, 'precision_macro': 0.8016, 'recall_macro': 0.
 weighted avg     0.9212    0.9196    0.9198      2947
 
 
-===== CELL 13 (code) =====
-Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
-                      Model  Accuracy  Precision_Macro  Recall_Macro  \
-0  IndoBERT_Finetuned_Tuned    0.9196           0.8016        0.8036   
-1        IndoBERT_Finetuned    0.9111           0.7672        0.8269   
-2              IndoBERT_MLP    0.6865           0.4541        0.4837   
-3  IndoBERT_LogReg_Balanced    0.5208           0.4746        0.4739   
 
-   F1_Macro  Netral_F1  
-0    0.8020     0.5421  
-1    0.7894     0.5115  
-2    0.4681     0.0000  
-3    0.4397     0.1269  
+===== CELL 13 (code) =====
+
+               Model  Accuracy  Precision_Macro  Recall_Macro  F1_Macro  Netral_F1
+0  IndoBERT_Finetuned_Tuned    0.9196           0.8016        0.8036    0.8020     0.5421
+
 Saved model, metrics, report, predictions, and confusion matrix.
 
+
 ===== CELL 15 (code) =====
+
 [POSITIF (99.60%)] Aplikasinya sangat membantu, transfer cepat dan gratis admin!
     -> processed: aplikasinya sangat membantu transfer cepat dan gratis admin
     -> probs: {'negatif': np.float32(0.0017), 'netral': np.float32(0.0023), 'positif': np.float32(0.996)}
 [NEGATIF (99.00%)] Saldo saya tiba-tiba hilang dan CS susah dihubungi, kecewa banget.
     -> processed: saldo saya tiba tiba hilang dan cs susah dihubungi kecewa banget
     -> probs: {'negatif': np.float32(0.99), 'netral': np.float32(0.0065), 'positif': np.float32(0.0035)}
+
 [NETRAL (91.32%)] Lumayan sih, kadang lancar tapi pas jam sibuk agak lemot.
     -> processed: lumayan sih kadang lancar tapi pas jam sibuk agak lemot
     -> probs: {'negatif': np.float32(0.0533), 'netral': np.float32(0.9132), 'positif': np.float32(0.0335)}
 [NEGATIF (98.94%)] I hate this app, money lost and cannot login!
     -> processed: saya benci aplikasi ini uang hilang dan tidak bisa login
     -> probs: {'negatif': np.float32(0.9894), 'netral': np.float32(0.006), 'positif': np.float32(0.0045)}
+
 [NEGATIF (99.08%)] not good app, always crash after update
     -> processed: tidak bagus aplikasi selalu crash setelah update
     -> probs: {'negatif': np.float32(0.9908), 'netral': np.float32(0.0054), 'positif': np.float32(0.0038)}
@@ -100,5 +120,3 @@ Saved model, metrics, report, predictions, and confusion matrix.
     -> processed: aplikasi terbaik mudah dan cepat
     -> probs: {'negatif': np.float32(0.0018), 'netral': np.float32(0.0022), 'positif': np.float32(0.996)}
 
-NOTEBOOK_EXECUTION_FINISHED
-ELAPSED: 1103.2s

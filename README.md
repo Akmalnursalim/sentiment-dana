@@ -3,7 +3,11 @@
 Proyek Akhir Mata Kuliah **Natural Language Processing (NLP)** — S1 Teknik Informatika STT Cipasung.
 
 ## 1. Deskripsi Masalah & Tujuan
-Ulasan pengguna aplikasi dompet digital **DANA** (`id.dana`) di Google Play Store mengandung ribuan masukan harian berupa keluhan transaksi, kendala login/OTP, bug aplikasi, hingga pujian fitur. Proyek ini membangun sistem analisis sentimen **3 kelas** (`negatif`, `netral`, `positif`) secara *end-to-end*—mulai dari akuisisi data, terjemahan EN→ID, *smart sentiment labeling* berbasis negasi, pemodelan klasik (Word + Char TF-IDF + fitur leksikon + threshold tuning) vs Transformer (IndoBERT Lite), hingga *error analysis* terstruktur. Seluruh kode berada di dalam notebook (tanpa modul `.py` terpisah) agar setiap tahap terdokumentasi dan dapat direproduksi.
+Ulasan pengguna aplikasi dompet digital **DANA** (`id.dana`) di Google Play Store mengandung ribuan masukan harian berupa keluhan transaksi, kendala login/OTP, bug aplikasi, hingga pujian fitur. Proyek ini membangun sistem analisis sentimen **3 kelas** (`negatif`, `netral`, `positif`) secara *end-to-end*—mulai dari akuisisi data, terjemahan EN→ID, *smart sentiment labeling* berbasis negasi, hingga **perbandingan dua model**:
+1. **Support Vector Machine (SVM) + TF-IDF** — `LinearSVC` dengan TF-IDF Word 1–2 gram, fitur leksikon sentimen (`zx_*`), dan bias OOF.
+2. **IndoBERT fine-tuned** — `indobert-lite-base-p1` di-*fine-tune* end-to-end dengan weighted CrossEntropyLoss dan bias validasi.
+
+Seluruh kode berada di dalam notebook (tanpa modul `.py` terpisah) agar setiap tahap terdokumentasi dan dapat direproduksi.
 
 ## 2. Sumber Dataset
 - **Sumber:** Google Play Store (`id.dana`, bahasa Indonesia `lang="id"`, `country="id"`) menggunakan `google-play-scraper`.
@@ -25,12 +29,12 @@ sentiment-dana/
 │   ├── 01_data_collection.ipynb
 │   ├── 02_eda.ipynb
 │   ├── 03_preprocessing.ipynb        # Terjemahan EN→ID, labeling negasi, cleaning, normalisasi, stopword, stemming, split
-│   ├── 04_classic_models.ipynb       # TF-IDF Word+Char + fitur leksikon, tuning, threshold bias OOF, ensemble, analisis overfitting
+│   ├── 04_classic_models.ipynb       # SVM (LinearSVC) + TF-IDF Word + fitur leksikon, tuning C, bias OOF, analisis overfitting
 │   ├── 05_indobert.ipynb             # Fine-tuning IndoBERT Lite (sequence classification, weighted CE, val 10%, bias validasi)
-│   ├── 06_evaluation_error_analysis.ipynb  # Perbandingan model (termasuk IndoBERT fine-tuned), error analysis, verifikasi inferensi
+│   ├── 06_evaluation_error_analysis.ipynb  # Perbandingan SVM (TF-IDF) vs IndoBERT, error analysis, verifikasi inferensi
 │   ├── 07_label_audit.ipynb          # Audit kualitas label, verifikasi anti-leakage, pembuatan & evaluasi gold subset
 │   ├── 08_tahap3_evaluasi_robustness.ipynb  # Learning curve, CV & bootstrap CI, ablation leksikon, audit confusion, sarkasme v2, kalibrasi & confidence, robustness
-│   └── 09_tahap4_finalisasi.ipynb    # Pemilihan model final, keputusan bias OOF, freeze SHA-256 artefak, verifikasi teks mentah vs fitur training
+│   └── 09_tahap4_finalisasi.ipynb    # Pemilihan model final (SVM vs IndoBERT), keputusan bias OOF, freeze SHA-256 artefak, verifikasi teks mentah vs fitur training
 ├── models/
 │   ├── classic/              # best_classic_pipeline.joblib (dict: pipeline + classes + bias + model_name)
 │   └── indobert/             # indobert_finetuned/ (model + tokenizer) & indobert_head.joblib (metadata model_dir, labels, bias, best_epoch)
@@ -49,26 +53,18 @@ sentiment-dana/
 ```
 
 ## 4. Ringkasan Performa Model (Test Set = 2.947 Ulasan)
+Perbandingan final hanya melibatkan **dua model** pada test set yang sama:
+
 | Model | Accuracy | Macro-F1 | Netral-F1 |
 |---|---:|---:|---:|
-| **`LinearSVC_Word_Tuned`** (Tuned: TF-IDF Word + leksikon + bias OOF) | **0.9318** | **0.8134** | **0.5616** |
-| `MultinomialNB_Word_Tuned` (Tuned) | 0.9277 | 0.8113 | 0.5638 |
-| `Ensemble_WordChar_SoftVoting` (Tuned) | 0.9267 | 0.8079 | 0.5556 |
-| `LogReg_Word_Tuned` (Tuned) | 0.9223 | 0.8078 | 0.5638 |
-| `LogReg_WordChar_Tuned` (Tuned) | 0.9253 | 0.8068 | 0.5541 |
-| `MultinomialNB_Word_Tuned` (Baseline, tanpa threshold) | 0.9274 | 0.8147 | 0.5753 |
-| `LinearSVC_Word_Tuned` (Baseline) | 0.9291 | 0.8058 | 0.5368 |
-| `Ensemble_WordChar_SoftVoting` (Baseline) | 0.9189 | 0.7802 | 0.4739 |
-| `LogReg_Word_Tuned` (Baseline) | 0.9148 | 0.7805 | 0.4762 |
-| `LogReg_WordChar_Tuned` (Baseline) | 0.9067 | 0.7733 | 0.4648 |
-| `IndoBERT_Finetuned_Tuned` *(fine-tuned 4 epoch, CPU, + bias validasi)* | 0.9196 | 0.8020 | 0.5421 |
-| `IndoBERT_Finetuned` *(fine-tuned 4 epoch, CPU, tanpa bias; epoch terbaik 4)* | 0.9111 | 0.7894 | 0.5115 |
-| `IndoBERT_MLP` *(frozen embedding, CPU — baseline lama)* | 0.6865 | 0.4681 | 0.0000 |
-| `IndoBERT_LogReg_Balanced` *(frozen embedding, CPU — baseline lama)* | 0.5208 | 0.4397 | 0.1269 |
+| **SVM + TF-IDF** (`SVM_TFIDF_Tuned`: LinearSVC + TF-IDF Word 1–2 gram + leksikon `zx_*` + bias OOF) | **0.9318** | **0.8134** | **0.5616** |
+| IndoBERT fine-tuned (`IndoBERT_Finetuned_Tuned`: `indobert-lite-base-p1`, 4 epoch CPU, weighted CE + bias validasi) | 0.9196 | 0.8020 | 0.5421 |
 
-**Catatan Tahap 2–5:** audit label (Notebook 07) memperbaiki `top`/`gelisah` di `POSITIVE_WORDS` dan *tie* mengikuti rating; audit Tahap 5 memperbaiki kamus EN→ID (kata negatif/slang/kontraksi: `shit`, `sucks`, `awful`, `garbage`, `fuck`, `wtf`, `stupid`, `dumb`, `idiot`, dll. — 350 → 642 entri kata, 128 → 188 frasa), menambah normalisasi reduplikasi (`jelek jelek` → `jelek`, `tiba-tiba`/`tiba2` → `tiba tiba`), menghitung negasi kata negatif sebagai **netral** (`tidak jelek`, `gak gagal`), memindahkan `tidak bagus` ke negatif, menormalkan ragam negasi/slang (`kaga`, `ngk`, `ndak`, `tida`, `gabisa`, `gbs`), serta melengkapi leksikon negatif/positif/netral (71 positif, 234 negatif, 41 netral). Seluruh pipeline dijalankan ulang 03 → 09. Model klasik *tuned* terbaik **`LinearSVC_Word_Tuned`** (Acc 0,9318 | Macro-F1 0,8134 | Netral-F1 0,5616), gap OOF-train vs test −0,0058 (seimbang). IndoBERT Lite fine-tuned (CPU, 4 epoch, epoch terbaik 4, bias validasi) mencapai Macro-F1 0,8020 — hanya 0,0240 di bawah model klasik.
+**Kesimpulan:** **SVM + TF-IDF lebih baik** daripada IndoBERT fine-tuned pada test set — unggul **+0,0113 Macro-F1**, **+0,0122 Accuracy**, dan **+0,0196 Netral-F1** — sehingga `SVM_TFIDF_Tuned` ditetapkan sebagai model final. Versi tanpa bias: SVM (Acc 0,9291 | Macro-F1 0,8058 | Netral-F1 0,5368) dan IndoBERT (Acc 0,9111 | Macro-F1 0,7894 | Netral-F1 0,5115).
+
+**Catatan Tahap 2–5:** audit label (Notebook 07) memperbaiki `top`/`gelisah` di `POSITIVE_WORDS` dan *tie* mengikuti rating; audit Tahap 5 memperbaiki kamus EN→ID (kata negatif/slang/kontraksi: `shit`, `sucks`, `awful`, `garbage`, `fuck`, `wtf`, `stupid`, `dumb`, `idiot`, dll. — 350 → 642 entri kata, 128 → 188 frasa), menambah normalisasi reduplikasi (`jelek jelek` → `jelek`, `tiba-tiba`/`tiba2` → `tiba tiba`), menghitung negasi kata negatif sebagai **netral** (`tidak jelek`, `gak gagal`), memindahkan `tidak bagus` ke negatif, menormalkan ragam negasi/slang (`kaga`, `ngk`, `ndak`, `tida`, `gabisa`, `gbs`), serta melengkapi leksikon negatif/positif/netral (71 positif, 234 negatif, 41 netral). Seluruh pipeline dijalankan ulang 03 → 09.
 **Penguatan evaluasi (Notebook 08):** 5-fold CV Macro-F1 0,8193 ± 0,0182; bootstrap 95% CI test [0,7813; 0,8474]; learning curve plateau di 75–100% data; ablation leksikon Δ Macro-F1 +0,1087 (tanpa token `zx_*` jatuh ke 0,6971); kalibrasi raw Brier 0,1291 / ECE 0,0809; threshold confidence 0,50 → coverage test 92,11% (2.714/2.947; 233 baris perlu review) dengan Accuracy covered 0,9558 dan Macro-F1 covered 0,8734; setelah digabung guard anti-halusinasi (50 abstain) coverage efektif 90,36% (2.663 baris) dengan Accuracy 0,9609 dan Macro-F1 0,8736 (284 baris perlu review/abstain). Anti-leakage lulus: overlap train–test = 0 di semua representasi teks dan TF-IDF tersimpan identik dengan refit khusus train (vocab 16.266, maks selisih IDF 0,0). Gold subset 200 sampel (80/80/40) siap dianotasi manual di `dataset/gold/`.
-**Finalisasi (Notebook 09, Tahap 4):** model final `LinearSVC_Word_Tuned` dipilih berdasarkan Macro-F1 tuned tertinggi (Acc 0,9318 | Macro-F1 0,8134 | Netral-F1 0,5616; mengungguli runner-up `MultinomialNB_Word_Tuned` +0,0041 Acc / +0,0021 Macro-F1). Keputusan bias OOF: pada OOF train 5-fold bias menaikkan Macro-F1 0,7996 → 0,8198; di test bias mengubah 44 baris (Accuracy 0,9318 vs 0,9291, Macro-F1 +0,0075). Artefak dibekukan: `models/classic/best_classic_pipeline.joblib` (1.049.180 byte; SHA-256 `39f2b7157962a398c922b604d4d2f761e8796c4fb0b805a326a412f00ec146cf`) dan `outputs/config/preprocessing_config.json` (30.520 byte; SHA-256 `23afb78f85340b45465f43ee205a74e6e6c26e7c19afec1c838dab9f6f27d6ff`); manifest lengkap di `outputs/metrics/final_artifact_manifest.json`. Verifikasi end-to-end: prediksi dari teks mentah identik **100%** dengan prediksi atas fitur training (`text_svm` + marker leksikon) pada 2.947/2.947 baris (0 ketidakcocokan representasi & prediksi); metrik test tereproduksi persis dari teks mentah; guard abstain 50 baris (1,70%).
+**Finalisasi (Notebook 09, Tahap 4):** model final `SVM_TFIDF_Tuned` dipilih karena Macro-F1 tertinggi di antara SVM (TF-IDF) dan IndoBERT (+0,0113 Macro-F1). Keputusan bias OOF: pada OOF train 5-fold bias menaikkan Macro-F1 0,7996 → 0,8198; di test bias mengubah 44 baris (Accuracy 0,9318 vs 0,9291, Macro-F1 +0,0075). Artefak dibekukan: `models/classic/best_classic_pipeline.joblib` (1.049.007 byte; SHA-256 `9adffb3118f2168fb9f232b280f83d7903eaac32cec473c3c1685adff6436f25`) dan `outputs/config/preprocessing_config.json` (30.520 byte; SHA-256 `23afb78f85340b45465f43ee205a74e6e6c26e7c19afec1c838dab9f6f27d6ff`); manifest lengkap di `outputs/metrics/final_artifact_manifest.json`. Verifikasi end-to-end: prediksi dari teks mentah identik **100%** dengan prediksi atas fitur training (`text_svm` + marker leksikon) pada 2.947/2.947 baris (0 ketidakcocokan representasi & prediksi); metrik test tereproduksi persis dari teks mentah; guard abstain 50 baris (1,70%).
 
 ## 5. Cara Menjalankan Secara Lokal
 ```bash
@@ -84,9 +80,9 @@ pip install -r requirements.txt
 
 ## 6. Alur Kode
 - **Terjemahan EN→ID, labeling, dan preprocessing** (`translate_en`, `analyze_text`, `smart_sentiment_labeling`, `clean_text`, `normalize_text`, `remove_stopwords`, `light_stemming`, `preprocess_for_svm`) didefinisikan di `notebooks/03_preprocessing.ipynb`. Kamus/leksikon juga disimpan ke `outputs/config/preprocessing_config.json` sebagai sumber tunggal yang dipakai notebook 04 dan 06.
-- **Training model klasik** ada di `notebooks/04_classic_models.ipynb` (fitur leksikon sebagai marker token, threshold bias OOF, analisis overfitting, menyimpan `models/classic/best_classic_pipeline.joblib`).
+- **Training model SVM + TF-IDF** ada di `notebooks/04_classic_models.ipynb` (fitur leksikon sebagai marker token, tuning `C` LinearSVC, threshold bias OOF, analisis overfitting, menyimpan `models/classic/best_classic_pipeline.joblib`).
 - **Training IndoBERT** ada di `notebooks/05_indobert.ipynb` (fine-tuning end-to-end `indobert-lite-base-p1` 4 epoch pada CPU dengan weighted CrossEntropyLoss, split validasi stratified 10%, pemilihan epoch terbaik berdasarkan Macro-F1 validasi, dan tuning bias kelas pada validasi; menyimpan `models/indobert/indobert_finetuned/` + metadata di `models/indobert/indobert_head.joblib`).
-- **Evaluasi, error analysis, verifikasi inferensi end-to-end, dan uji robustness** ada di `notebooks/06_evaluation_error_analysis.ipynb` (memuat artefak model + bias, memastikan prediksi teks mentah identik 100% dengan prediksi atas fitur training, kategori error sarkasme eksplisit, serta uji konsistensi EN↔ID, input aneh/OOD, dan threshold confidence).
+- **Evaluasi, error analysis, verifikasi inferensi end-to-end, dan uji robustness** ada di `notebooks/06_evaluation_error_analysis.ipynb` (perbandingan SVM (TF-IDF) vs IndoBERT, memuat artefak model + bias, memastikan prediksi teks mentah identik 100% dengan prediksi atas fitur training, kategori error sarkasme eksplisit, serta uji konsistensi EN↔ID, input aneh/OOD, dan threshold confidence).
 - **Penguatan evaluasi & robustness (Tahap 3)** ada di `notebooks/08_tahap3_evaluasi_robustness.ipynb` (learning curve, 5-fold CV mean±std, bootstrap 95% CI, ablation leksikon dengan vs tanpa token `zx_*`, audit 30 contoh confusion `positif → negatif`, error analysis sarkasme eksplisit v2, kalibrasi Brier/ECE + reliability diagram, threshold confidence `ragu_perlu_review`, serta uji robustness EN↔ID dan input OOD).
 - **Audit kualitas label, anti-leakage, dan gold subset** ada di `notebooks/07_label_audit.ipynb` (distribusi confidence/mismatch, asal label netral, overlap train-test multi-representasi, verifikasi TF-IDF fit hanya pada train, serta pembuatan 200 sampel gold subset untuk anotasi manual dan template evaluasinya).
-- **Finalisasi model & artefak (Tahap 4)** ada di `notebooks/09_tahap4_finalisasi.ipynb` (pemilihan model final, keputusan bias OOF vs baseline tanpa bias, freeze SHA-256 pipeline + config ke `outputs/metrics/final_artifact_manifest.json`, serta verifikasi prediksi teks mentah identik 100% dengan fitur training pada seluruh test set).
+- **Finalisasi model & artefak (Tahap 4)** ada di `notebooks/09_tahap4_finalisasi.ipynb` (pemilihan model final antara SVM (TF-IDF) dan IndoBERT, keputusan bias OOF vs baseline tanpa bias, freeze SHA-256 pipeline + config ke `outputs/metrics/final_artifact_manifest.json`, serta verifikasi prediksi teks mentah identik 100% dengan fitur training pada seluruh test set).

@@ -1,8 +1,11 @@
 
 ===== CELL 2 (code) =====
+
 Setup selesai. Gold dir: D:\NLP\sentiment-dana\dataset\gold
 
+
 ===== CELL 4 (code) =====
+
 === PROCESSED (n=15,713) ===
  confidence: {'high': 10065, 'low': 3587, 'medium': 2061}
  mismatch: 1,277 (8.13%)
@@ -30,6 +33,7 @@ high           1166       0      717
 low             275      51      338
 medium          255      53       92
 
+
         split sentiment confidence  mismatch     n  pct_of_split
 0   processed   negatif       high     False  5888         37.47
 1   processed   negatif        low     False  1452          9.24
@@ -53,6 +57,7 @@ medium          255      53       92
 19      train   positif     medium      True   191          1.62
 
 === SUMBER LABEL (train & test) ===
+
    split           source     n  pct_of_split  negatif  netral  positif  \
 0  train  fallback_rating  2665         22.62     1132     193     1340   
 1  train      kata_netral   183          1.55        0     183        0   
@@ -74,9 +79,12 @@ medium          255      53       92
 7        60      11        41  
 train: label netral dari tie=41 | di antaranya skor 1-2: 0 | skor 4-5: 0
 test: label netral dari tie=11 | di antaranya skor 1-2: 0 | skor 4-5: 0
+
 Saved label_audit_summary.csv, neutral_label_source_summary.csv, label_confidence_distribution.png
 
+
 ===== CELL 6 (code) =====
+
 Jumlah populasi per kategori (processed):
   mismatch_negatif_skor_tinggi: 1,029
   mismatch_positif_skor_rendah: 248
@@ -103,7 +111,9 @@ Contoh 3 baris per kategori:
 
 Saved label_audit_samples.csv
 
+
 ===== CELL 8 (code) =====
+
 gelisah in POSITIVE_WORDS: False
 top in POSITIVE_WORDS   : False
 
@@ -120,6 +130,7 @@ Baris dengan token 'top'            : 42
   label baris top-up: {'negatif': 31, 'positif': 2, 'netral': 1}
   mismatch positif yang kena 'top'  : 0/51
 Baris dengan kata 'gelisah'         : 0
+
    split  n_rows  rows_token_top  rows_top_up  topup_label_positif  \
 0  train   11784             180          152                   25   
 1   test    2947              42           34                    2   
@@ -136,20 +147,31 @@ Contoh baris top-up berlabel positif dengan rating rendah (test):
 
 Saved lexicon_bug_audit.csv
 
+
 ===== CELL 10 (code) =====
+
 Overlap content         : 0
+
 Overlap content_en      : 0
+
 Overlap text_clean      : 0
+
 Overlap text_normalized : 0
+
 Overlap text_svm        : 0
+
 Overlap text_indobert   : 0
+
 Duplikat internal train: content=0 | content_en(alnum)=11
+
 Duplikat internal test: content=0 | content_en(alnum)=0
+
 
 TF-IDF tersimpan: vocab=16,266 | refit train: vocab=16,266
 Vocabulary identik dengan TF-IDF yang di-fit pada TRAIN saja: True
 Maks selisih IDF vs refit-train: 0.0
 Token unik test yang tidak ada di vocabulary train: 1317
+
                                        check   value status
 0                            overlap_content     0.0   PASS
 1                         overlap_content_en     0.0   PASS
@@ -166,6 +188,7 @@ Token unik test yang tidak ada di vocabulary train: 1317
 12             test_only_tokens_not_in_vocab  1317.0   INFO
 
 ===== CELL 12 (code) =====
+
 Gold subset dibuat: 200 sampel -> gold_subset_blind.csv & gold_subset_key.csv
 Distribusi sampel gold vs label silver (key):
 silver_label
@@ -175,6 +198,7 @@ netral     40
 Name: count, dtype: int64
 
 Pratinjau file blind (tanpa rating/label/prediksi):
+
   sample_id                             review_id  \
 0      G001  5d296af8-ad73-4098-b1e8-5f2b79f75213   
 1      G002  0c52e7f8-2f03-4280-b8bf-7bdfed237c65   
@@ -190,9 +214,8 @@ Pratinjau file blind (tanpa rating/label/prediksi):
 4                               bagus dan bermanfaat         NaN      NaN  
 
 ===== CELL 14 (code) =====
+
 Belum ada anotasi gold_label yang terisi.
 Isi kolom gold_label (negatif / netral / positif) pada: D:\NLP\sentiment-dana\dataset\gold\gold_subset_blind.csv
 Jumlah sampel menunggu anotasi: 200
 
-NOTEBOOK_EXECUTION_FINISHED
-ELAPSED: 7.5s

@@ -96,28 +96,28 @@ FIGURES_EDA_ORDER = [
 ]
 FIGURE_META = {
     "final_model_comparison.png": (
-        "Perbandingan Final: Classic Tuned vs IndoBERT Finetuned", "Notebook 06",
+        "Perbandingan Final: SVM (TF-IDF) vs IndoBERT Finetuned", "Notebook 06",
     ),
     "classic_model_comparison.png": (
-        "Perbandingan F1-Macro Model Klasik (Tuned)", "Notebook 04",
+        "SVM + TF-IDF: Baseline vs Tuned (Bias OOF)", "Notebook 04",
     ),
     "confusion_matrix_classic_best.png": (
-        "Confusion Matrix — Model Klasik Terbaik (Tuned)", "Notebook 04",
+        "Confusion Matrix — SVM (TF-IDF) Terbaik", "Notebook 04",
     ),
     "confusion_matrix_indobert.png": (
         "Confusion Matrix — IndoBERT Finetuned (Tuned)", "Notebook 05",
     ),
     "top_features_classic.png": (
-        "Top Fitur per Kelas — Model Klasik Terbaik", "Notebook 04",
+        "Top Fitur per Kelas — SVM (TF-IDF)", "Notebook 04",
     ),
     "learning_curve_classic.png": (
-        "Learning Curve — Model Klasik Terbaik (Tuned)", "Notebook 08",
+        "Learning Curve — SVM (TF-IDF)", "Notebook 08",
     ),
     "reliability_diagram.png": (
         "Reliability Diagram (Validasi)", "Notebook 08",
     ),
     "error_category_distribution.png": (
-        "Distribusi Kategori Error Model Klasik Terbaik", "Notebook 06 & 08",
+        "Distribusi Kategori Error Model SVM (TF-IDF)", "Notebook 06 & 08",
     ),
     "label_confidence_distribution.png": (
         "Distribusi Confidence Label per Split", "Notebook 07",
@@ -736,7 +736,7 @@ def _format_prediction_reply(res: dict) -> str:
 
 def _indobert_chat_line() -> str:
     rows = _read_csv_rows("indobert_metrics.csv")
-    row = next((r for r in rows if str(r.get("Model")) == "IndoBERT_Finetuned"), None)
+    row = next((r for r in rows if str(r.get("Model")) == "IndoBERT_Finetuned_Tuned"), None)
     if not row:
         return ""
     return (

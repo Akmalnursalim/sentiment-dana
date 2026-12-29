@@ -1,11 +1,20 @@
 
-===== CELL 2 (code) ===== Import berhasil!
+===== CELL 2 (code) =====
 
-===== CELL 3 (code) =====Menggunakan dataset penuh: D:\NLP\sentiment-dana\dataset\raw\dana_reviews_1bulan_full.csv
+ Import berhasil!
 
-===== CELL 5 (code) =====Dataset berhasil dimuat & dideduplikasi: 23,336 -> 15,713 baris (dihapus 7,623 duplikat/kosong)
+
+===== CELL 3 (code) =====
+
+Menggunakan dataset penuh: D:\NLP\sentiment-dana\dataset\raw\dana_reviews_1bulan_full.csv
+
+
+===== CELL 5 (code) =====
+
+Dataset berhasil dimuat & dideduplikasi: 23,336 -> 15,713 baris (dihapus 7,623 duplikat/kosong)
 Ukuran: (15713, 6)
 Kolom: ['review_id', 'content', 'score', 'at', 'thumbs_up_count', 'app_version']
+
                               review_id  \
 0  caab911c-85cf-4ff8-abe4-df9e22752916   
 1  5b5bdf37-fd5c-4c8b-9677-8591d14f00f2   
@@ -27,7 +36,9 @@ Kolom: ['review_id', 'content', 'score', 'at', 'thumbs_up_count', 'app_version']
 3  2026-12-14 23:56:17+07:00                0     2.155.1  
 4  2026-12-14 23:55:06+07:00                0     2.154.0  
 
-===== CELL 8 (code) ===== Contoh hasil terjemahan:
+===== CELL 8 (code) =====
+
+ Contoh hasil terjemahan:
   'I like this app' -> 'saya suka aplikasi ini'
   'not good app' -> 'tidak bagus aplikasi'
   "can't login to my account" -> 'tidak bisa login akun saya'
@@ -37,9 +48,13 @@ Kolom: ['review_id', 'content', 'score', 'at', 'thumbs_up_count', 'app_version']
   'app always lag and crash after update' -> 'aplikasi selalu lambat dan crash setelah update'
   'not bad, good job' -> 'lumayan , kerja bagus'
 
+
 Baris yang berubah karena terjemahan: 7,993 / 15,713
 
-===== CELL 10 (code) ===== Sentiment dictionaries loaded: pos=71, neg=234, netral=41
+
+===== CELL 10 (code) =====
+
+ Sentiment dictionaries loaded: pos=71, neg=234, netral=41
  Contoh analisis teks:
   'tidak aman uang terpotong' -> pos, neg, neu = (0, 1, 1)
   'tidak memuaskan karena kendala mulu' -> pos, neg, neu = (0, 1, 0)
@@ -49,7 +64,11 @@ Baris yang berubah karena terjemahan: 7,993 / 15,713
   'not good app, always crash' -> pos, neg, neu = (0, 2, 0)
   'the best app' -> pos, neg, neu = (1, 0, 0)
 
-===== CELL 11 (code) =====  Applying smart sentiment labeling...
+
+===== CELL 11 (code) =====
+
+  Applying smart sentiment labeling...
+
 
  Labeling complete!
 
@@ -76,7 +95,11 @@ low        3587
 medium     2061
 Name: count, dtype: int64
 
-===== CELL 12 (code) =====  CONTOH ULASAN BERBAHASA INGGRIS & HASIL LABELING:
+
+===== CELL 12 (code) =====
+
+  CONTOH ULASAN BERBAHASA INGGRIS & HASIL LABELING:
+
 
                                                content  \
 0    verifikasi wajah harus diperbaikin masa login ...   
@@ -131,6 +154,7 @@ Name: count, dtype: int64
 
   MISMATCH EXAMPLES (Rating vs Text):
 
+
                                                content  score sentiment  \
 11   lumayan juga,tapi lemotnya minta ampun,agak ri...      5   negatif   
 32   kenapa dana saya tidak bisa di buka sudah di u...      5   negatif   
@@ -155,21 +179,36 @@ Name: count, dtype: int64
 132          0          1     medium  
 150          0          2     medium  
 
-===== CELL 15 (code) ===== Cleaning text...
+===== CELL 15 (code) =====
+
+ Cleaning text...
  Done!
 
-===== CELL 17 (code) =====  Kamus normalisasi: 59 entri
+
+===== CELL 17 (code) =====
+
+  Kamus normalisasi: 59 entri
  Normalizing...
  Done!
 
-===== CELL 19 (code) =====  Removing stopwords...
+
+===== CELL 19 (code) =====
+
+  Removing stopwords...
  Done!
   Protected words dipertahankan: ['banget', 'belum', 'bukan', 'jangan', 'lebih', 'meskipun', 'namun', 'padahal', 'paling', 'sangat', 'sekali', 'tapi', 'tetapi', 'tidak']
 
-===== CELL 21 (code) =====Applying cached stemming...
+
+===== CELL 21 (code) =====
+
+Applying cached stemming...
+
 Done!
 
-===== CELL 23 (code) ===== Quality Summary:
+
+===== CELL 23 (code) =====
+
+ Quality Summary:
   Total: 15,713
   SVM usable: 15,618 (99.40%)
   IndoBERT usable: 15,623 (99.43%)
@@ -188,9 +227,14 @@ positif    41.14
 netral      3.43
 Name: count, dtype: float64
 
+
  Konsistensi pipeline (content -> translate -> preprocess) vs text_svm: 15,713/15,713 baris identik
 
-===== CELL 24 (code) ===== Sample preprocessing results:
+
+===== CELL 24 (code) =====
+
+ Sample preprocessing results:
+
 
                                              content  \
 0  verifikasi wajah harus diperbaikin masa login ...   
@@ -276,14 +320,19 @@ Name: count, dtype: float64
 8                                          depo trus  
 9                                    mudah transaksi  
 
-===== CELL 26 (code) ===== Config tersimpan di: D:\NLP\sentiment-dana\outputs\config\preprocessing_config.json
+===== CELL 26 (code) =====
+
+ Config tersimpan di: D:\NLP\sentiment-dana\outputs\config\preprocessing_config.json
+
  Deduplikasi text_svm pada data usable: 15,618 -> 14,731 baris
+
  Overlap text_svm train-test: 0 | Overlap text_indobert: 0
  Preprocessing complete!
  Preprocessed saved to: D:\NLP\sentiment-dana\dataset\processed\dana_reviews_preprocessed.csv
  Final train (11,784) & test (2,947) saved to: D:\NLP\sentiment-dana\dataset\final
 
  Train Sentiment Distribution:
+
 sentiment
 negatif    6782
 positif    4585
@@ -291,10 +340,9 @@ netral      417
 Name: count, dtype: int64
 
  Test Sentiment Distribution:
+
 sentiment
 negatif    1696
 positif    1147
 netral      104
 Name: count, dtype: int64
-
-NOTEBOOK_EXECUTION_FINISHED

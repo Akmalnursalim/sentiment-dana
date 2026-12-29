@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Demo analisis sentimen ulasan aplikasi DANA — model klasik TF-IDF + leksikon + bias OOF dengan explainability, batch tester, evaluasi, dan EDA." />
+  <meta name="description" content="Demo analisis sentimen ulasan aplikasi DANA — perbandingan SVM (TF-IDF) vs IndoBERT dengan explainability, batch tester, evaluasi, dan EDA." />
   <title>Analisis Sentimen DANA</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b66d6'/%3E%3Cpath d='M16 40V32M24 40V24M32 40V18M40 40V26M48 40V22' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -925,7 +925,7 @@
         <div>
           <p class="eyebrow"><span class="tick"></span>03 · Inferensi end-to-end</p>
           <h1 class="hero-title">Baca nada ulasan DANA <span class="accent">dalam satu tarikan napas.</span></h1>
-          <p class="hero-sub">Tempel satu ulasan — sistem menerjemahkan EN→ID, menormalkan slang, menandai leksikon dengan negasi, lalu memprediksi sentimen memakai model final klasik (TF-IDF + leksikon <code>zx_*</code>) beserta bias OOF, guard anti-halusinasi, dan threshold keyakinan.</p>
+          <p class="hero-sub">Tempel satu ulasan — sistem menerjemahkan EN→ID, menormalkan slang, menandai leksikon dengan negasi, lalu memprediksi sentimen memakai model final SVM (TF-IDF + leksikon <code>zx_*</code>) beserta bias OOF, guard anti-halusinasi, dan threshold keyakinan.</p>
         </div>
         <div class="hero-facts" aria-label="Ringkasan model">
           <div class="hero-fact"><div class="k">Model final</div><div class="v" id="hero-model">—</div><div class="d" id="hero-vocab">TF-IDF + leksikon zx_* + bias OOF</div></div>
@@ -1209,7 +1209,7 @@
             <span class="chip mono">04_classic_models.ipynb</span>
           </div>
           <h3 id="eval-model-title">Model final</h3>
-          <p class="desc" id="eval-model-desc">Pipeline TF-IDF + marker leksikon <code>zx_*</code> + bias OOF. Menjadi pipeline serverless karena ringan, cold start cepat, dan performa test tertinggi.</p>
+          <p class="desc" id="eval-model-desc">Pipeline SVM (<code>LinearSVC</code>) + TF-IDF + marker leksikon <code>zx_*</code> + bias OOF. Menjadi pipeline serverless karena ringan, cold start cepat, dan performa test tertinggi.</p>
           <div class="model-metrics">
             <div class="mm"><div class="k">Accuracy</div><div class="v" id="eval-acc">—</div><div class="d" id="eval-acc-sub">—</div></div>
             <div class="mm"><div class="k">Macro-F1</div><div class="v" id="eval-f1">—</div><div class="d">rata-rata 3 kelas</div></div>
@@ -1225,7 +1225,7 @@
           <h3>IndoBERT Lite fine-tuned</h3>
           <p class="desc"><code>indobenchmark/indobert-lite-base-p1</code>, 4 epoch di CPU, weighted CrossEntropy. Dipakai sebagai pembanding konteks semantik — belum dipakai untuk inferensi serverless.</p>
           <div class="model-metrics" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-            <div class="mm"><div class="k">Accuracy</div><div class="v" id="ind-acc">—</div><div class="d">tanpa bias</div></div>
+            <div class="mm"><div class="k">Accuracy</div><div class="v" id="ind-acc">—</div><div class="d">dengan bias validasi</div></div>
             <div class="mm"><div class="k">Macro-F1</div><div class="v" id="ind-f1">—</div><div class="d" id="ind-f1-sub">—</div></div>
             <div class="mm"><div class="k">Netral-F1</div><div class="v" id="ind-nf1">—</div><div class="d" id="ind-nf1-sub">—</div></div>
           </div>
@@ -2244,10 +2244,10 @@
     }
 
     const METRIC_TABLES = [
-      ["final_comparison", "Perbandingan final", "Semua model pada test set yang sama — final_model_comparison.csv · Notebook 06"],
+      ["final_comparison", "Perbandingan final", "SVM (TF-IDF) vs IndoBERT pada test set yang sama — final_model_comparison.csv · Notebook 06"],
       ["final_selection", "Pemilihan final", "Kriteria pemilihan model final Tahap 4 — final_model_selection.csv · Notebook 09"],
-      ["classic_model_comparison", "Model klasik", "Perbandingan 5 kandidat klasik + bias OOF — classic_model_comparison.csv · Notebook 04"],
-      ["indobert_metrics", "IndoBERT", "IndoBERT Lite fine-tuned vs frozen embedding — indobert_metrics.csv · Notebook 05"],
+      ["classic_model_comparison", "SVM + TF-IDF", "SVM + TF-IDF: baseline vs tuned (bias OOF) — classic_model_comparison.csv · Notebook 04"],
+      ["indobert_metrics", "IndoBERT", "IndoBERT Lite fine-tuned (bias validasi) — indobert_metrics.csv · Notebook 05"],
       ["ablation_lexicon", "Ablation leksikon", "Dengan vs tanpa token leksikon zx_* — ablation_lexicon.csv · Notebook 08"],
       ["calibration_metrics", "Kalibrasi", "Brier score & ECE pada validasi — calibration_metrics.csv · Notebook 08"],
       ["confidence_threshold", "Threshold confidence", "Coverage vs accuracy pada ambang keyakinan — confidence_threshold.csv · Notebook 08"],
@@ -2347,14 +2347,14 @@
       const abl = tables.ablation_lexicon || [];
       const withLex = abl[0] || null;
       const noLex = abl[1] || null;
-      const ind = (tables.indobert_metrics || []).find(r => r.Model === "IndoBERT_Finetuned") || null;
+      const ind = (tables.indobert_metrics || []).find(r => r.Model === "IndoBERT_Finetuned_Tuned") || null;
       const deltaAbl = withLex && noLex ? Number(noLex.F1_Macro) - Number(withLex.F1_Macro) : null;
       const deltaInd = ind && tm.F1_Macro !== undefined ? Number(ind.F1_Macro) - Number(tm.F1_Macro) : null;
       const cards = [
         { k: "Threshold confidence", v: fmtDec(thr, 2), d: thrRow ? `coverage ${(Number(thrRow.coverage) * 100).toFixed(2)}% · akurasi covered ${(Number(thrRow.accuracy_covered) * 100).toFixed(2)}%` : "dipilih di validasi", accent: true },
         { k: "5-fold CV Macro-F1", v: lcLast ? fmtDec(lcLast.f1_val, 4) : "—", d: lcLast ? `std ${fmtDec(lcLast.val_std, 4)} pada 100% data latih` : "" },
         { k: "Ablation tanpa leksikon", v: deltaAbl === null ? "—" : `${deltaAbl > 0 ? "+" : "−"}${fmtDec(Math.abs(deltaAbl), 4)}`, d: withLex && noLex ? `F1-Macro ${fmtDec(withLex.F1_Macro, 4)} → ${fmtDec(noLex.F1_Macro, 4)}` : "" },
-        { k: "IndoBERT vs NB", v: deltaInd === null ? "—" : `${deltaInd > 0 ? "+" : "−"}${fmtDec(Math.abs(deltaInd), 4)}`, d: "selisih Macro-F1 (benchmark)" }
+        { k: "IndoBERT vs SVM", v: deltaInd === null ? "—" : `${deltaInd > 0 ? "+" : "−"}${fmtDec(Math.abs(deltaInd), 4)}`, d: "selisih Macro-F1 (benchmark)" }
       ];
       el.innerHTML = cards.map(c => `
         <div class="stat-tile ${c.accent ? "accent" : ""}">
@@ -2823,7 +2823,7 @@
       renderClassBars("eval-class-bars", classicReport);
 
       // IndoBERT card
-      const ind = (tables.indobert_metrics || []).find(r => r.Model === "IndoBERT_Finetuned") || null;
+      const ind = (tables.indobert_metrics || []).find(r => r.Model === "IndoBERT_Finetuned_Tuned") || null;
       const indAcc = document.getElementById("ind-acc");
       const indF1 = document.getElementById("ind-f1");
       const indNf1 = document.getElementById("ind-nf1");
